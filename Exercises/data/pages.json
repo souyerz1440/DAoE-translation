@@ -1008,5 +1008,265 @@
     "number": "4.59",
     "title": "直邮试验忽略地区区组的影响",
     "file": "Exercises/translations_zh/chapter04/exercise-4-59.md"
+  },
+  {
+    "number": "5.1",
+    "title": "定量因子交互作用与响应曲面弯曲",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-1.md"
+  },
+  {
+    "number": "5.2",
+    "title": "将每次重复作为区组实施因子试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-2.md"
+  },
+  {
+    "number": "5.3",
+    "title": "显著交互作用对主效应解释的影响",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-3.md"
+  },
+  {
+    "number": "5.4",
+    "title": "生物医学两因子试验软件输出解读",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-4.md"
+  },
+  {
+    "number": "5.5",
+    "title": "补全两因子方差分析表与误差标准差估计",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-5.md"
+  },
+  {
+    "number": "5.6",
+    "title": "补全两因子计算机方差分析输出（一）",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-6.md"
+  },
+  {
+    "number": "5.7",
+    "title": "补全两因子计算机方差分析输出（二）",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-7.md"
+  },
+  {
+    "number": "5.8",
+    "title": "化学过程产率的温度与压力因子试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-8.md"
+  },
+  {
+    "number": "5.9",
+    "title": "金属零件表面光洁度的进给速度与切削深度试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-9.md"
+  },
+  {
+    "number": "5.10",
+    "title": "两种进给速度平均响应差的置信区间",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-10.md"
+  },
+  {
+    "number": "5.11",
+    "title": "显像管玻璃类型与荧光粉类型对亮度电流的影响",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-11.md"
+  },
+  {
+    "number": "5.12",
+    "title": "铜板翘曲量的温度与铜含量试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-12.md"
+  },
+  {
+    "number": "5.13",
+    "title": "合成纤维断裂强度的操作员与机器因子试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-13.md"
+  },
+  {
+    "number": "5.14",
+    "title": "钻床轴向推力的钻速与进给速度试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-14.md"
+  },
+  {
+    "number": "5.15",
+    "title": "示波管面板玻璃类型与操作温度对光输出的影响",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-15.md"
+  },
+  {
+    "number": "5.16",
+    "title": "化学过程产率的二阶响应曲面模型与工艺指导",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-16.md"
+  },
+  {
+    "number": "5.17",
+    "title": "用 Tukey 检验比较化学过程不同压力水平的产率",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-17.md"
+  },
+  {
+    "number": "5.18",
+    "title": "碳阳极焙烧密度的无交互作用两因子模型分析",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-18.md"
+  },
+  {
+    "number": "5.19",
+    "title": "每格一个观测值的两因子固定效应期望均方推导",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-19.md"
+  },
+  {
+    "number": "5.20",
+    "title": "单次重复两因子数据的方差分析与非可加性检验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-20.md"
+  },
+  {
+    "number": "5.21",
+    "title": "胶粘剂剪切强度的单次重复因子试验与非可加性检验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-21.md"
+  },
+  {
+    "number": "5.22",
+    "title": "不含部分交互项的单次重复三因子模型方差分析表",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-22.md"
+  },
+  {
+    "number": "5.23",
+    "title": "纸张强度的硬木浓度、蒸锅压力与蒸煮时间三因子试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-23.md"
+  },
+  {
+    "number": "5.24",
+    "title": "混纺织物染色评分的循环时间、操作员与温度三因子试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-24.md"
+  },
+  {
+    "number": "5.25",
+    "title": "化学过程产率试验检出指定压力均值差的重复次数规划",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-25.md"
+  },
+  {
+    "number": "5.26",
+    "title": "以试验日期为区组的化学过程产率两因子试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-26.md"
+  },
+  {
+    "number": "5.27",
+    "title": "将重复视为区组重新分析铜板翘曲试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-27.md"
+  },
+  {
+    "number": "5.28",
+    "title": "将重复视为区组重新分析合成纤维断裂强度试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-28.md"
+  },
+  {
+    "number": "5.29",
+    "title": "循环加载频率与环境对疲劳裂纹扩展速率的影响及对数变换",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-29.md"
+  },
+  {
+    "number": "5.30",
+    "title": "多晶硅掺杂与退火温度对基极电流的影响及响应曲面模型",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-30.md"
+  },
+  {
+    "number": "5.31",
+    "title": "两种品牌电池在三种设备中的使用寿命试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-31.md"
+  },
+  {
+    "number": "5.32",
+    "title": "新旧高尔夫球杆在三个球场的杆数成绩试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-32.md"
+  },
+  {
+    "number": "5.33",
+    "title": "新型去渍剂配方、洗涤次数与助洗剂的三因子试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-33.md"
+  },
+  {
+    "number": "5.34",
+    "title": "骨科肩袖修复骨锚钉类型与泡沫密度的拔出力试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-34.md"
+  },
+  {
+    "number": "5.35",
+    "title": "计算机键盘手感与按键尺寸对打字速度的影响",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-35.md"
+  },
+  {
+    "number": "5.36",
+    "title": "银粉制备工艺的铵浓度、搅拌速率与反应温度双响应因子试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-36.md"
+  },
+  {
+    "number": "5.37",
+    "title": "银粉密度与比表面积规格约束下的可行工艺窗口",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-37.md"
+  },
+  {
+    "number": "5.38",
+    "title": "双水相体系中乳酸链球菌素萃取率的两因子试验",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-38.md"
+  },
+  {
+    "number": "5.39",
+    "title": "金属零件表面光洁度试验的区组化分析与区组方差分量",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-39.md"
+  },
+  {
+    "number": "5.40",
+    "title": "显像管亮度电流试验的区组化分析与区组方差分量",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-40.md"
+  },
+  {
+    "number": "5.41",
+    "title": "合成纤维断裂强度试验的区组化分析与区组方差分量",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-41.md"
+  },
+  {
+    "number": "5.42",
+    "title": "纸张强度三因子试验的区组化分析与区组方差分量",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-42.md"
+  },
+  {
+    "number": "5.43",
+    "title": "织物染色三因子试验的区组化分析与区组方差分量",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-43.md"
+  },
+  {
+    "number": "5.44",
+    "title": "骨锚钉拔出力试验的区组化分析与区组方差分量",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-44.md"
+  },
+  {
+    "number": "5.45",
+    "title": "计算机键盘打字速度试验的区组化分析与区组方差分量",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-45.md"
+  },
+  {
+    "number": "5.46",
+    "title": "人工晶状体抛光两因子方差分析表的补全与解读",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-46.md"
+  },
+  {
+    "number": "5.47",
+    "title": "人工晶状体抛光试验改按随机完全区组设计的方差分析重建",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-47.md"
+  },
+  {
+    "number": "5.48",
+    "title": "Laura 的两因子完全随机设计方差分析表解读",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-48.md"
+  },
+  {
+    "number": "5.49",
+    "title": "Laura 的两因子试验改按随机完全区组设计重建方差分析表",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-49.md"
+  },
+  {
+    "number": "5.50",
+    "title": "由边际与重复总和重建区组化两因子方差分析表",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-50.md"
+  },
+  {
+    "number": "5.51",
+    "title": "由三次重复总和计算区组平方和并更新两因子方差分析",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-51.md"
+  },
+  {
+    "number": "5.52",
+    "title": "从区组化两因子方差分析表回推完全随机设计结果",
+    "file": "Exercises/translations_zh/chapter05/exercise-5-52.md"
   }
 ]

@@ -429,6 +429,7 @@ for n,(title,q,a,source) in sorted(P.items()):
     nav.append(f'← [上一题 {"3.71" if n==1 else "4."+str(n-1)}]({"../chapter03/exercise-3-71.md" if n==1 else "./exercise-4-"+str(n-1)+".md"})')
     nav.append('[本章题目目录](../chapter04.md)')
     if n<59:nav.append(f'[下一题 4.{n+1}](./exercise-4-{n+1}.md) →')
+    elif (ROOT/'Exercises/translations_zh/chapter05/exercise-5-1.md').is_file():nav.append('[下一题 5.1](../chapter05/exercise-5-1.md) →')
     content=f'''---
 title: 习题 4.{n}：{title}
 short_title: 4.{n} {title}
@@ -481,12 +482,16 @@ description: 第9版第四章59道习题及解答
 # Integrate without rewriting earlier chapter content.
 manifest_path=ROOT/'Exercises/data/pages.json'
 existing=json.loads(manifest_path.read_text(encoding='utf8'))
-manifest_path.write_text(json.dumps([v for v in existing if not v['number'].startswith('4.')]+manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+before=[v for v in existing if int(v['number'].split('.')[0])<4]
+after=[v for v in existing if int(v['number'].split('.')[0])>4]
+manifest_path.write_text(json.dumps(before+manifest+after,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 tocpath=ROOT/'toc.yml';toc=tocpath.read_text(encoding='utf8')
 start=toc.find('        - file: Exercises/translations_zh/chapter04.md')
-end=toc.index('    - file: Chapter 01/')
+ch5_pos=toc.find('        - file: Exercises/translations_zh/chapter05.md')
+end=ch5_pos if ch5_pos>=0 else toc.index('    - file: Chapter 01/')
 if start>=0:toc=toc[:start]+toc[end:]
-end=toc.index('    - file: Chapter 01/')
+ch5_pos=toc.find('        - file: Exercises/translations_zh/chapter05.md')
+end=ch5_pos if ch5_pos>=0 else toc.index('    - file: Chapter 01/')
 lines=['        - file: Exercises/translations_zh/chapter04.md','          title: 第 4 章　随机区组、拉丁方与相关设计习题','          children:']
 for v in manifest:lines.extend([f'            - file: {v["file"]}',f'              title: "{v["number"]} {v["title"]}"'])
 tocpath.write_text(toc[:end]+'\n'.join(lines)+'\n'+toc[end:],encoding='utf8')

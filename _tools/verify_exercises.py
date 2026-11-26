@@ -11,11 +11,11 @@ import os
 os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'_out/exercises/matplotlib'))
 all_pages = [ROOT/'Exercises'/'index.md']
 manifest=json.loads((ROOT/'Exercises/data/pages.json').read_text(encoding='utf8'))
-expected_numbers=[f'{ch}.{n}' for ch,total in [(1,12),(2,60),(3,71),(4,59)] for n in range(1,total+1)]
+expected_numbers=[f'{ch}.{n}' for ch,total in [(1,12),(2,60),(3,71),(4,59),(5,52)] for n in range(1,total+1)]
 assert [item['number'] for item in manifest]==expected_numbers
-assert len({item['file'] for item in manifest})==202
+assert len({item['file'] for item in manifest})==254
 toc=(ROOT/'toc.yml').read_text(encoding='utf8')
-for chapter,count in [(1,12),(2,60),(3,71),(4,59)]:
+for chapter,count in [(1,12),(2,60),(3,71),(4,59),(5,52)]:
     page=ROOT/'Exercises'/'translations_zh'/f'chapter{chapter:02}.md'
     text=page.read_text(encoding='utf8')
     numbers=[int(x) for x in re.findall(rf'^\| \[{chapter}\.(\d+)\]',text,re.M)]
@@ -33,16 +33,16 @@ for chapter,count in [(1,12),(2,60),(3,71),(4,59)]:
         assert '**答案来源**' in body and '[本章题目目录]' in body
         question=body.split('\n## 题目\n',1)[1].split('\n## 答案与解析\n',1)[0]
         answer=body.split('\n## 答案与解析\n',1)[1]
-        parts=list(dict.fromkeys(re.findall(r'\*\*（([a-g])）\*\*',question)))
+        parts=list(dict.fromkeys(re.findall(r'\*\*（([a-k])）\*\*',question)))
         if f'{chapter}.{n}' not in ['2.12','3.5','3.71']:
-            answers=re.findall(r'^### （([a-g])）',answer,re.M)
+            answers=re.findall(r'^### （([a-k])）',answer,re.M)
             assert parts==answers,(single,parts,answers)
         for lineno,line in enumerate(body.splitlines(),1):
             assert len(re.findall(r'(?<!\\)\$',line))%2==0,(single,lineno,'Unbalanced math delimiters')
         assert toc.count(f'- file: {rel}\n')==1,rel
         pos=expected_numbers.index(f'{chapter}.{n}')
         if pos: assert f'[上一题 {expected_numbers[pos-1]}]' in body
-        if pos<201: assert f'[下一题 {expected_numbers[pos+1]}]' in body
+        if pos<253: assert f'[下一题 {expected_numbers[pos+1]}]' in body
         all_pages.append(single)
     print(f'Chapter {chapter}: {count} independent pages, directory entries and previous/next links')
 
@@ -158,4 +158,28 @@ if importlib.util.find_spec('numpy'):
     assert '| 误差 | 15 | 25.75 | 1.71667 |' in text
     assert '18.1457%' in text
     print('Chapter 4: independent RCBD and BIBD formulas, missing-value degrees of freedom and construction verified')
-print('PASS: 202 exercises')
+    ch5_source=json.loads((ROOT/'Exercises/data/chapter05-source.json').read_text(encoding='utf8'))
+    ch5_results=json.loads((ROOT/'Exercises/data/chapter05-results.json').read_text(encoding='utf8'))
+    for key,entry in ch5_source['two_factor'].items():
+        y=np.array(entry['y'],float);a,b,n=y.shape;g=y.mean()
+        ssa=b*n*np.sum((y.mean(axis=(1,2))-g)**2)
+        ssb=a*n*np.sum((y.mean(axis=(0,2))-g)**2)
+        sse=np.sum((y-y.mean(axis=2)[:,:,None])**2)
+        ssblk=a*b*np.sum((y.mean(axis=(0,1))-g)**2)
+        tag=f'2f:{key}:b={"1" if key=="26" else "0"}:add={"1" if key=="18" else "0"}:tr=raw'
+        assert np.isclose(ssa,ch5_results[tag]['ssa']) and np.isclose(ssb,ch5_results[tag]['ssb'])
+        if key=='18': assert np.isclose(sse+(np.sum((y-g)**2)-ssa-ssb-sse),ch5_results[tag]['sse'])
+        elif key=='26': assert np.isclose(sse-ssblk,ch5_results[tag]['sse'])
+        else: assert np.isclose(sse,ch5_results[tag]['sse'])
+    for key,entry in ch5_source['two_factor_single'].items():
+        y=np.array(entry['y'],float);a,b=y.shape
+        rt=y.sum(axis=1);ct=y.sum(axis=0);G=y.sum();C=G**2/(a*b)
+        ssa=np.sum(rt**2)/b-C;ssb=np.sum(ct**2)/a-C
+        ssn=((np.sum(y*rt[:,None]*ct[None,:])-G*(ssa+ssb+C))**2)/(a*b*ssa*ssb)
+        assert np.isclose(ssn,ch5_results[f'nonadd:{key}']['ssn'])
+    assert np.isclose(ch5_results['5.47']['mse'],1.2) and ch5_results['5.47']['dfe']==5
+    assert np.isclose(ch5_results['5.52']['mse_crd'],25.0/6.0) and ch5_results['5.52']['pab_crd']>.05
+    text510=(ROOT/'Exercises/translations_zh/chapter05/exercise-5-10.md').read_text(encoding='utf8')
+    assert '-20.5157' in text510 and '-11.4843' in text510
+    print('Chapter 5: independent 2F/3F/blocked ANOVA, Tukey nonadditivity, and corrected CI/RCBD/CRD cases verified')
+print('PASS: 254 exercises')

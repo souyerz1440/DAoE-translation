@@ -118,4 +118,4 @@ $$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad S
 
 **答案来源**：对应 `Exercises/ch05.pdf` 的 5.52；更正（c）中 CRD 误差均方（应为 $25/6\approx 4.16667$ 而非 $3.5$）及（d）中交互作用显著性误判。
 
-← [上一题 5.51](./exercise-5-51.md) · [本章题目目录](../chapter05.md)
+← [上一题 5.51](./exercise-5-51.md) · [本章题目目录](../chapter05.md) · [下一题 6.1](../chapter06/exercise-6-1.md) →

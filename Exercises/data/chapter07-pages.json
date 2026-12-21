@@ -1,0 +1,137 @@
+[
+  {
+    "number": "7.1",
+    "title": "以生产班次为区组的刀具寿命 2³ 因子试验分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-1.md"
+  },
+  {
+    "number": "7.2",
+    "title": "以四次重复为区组的电路板铣槽振动 2² 试验分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-2.md"
+  },
+  {
+    "number": "7.3",
+    "title": "混杂 ABC 的两区组刀具寿命 2³ 单次重复设计",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-3.md"
+  },
+  {
+    "number": "7.4",
+    "title": "混杂 ABCD 的两区组化学产率 2⁴ 单次重复设计",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-4.md"
+  },
+  {
+    "number": "7.5",
+    "title": "混杂 ABD、ABC 与 CD 的四区组化学产率 2⁴ 设计",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-5.md"
+  },
+  {
+    "number": "7.6",
+    "title": "混杂 ABCDE 的两区组半导体产率 2⁵ 设计",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-6.md"
+  },
+  {
+    "number": "7.7",
+    "title": "四区组半导体产率 2⁵ 设计的混杂方案与分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-7.md"
+  },
+  {
+    "number": "7.8",
+    "title": "混杂 ACDE、BCD 与 ABE 的四区组半导体产率 2⁵ 设计",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-8.md"
+  },
+  {
+    "number": "7.9",
+    "title": "以试验日期为区组的灌装高度偏差 2³ 试验分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-9.md"
+  },
+  {
+    "number": "7.10",
+    "title": "重复 I 混杂 ABC、重复 II 混杂 AC 的灌装高度部分混杂设计",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-10.md"
+  },
+  {
+    "number": "7.11",
+    "title": "以七次重复为区组的高尔夫推杆 2⁴ 试验及变换分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-11.md"
+  },
+  {
+    "number": "7.12",
+    "title": "四区组 2⁵ 因子设计的混杂方案构建与数据分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-12.md"
+  },
+  {
+    "number": "7.13",
+    "title": "混杂 ABCDE 的两区组 2⁵ 因子设计分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-13.md"
+  },
+  {
+    "number": "7.14",
+    "title": "鱼骨与羟基磷灰石除铅 2³ 试验的四响应区组化分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-14.md"
+  },
+  {
+    "number": "7.15",
+    "title": "混杂 ABCD、ACE 与 ABEF 的八区组 2⁶ 设计构造",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-15.md"
+  },
+  {
+    "number": "7.16",
+    "title": "两区组 2² 混杂设计中 SS_AB = SS_Blocks 的代数证明",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-16.md"
+  },
+  {
+    "number": "7.17",
+    "title": "区组 2 观测值整体平移对例 7.2 过滤速率试验的影响",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-17.md"
+  },
+  {
+    "number": "7.18",
+    "title": "刀具寿命 2³ 试验的三重复部分混杂效应估计与方差分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-18.md"
+  },
+  {
+    "number": "7.19",
+    "title": "每次重复均混杂 ABC 的刀具寿命 2³ 完全混杂设计",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-19.md"
+  },
+  {
+    "number": "7.20",
+    "title": "重复 I 混杂 ABCD、重复 II 混杂 ABC 的 2⁴ 部分混杂分析",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-20.md"
+  },
+  {
+    "number": "7.21",
+    "title": "三次重复 2³ 部分混杂设计（两次 ABC、一次 BC）的构造与方差分析结构",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-21.md"
+  },
+  {
+    "number": "7.22",
+    "title": "两区组二水平设计中区组效应的均值差计算",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-22.md"
+  },
+  {
+    "number": "7.23",
+    "title": "八区组 2⁷ 设计中被混杂交互作用的个数判断",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-23.md"
+  },
+  {
+    "number": "7.24",
+    "title": "混杂 ABCDE 的两区组 2⁵ 设计同区组处理组合判别",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-24.md"
+  },
+  {
+    "number": "7.25",
+    "title": "混杂交互作用与区组效应的可分离性判断",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-25.md"
+  },
+  {
+    "number": "7.26",
+    "title": "混杂 ABCDE 的两区组 2⁵ 因子设计分析及与完全随机设计比较",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-26.md"
+  },
+  {
+    "number": "7.27",
+    "title": "每区组限 6 次运行的四因子 D-最优区组设计",
+    "file": "Exercises/translations_zh/chapter07/exercise-7-27.md"
+  }
+]

@@ -1,0 +1,267 @@
+[
+  {
+    "number": "6.1",
+    "title": "完整 $2^4$ 因子设计模型的自由度",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-1.md"
+  },
+  {
+    "number": "6.2",
+    "title": "两次重复 $2^3$ 因子设计的纯误差自由度",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-2.md"
+  },
+  {
+    "number": "6.3",
+    "title": "两次重复 $2^3$ 约简主效应模型的残差自由度",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-3.md"
+  },
+  {
+    "number": "6.4",
+    "title": "三次重复 $2^3$ 约简模型的残差自由度",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-4.md"
+  },
+  {
+    "number": "6.5",
+    "title": "机床刀具寿命的 $2^3$ 因子试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-5.md"
+  },
+  {
+    "number": "6.6",
+    "title": "刀具寿命的响应曲面图与等高线图",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-6.md"
+  },
+  {
+    "number": "6.7",
+    "title": "刀具寿命因子效应的标准误与 95% 置信区间",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-7.md"
+  },
+  {
+    "number": "6.8",
+    "title": "刀具寿命因子效应的缩放 $t$ 分布参考图",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-8.md"
+  },
+  {
+    "number": "6.9",
+    "title": "印制电路板铣削振动的 $2^2$ 因子试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-9.md"
+  },
+  {
+    "number": "6.10",
+    "title": "带中心点的单次重复刀具寿命 $2^3$ 试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-10.md"
+  },
+  {
+    "number": "6.11",
+    "title": "化学过程产率的 $2^4$ 因子试验与立方图分析",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-11.md"
+  },
+  {
+    "number": "6.12",
+    "title": "培养基与时间对病毒生长影响的 $2^2$ 因子试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-12.md"
+  },
+  {
+    "number": "6.13",
+    "title": "饮料瓶类型与工人对配送时间影响的 $2^2$ 试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-13.md"
+  },
+  {
+    "number": "6.14",
+    "title": "集成电路外延层厚度的 $2^2$ 因子试验与异常值诊断",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-14.md"
+  },
+  {
+    "number": "6.15",
+    "title": "外延层厚度等高线图与 $14.5\\,\\mu\\text{m}$ 工艺设定",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-15.md"
+  },
+  {
+    "number": "6.16",
+    "title": "难控因子下的外延层厚度稳健操作设定",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-16.md"
+  },
+  {
+    "number": "6.17",
+    "title": "由 $2^4$ 效应估计正态概率图确定初步模型",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-17.md"
+  },
+  {
+    "number": "6.18",
+    "title": "判别 $2^4$ 试验中所有主效应是否活跃",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-18.md"
+  },
+  {
+    "number": "6.19",
+    "title": "判别 $2^4$ 试验是否存在显著效应",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-19.md"
+  },
+  {
+    "number": "6.20",
+    "title": "饮料灌装高度偏差的 $2^3$ 因子试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-20.md"
+  },
+  {
+    "number": "6.21",
+    "title": "高尔夫推杆精度的 $2^4$ 因子试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-21.md"
+  },
+  {
+    "number": "6.22",
+    "title": "直邮营销客户响应率的 $2^3$ 因子试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-22.md"
+  },
+  {
+    "number": "6.23",
+    "title": "例 6.2 单次重复 $2^4$ 设计合并高阶交互作用的讨论",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-23.md"
+  },
+  {
+    "number": "6.24",
+    "title": "半导体制造产率的 $2^5$ 因子试验与设计投影",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-24.md"
+  },
+  {
+    "number": "6.25",
+    "title": "带中心点的半导体产率 $2^5$ 试验与弯曲检验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-25.md"
+  },
+  {
+    "number": "6.26",
+    "title": "工艺开发产率的 $2^4$ 试验与设计坍缩",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-26.md"
+  },
+  {
+    "number": "6.27",
+    "title": "工艺开发产率的响应曲面图与实用价值",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-27.md"
+  },
+  {
+    "number": "6.28",
+    "title": "美味布朗尼试验：真重复与重复测量的辨析",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-28.md"
+  },
+  {
+    "number": "6.29",
+    "title": "聚合物分子量与黏度的带中心点 $2^4$ 双响应试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-29.md"
+  },
+  {
+    "number": "6.30",
+    "title": "聚合物分子量与黏度的双响应等高线优化",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-30.md"
+  },
+  {
+    "number": "6.31",
+    "title": "例 6.2 过滤速率试验加 5 个中心点的弯曲检验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-31.md"
+  },
+  {
+    "number": "6.32",
+    "title": "机加工表面粗糙度的 $2^4$ 试验与倒数变换",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-32.md"
+  },
+  {
+    "number": "6.33",
+    "title": "硅片电阻率的 $2^4$ 试验与对数变换",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-33.md"
+  },
+  {
+    "number": "6.34",
+    "title": "带中心点的硅片电阻率 $2^4$ 试验与弯曲检验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-34.md"
+  },
+  {
+    "number": "6.35",
+    "title": "单次重复 $2^5$ 因子试验、投影为 $2^4$ 与最优化",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-35.md"
+  },
+  {
+    "number": "6.36",
+    "title": "表面活性素产量优化的 $2^4$ 因子试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-36.md"
+  },
+  {
+    "number": "6.37",
+    "title": "带 6 个中心点的表面活性素 $2^4$ 试验与弯曲检验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-37.md"
+  },
+  {
+    "number": "6.38",
+    "title": "鱼骨磷灰石与羟基磷灰石除铅性能的 $2^3$ 对比试验",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-38.md"
+  },
+  {
+    "number": "6.39",
+    "title": "$2^k$ 设计预测响应方差与平均响应置信区间推导",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-39.md"
+  },
+  {
+    "number": "6.40",
+    "title": "由效应置信区间长度确定 $2^3$ 设计的重复次数",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-40.md"
+  },
+  {
+    "number": "6.41",
+    "title": "$2^4$ 编码变量回归模型的自然变量点预测",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-41.md"
+  },
+  {
+    "number": "6.42",
+    "title": "单次重复 $2^5$ 因子试验分析（第 9 版重题，同习题 6.35）",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-42.md"
+  },
+  {
+    "number": "6.43",
+    "title": "因子水平偏离设定值对 $2^3$ 一阶回归推断的影响",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-43.md"
+  },
+  {
+    "number": "6.44",
+    "title": "两水平设计中非显著因子效应的期望值",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-44.md"
+  },
+  {
+    "number": "6.45",
+    "title": "半正态效应概率图的横纵坐标定义",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-45.md"
+  },
+  {
+    "number": "6.46",
+    "title": "无重复因子设计的纯误差自由度",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-46.md"
+  },
+  {
+    "number": "6.47",
+    "title": "两次重复 $2^3$ 设计中模型截距的估计",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-47.md"
+  },
+  {
+    "number": "6.48",
+    "title": "加入中心点对截距与因子效应估计的影响",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-48.md"
+  },
+  {
+    "number": "6.49",
+    "title": "向模型中加入不显著项对纯误差均方的影响",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-49.md"
+  },
+  {
+    "number": "6.50",
+    "title": "$2^k$ 因子设计的 $D$ 最优性",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-50.md"
+  },
+  {
+    "number": "6.51",
+    "title": "12 次试验 $D$ 最优设计算法是否会选出 4 个中心点",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-51.md"
+  },
+  {
+    "number": "6.52",
+    "title": "部分重复 $2^3$ 设计的正交性、相对方差与功效分析",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-52.md"
+  },
+  {
+    "number": "6.53",
+    "title": "补全 $2^4$ 因子设计效应贡献率表与正态概率图判别",
+    "file": "Exercises/translations_zh/chapter06/exercise-6-53.md"
+  }
+]

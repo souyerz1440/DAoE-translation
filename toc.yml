@@ -532,6 +532,311 @@ project:
               title: "5.51 由三次重复总和计算区组平方和并更新两因子方差分析"
             - file: Exercises/translations_zh/chapter05/exercise-5-52.md
               title: "5.52 从区组化两因子方差分析表回推完全随机设计结果"
+        - file: Exercises/translations_zh/chapter06.md
+          title: "第 6 章　$2^k$ 因子设计习题"
+          children:
+            - file: Exercises/translations_zh/chapter06/exercise-6-1.md
+              title: "6.1 完整 $2^4$ 因子设计模型的自由度"
+            - file: Exercises/translations_zh/chapter06/exercise-6-2.md
+              title: "6.2 两次重复 $2^3$ 因子设计的纯误差自由度"
+            - file: Exercises/translations_zh/chapter06/exercise-6-3.md
+              title: "6.3 两次重复 $2^3$ 约简主效应模型的残差自由度"
+            - file: Exercises/translations_zh/chapter06/exercise-6-4.md
+              title: "6.4 三次重复 $2^3$ 约简模型的残差自由度"
+            - file: Exercises/translations_zh/chapter06/exercise-6-5.md
+              title: "6.5 机床刀具寿命的 $2^3$ 因子试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-6.md
+              title: "6.6 刀具寿命的响应曲面图与等高线图"
+            - file: Exercises/translations_zh/chapter06/exercise-6-7.md
+              title: "6.7 刀具寿命因子效应的标准误与 95% 置信区间"
+            - file: Exercises/translations_zh/chapter06/exercise-6-8.md
+              title: "6.8 刀具寿命因子效应的缩放 $t$ 分布参考图"
+            - file: Exercises/translations_zh/chapter06/exercise-6-9.md
+              title: "6.9 印制电路板铣削振动的 $2^2$ 因子试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-10.md
+              title: "6.10 带中心点的单次重复刀具寿命 $2^3$ 试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-11.md
+              title: "6.11 化学过程产率的 $2^4$ 因子试验与立方图分析"
+            - file: Exercises/translations_zh/chapter06/exercise-6-12.md
+              title: "6.12 培养基与时间对病毒生长影响的 $2^2$ 因子试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-13.md
+              title: "6.13 饮料瓶类型与工人对配送时间影响的 $2^2$ 试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-14.md
+              title: "6.14 集成电路外延层厚度的 $2^2$ 因子试验与异常值诊断"
+            - file: Exercises/translations_zh/chapter06/exercise-6-15.md
+              title: "6.15 外延层厚度等高线图与 $14.5\\,\\mu\\text{m}$ 工艺设定"
+            - file: Exercises/translations_zh/chapter06/exercise-6-16.md
+              title: "6.16 难控因子下的外延层厚度稳健操作设定"
+            - file: Exercises/translations_zh/chapter06/exercise-6-17.md
+              title: "6.17 由 $2^4$ 效应估计正态概率图确定初步模型"
+            - file: Exercises/translations_zh/chapter06/exercise-6-18.md
+              title: "6.18 判别 $2^4$ 试验中所有主效应是否活跃"
+            - file: Exercises/translations_zh/chapter06/exercise-6-19.md
+              title: "6.19 判别 $2^4$ 试验是否存在显著效应"
+            - file: Exercises/translations_zh/chapter06/exercise-6-20.md
+              title: "6.20 饮料灌装高度偏差的 $2^3$ 因子试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-21.md
+              title: "6.21 高尔夫推杆精度的 $2^4$ 因子试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-22.md
+              title: "6.22 直邮营销客户响应率的 $2^3$ 因子试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-23.md
+              title: "6.23 例 6.2 单次重复 $2^4$ 设计合并高阶交互作用的讨论"
+            - file: Exercises/translations_zh/chapter06/exercise-6-24.md
+              title: "6.24 半导体制造产率的 $2^5$ 因子试验与设计投影"
+            - file: Exercises/translations_zh/chapter06/exercise-6-25.md
+              title: "6.25 带中心点的半导体产率 $2^5$ 试验与弯曲检验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-26.md
+              title: "6.26 工艺开发产率的 $2^4$ 试验与设计坍缩"
+            - file: Exercises/translations_zh/chapter06/exercise-6-27.md
+              title: "6.27 工艺开发产率的响应曲面图与实用价值"
+            - file: Exercises/translations_zh/chapter06/exercise-6-28.md
+              title: "6.28 美味布朗尼试验：真重复与重复测量的辨析"
+            - file: Exercises/translations_zh/chapter06/exercise-6-29.md
+              title: "6.29 聚合物分子量与黏度的带中心点 $2^4$ 双响应试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-30.md
+              title: "6.30 聚合物分子量与黏度的双响应等高线优化"
+            - file: Exercises/translations_zh/chapter06/exercise-6-31.md
+              title: "6.31 例 6.2 过滤速率试验加 5 个中心点的弯曲检验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-32.md
+              title: "6.32 机加工表面粗糙度的 $2^4$ 试验与倒数变换"
+            - file: Exercises/translations_zh/chapter06/exercise-6-33.md
+              title: "6.33 硅片电阻率的 $2^4$ 试验与对数变换"
+            - file: Exercises/translations_zh/chapter06/exercise-6-34.md
+              title: "6.34 带中心点的硅片电阻率 $2^4$ 试验与弯曲检验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-35.md
+              title: "6.35 单次重复 $2^5$ 因子试验、投影为 $2^4$ 与最优化"
+            - file: Exercises/translations_zh/chapter06/exercise-6-36.md
+              title: "6.36 表面活性素产量优化的 $2^4$ 因子试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-37.md
+              title: "6.37 带 6 个中心点的表面活性素 $2^4$ 试验与弯曲检验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-38.md
+              title: "6.38 鱼骨磷灰石与羟基磷灰石除铅性能的 $2^3$ 对比试验"
+            - file: Exercises/translations_zh/chapter06/exercise-6-39.md
+              title: "6.39 $2^k$ 设计预测响应方差与平均响应置信区间推导"
+            - file: Exercises/translations_zh/chapter06/exercise-6-40.md
+              title: "6.40 由效应置信区间长度确定 $2^3$ 设计的重复次数"
+            - file: Exercises/translations_zh/chapter06/exercise-6-41.md
+              title: "6.41 $2^4$ 编码变量回归模型的自然变量点预测"
+            - file: Exercises/translations_zh/chapter06/exercise-6-42.md
+              title: "6.42 单次重复 $2^5$ 因子试验分析（第 9 版重题，同习题 6.35）"
+            - file: Exercises/translations_zh/chapter06/exercise-6-43.md
+              title: "6.43 因子水平偏离设定值对 $2^3$ 一阶回归推断的影响"
+            - file: Exercises/translations_zh/chapter06/exercise-6-44.md
+              title: "6.44 两水平设计中非显著因子效应的期望值"
+            - file: Exercises/translations_zh/chapter06/exercise-6-45.md
+              title: "6.45 半正态效应概率图的横纵坐标定义"
+            - file: Exercises/translations_zh/chapter06/exercise-6-46.md
+              title: "6.46 无重复因子设计的纯误差自由度"
+            - file: Exercises/translations_zh/chapter06/exercise-6-47.md
+              title: "6.47 两次重复 $2^3$ 设计中模型截距的估计"
+            - file: Exercises/translations_zh/chapter06/exercise-6-48.md
+              title: "6.48 加入中心点对截距与因子效应估计的影响"
+            - file: Exercises/translations_zh/chapter06/exercise-6-49.md
+              title: "6.49 向模型中加入不显著项对纯误差均方的影响"
+            - file: Exercises/translations_zh/chapter06/exercise-6-50.md
+              title: "6.50 $2^k$ 因子设计的 $D$ 最优性"
+            - file: Exercises/translations_zh/chapter06/exercise-6-51.md
+              title: "6.51 12 次试验 $D$ 最优设计算法是否会选出 4 个中心点"
+            - file: Exercises/translations_zh/chapter06/exercise-6-52.md
+              title: "6.52 部分重复 $2^3$ 设计的正交性、相对方差与功效分析"
+            - file: Exercises/translations_zh/chapter06/exercise-6-53.md
+              title: "6.53 补全 $2^4$ 因子设计效应贡献率表与正态概率图判别"
+        - file: Exercises/translations_zh/chapter07.md
+          title: "第 7 章　$2^k$ 因子设计中的区组化与混杂习题"
+          children:
+            - file: Exercises/translations_zh/chapter07/exercise-7-1.md
+              title: "7.1 以生产班次为区组的刀具寿命 2³ 因子试验分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-2.md
+              title: "7.2 以四次重复为区组的电路板铣槽振动 2² 试验分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-3.md
+              title: "7.3 混杂 ABC 的两区组刀具寿命 2³ 单次重复设计"
+            - file: Exercises/translations_zh/chapter07/exercise-7-4.md
+              title: "7.4 混杂 ABCD 的两区组化学产率 2⁴ 单次重复设计"
+            - file: Exercises/translations_zh/chapter07/exercise-7-5.md
+              title: "7.5 混杂 ABD、ABC 与 CD 的四区组化学产率 2⁴ 设计"
+            - file: Exercises/translations_zh/chapter07/exercise-7-6.md
+              title: "7.6 混杂 ABCDE 的两区组半导体产率 2⁵ 设计"
+            - file: Exercises/translations_zh/chapter07/exercise-7-7.md
+              title: "7.7 四区组半导体产率 2⁵ 设计的混杂方案与分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-8.md
+              title: "7.8 混杂 ACDE、BCD 与 ABE 的四区组半导体产率 2⁵ 设计"
+            - file: Exercises/translations_zh/chapter07/exercise-7-9.md
+              title: "7.9 以试验日期为区组的灌装高度偏差 2³ 试验分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-10.md
+              title: "7.10 重复 I 混杂 ABC、重复 II 混杂 AC 的灌装高度部分混杂设计"
+            - file: Exercises/translations_zh/chapter07/exercise-7-11.md
+              title: "7.11 以七次重复为区组的高尔夫推杆 2⁴ 试验及变换分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-12.md
+              title: "7.12 四区组 2⁵ 因子设计的混杂方案构建与数据分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-13.md
+              title: "7.13 混杂 ABCDE 的两区组 2⁵ 因子设计分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-14.md
+              title: "7.14 鱼骨与羟基磷灰石除铅 2³ 试验的四响应区组化分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-15.md
+              title: "7.15 混杂 ABCD、ACE 与 ABEF 的八区组 2⁶ 设计构造"
+            - file: Exercises/translations_zh/chapter07/exercise-7-16.md
+              title: "7.16 两区组 2² 混杂设计中 SS_AB = SS_Blocks 的代数证明"
+            - file: Exercises/translations_zh/chapter07/exercise-7-17.md
+              title: "7.17 区组 2 观测值整体平移对例 7.2 过滤速率试验的影响"
+            - file: Exercises/translations_zh/chapter07/exercise-7-18.md
+              title: "7.18 刀具寿命 2³ 试验的三重复部分混杂效应估计与方差分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-19.md
+              title: "7.19 每次重复均混杂 ABC 的刀具寿命 2³ 完全混杂设计"
+            - file: Exercises/translations_zh/chapter07/exercise-7-20.md
+              title: "7.20 重复 I 混杂 ABCD、重复 II 混杂 ABC 的 2⁴ 部分混杂分析"
+            - file: Exercises/translations_zh/chapter07/exercise-7-21.md
+              title: "7.21 三次重复 2³ 部分混杂设计（两次 ABC、一次 BC）的构造与方差分析结构"
+            - file: Exercises/translations_zh/chapter07/exercise-7-22.md
+              title: "7.22 两区组二水平设计中区组效应的均值差计算"
+            - file: Exercises/translations_zh/chapter07/exercise-7-23.md
+              title: "7.23 八区组 2⁷ 设计中被混杂交互作用的个数判断"
+            - file: Exercises/translations_zh/chapter07/exercise-7-24.md
+              title: "7.24 混杂 ABCDE 的两区组 2⁵ 设计同区组处理组合判别"
+            - file: Exercises/translations_zh/chapter07/exercise-7-25.md
+              title: "7.25 混杂交互作用与区组效应的可分离性判断"
+            - file: Exercises/translations_zh/chapter07/exercise-7-26.md
+              title: "7.26 混杂 ABCDE 的两区组 2⁵ 因子设计分析及与完全随机设计比较"
+            - file: Exercises/translations_zh/chapter07/exercise-7-27.md
+              title: "7.27 每区组限 6 次运行的四因子 D-最优区组设计"
+        - file: Exercises/translations_zh/chapter08.md
+          title: 第 8 章　二水平分式因子设计习题
+          children:
+            - file: Exercises/translations_zh/chapter08/exercise-8-1.md
+              title: "8.1 化学工艺开发 $2^{4-1}$ 一半分式设计与统计分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-2.md
+              title: "8.2 等离子刻蚀试验的 $2^{3-1}$ 一半分式设计与分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-3.md
+              title: "8.3 集成电路工艺 $2_{\\mathrm{III}}^{5-2}$ 分式设计与别名分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-4.md
+              title: "8.4 集成电路 $2_{\\mathrm{III}}^{5-2}$ 设计的全折叠增广与去别名分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-5.md
+              title: "8.5 信用卡直邮营销的 $2_{\\mathrm{IV}}^{4-1}$ 一半分式设计与分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-6.md
+              title: "8.6 信用卡营销试验追加另半分式的去别名验证"
+            - file: Exercises/translations_zh/chapter08/exercise-8-7.md
+              title: "8.7 信用卡营销 $2_{\\mathrm{IV}}^{4-1}$ 设计的部分折叠分离 $AB$ 交互作用"
+            - file: Exercises/translations_zh/chapter08/exercise-8-8.md
+              title: "8.8 汽车钢板弹簧自由高度的重复 $2_{\\mathrm{IV}}^{5-1}$ 试验分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-9.md
+              title: "8.9 钢板弹簧试验中抑制淬火油温波动的稳健水平设置"
+            - file: Exercises/translations_zh/chapter08/exercise-8-10.md
+              title: "8.10 两区组 $2_{\\mathrm{V}}^{5-1}$ 半导体工艺分式设计与分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-11.md
+              title: "8.11 产率试验的 $2_{\\mathrm{IV}}^{4-1}$ 主分式分析与 $2^3$ 投影"
+            - file: Exercises/translations_zh/chapter08/exercise-8-12.md
+              title: "8.12 产率试验改用另半分式 $I=-ABCD$ 的分析与比较"
+            - file: Exercises/translations_zh/chapter08/exercise-8-13.md
+              title: "8.13 例 8.1 向 $(A,B)$ 投影为两次重复 $2^2$ 设计的分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-14.md
+              title: "8.14 $2_{\\mathrm{III}}^{5-2}$ 设计构造及其全折叠后的可估效应"
+            - file: Exercises/translations_zh/chapter08/exercise-8-15.md
+              title: "8.15 折叠表 8.19 的 $2_{\\mathrm{III}}^{7-4}$ 构造最小 $2_{\\mathrm{IV}}^{8-4}$ 设计"
+            - file: Exercises/translations_zh/chapter08/exercise-8-16.md
+              title: "8.16 折叠 $2_{\\mathrm{III}}^{5-2}$ 构造 $2_{\\mathrm{IV}}^{6-2}$ 设计并与表 8.10 比较"
+            - file: Exercises/translations_zh/chapter08/exercise-8-17.md
+              title: "8.17 库存系统蒙特卡罗仿真 $2_{\\mathrm{III}}^{5-2}$ 及其单列/全折叠分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-18.md
+              title: "8.18 两区组 $2_{\\mathrm{V}}^{5-1}$ 分式设计的构造与区组混杂分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-19.md
+              title: "8.19 四区组 $2_{\\mathrm{IV}}^{7-2}$ 分式设计的构造与最小区组混杂分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-20.md
+              title: "8.20 $2^4$ 设计的非正则四分之三分式（12 次试验）估计策略"
+            - file: Exercises/translations_zh/chapter08/exercise-8-21.md
+              title: "8.21 环形炉碳阳极粘附填充料的重复 $2_{\\mathrm{III}}^{6-3}$ 试验分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-22.md
+              title: "8.22 半导体基板翘曲度的重复 $2_{\\mathrm{IV}}^{6-2}$ 试验分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-23.md
+              title: "8.23 旋涂机光刻胶厚度的 $2_{\\mathrm{VI}}^{6-1}$ 试验与投影分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-24.md
+              title: "8.24 1985 年黑皮诺葡萄酒酿造的 $2_{\\mathrm{IV}}^{8-4}$ 试验分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-25.md
+              title: "8.25 习题 6.35 的 $2_{\\mathrm{V}}^{5-1}$ 分式分析与三阶别名追查"
+            - file: Exercises/translations_zh/chapter08/exercise-8-26.md
+              title: "8.26 表面活性素生产试验的 $2_{\\mathrm{IV}}^{4-1}$ 分式分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-27.md
+              title: "8.27 磷灰石重金属铅修复试验的重复 $2_{\\mathrm{IV}}^{4-1}$ 双响应分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-28.md
+              title: "8.28 超临界流体萃取甲醛的带中心点 $2_{\\mathrm{V}}^{5-1}$ 双响应分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-29.md
+              title: "8.29 焊膏印刷工艺 $2_{\\mathrm{IV}}^{8-3}$ 双响应试验与优化"
+            - file: Exercises/translations_zh/chapter08/exercise-8-30.md
+              title: "8.30 20 次 Plackett–Burman 直邮营销试验的别名与三维投影分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-31.md
+              title: "8.31 由处理组合反推 $2_{\\mathrm{III}}^{5-2}$ 生成元与完整定义关系"
+            - file: Exercises/translations_zh/chapter08/exercise-8-32.md
+              title: "8.32 $2_{\\mathrm{IV}}^{4-1}$ 设计识别与主效应计算"
+            - file: Exercises/translations_zh/chapter08/exercise-8-33.md
+              title: "8.33 由 $2^{5-1}$ 编码回归方程计算自然水平点预测值"
+            - file: Exercises/translations_zh/chapter08/exercise-8-34.md
+              title: "8.34 $2^{4-1}$ 设计的纯二次弯曲平方和与编码预测值"
+            - file: Exercises/translations_zh/chapter08/exercise-8-35.md
+              title: "8.35 三次重复 $2^{6-2}$ 设计的误差自由度与层次性模型"
+            - file: Exercises/translations_zh/chapter08/exercise-8-36.md
+              title: "8.36 $2_{\\mathrm{IV}}^{5-1}$ 设计的生成元、区组归属与主效应计算"
+            - file: Exercises/translations_zh/chapter08/exercise-8-37.md
+              title: "8.37 $2_{\\mathrm{V}}^{5-1}$ 另半分式设计的生成元、区组与主效应计算"
+            - file: Exercises/translations_zh/chapter08/exercise-8-38.md
+              title: "8.38 $2_{\\mathrm{III}}^{5-2}$ 设计的生成元识别与区组分配"
+            - file: Exercises/translations_zh/chapter08/exercise-8-39.md
+              title: "8.39 $2_{\\mathrm{III}}^{5-2}$ 设计的生成元识别与全折叠分辨度"
+            - file: Exercises/translations_zh/chapter08/exercise-8-40.md
+              title: "8.40 花生超临界 $\\mathrm{CO_2}$ 榨油的 $2_{\\mathrm{V}}^{5-1}$ 试验分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-41.md
+              title: "8.41 克莱斯勒格栅缺陷计数数据的 $2_{\\mathrm{III}}^{9-5}$ 试验与方差稳定变换"
+            - file: Exercises/translations_zh/chapter08/exercise-8-42.md
+              title: "8.42 半导体晶体管增益的 $2_{\\mathrm{IV}}^{6-2}$ 试验与目标窗口优化"
+            - file: Exercises/translations_zh/chapter08/exercise-8-43.md
+              title: "8.43 齿轮热处理渗碳层厚度的 $2_{\\mathrm{IV}}^{6-2}$ 试验分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-44.md
+              title: "8.44 干汤料包装灌装变异性的 $2_{\\mathrm{V}}^{5-1}$ 试验分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-45.md
+              title: "8.45 $2_{\\mathrm{IV}}^{6-2}$ 设计按列 $B$ 与列 $E$ 单列折叠的比较"
+            - file: Exercises/translations_zh/chapter08/exercise-8-46.md
+              title: "8.46 $2_{\\mathrm{IV}}^{7-3}$ 设计反转列 $A$ 折叠后的别名结构"
+            - file: Exercises/translations_zh/chapter08/exercise-8-47.md
+              title: "8.47 $2_{\\mathrm{IV}}^{7-3}$ 设计反转列 $B$ 折叠及其与列 $A$ 折叠的比较"
+            - file: Exercises/translations_zh/chapter08/exercise-8-48.md
+              title: "8.48 $2_{\\mathrm{IV}}^{7-3}$ 设计基于列 $A$ 的部分折叠正负号比较"
+            - file: Exercises/translations_zh/chapter08/exercise-8-49.md
+              title: "8.49 $2_{\\mathrm{IV}}^{6-2}$ 设计反转列 $A$ 并保留 $C=+$ 的部分折叠别名分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-50.md
+              title: "8.50 $2_{\\mathrm{III}}^{7-4}$ 设计基于列 $A$ 的部分折叠别名分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-51.md
+              title: "8.51 $2_{\\mathrm{III}}^{5-2}$ 设计基于列 $A$ 的部分折叠别名分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-52.md
+              title: "8.52 例 8.1 的部分折叠设计分离 $AC, BD, AD, BC$ 交互作用"
+            - file: Exercises/translations_zh/chapter08/exercise-8-53.md
+              title: "8.53 基于 PB12 构造 $k=8, N=6$ 的超饱和设计"
+            - file: Exercises/translations_zh/chapter08/exercise-8-54.md
+              title: "8.54 焊膏印刷 $2_{\\mathrm{IV}}^{8-3}$ 设计分离 $AB$ 交互作用的部分折叠方案"
+            - file: Exercises/translations_zh/chapter08/exercise-8-55.md
+              title: "8.55 基于 PB20 构造 $k=12, N=10$ 的超饱和设计"
+            - file: Exercises/translations_zh/chapter08/exercise-8-56.md
+              title: "8.56 习题 6.42 的 $2_{\\mathrm{V}}^{5-1}$ 主分式分析与全因子比较"
+            - file: Exercises/translations_zh/chapter08/exercise-8-57.md
+              title: "8.57 习题 6.42 的 $2_{\\mathrm{V}}^{5-1}$ 另半分式分析及与主分式对比"
+            - file: Exercises/translations_zh/chapter08/exercise-8-58.md
+              title: "8.58 习题 6.42 的 $2_{\\mathrm{III}}^{5-2}$ 主分式与全折叠分析"
+            - file: Exercises/translations_zh/chapter08/exercise-8-59.md
+              title: "8.59 $2_{\\mathrm{III}}^{5-2}$ 全折叠设计与两个 $2_{\\mathrm{V}}^{5-1}$ 一半分式的比较"
+            - file: Exercises/translations_zh/chapter08/exercise-8-60.md
+              title: "8.60 两水平分式因子设计分辨度的定义"
+            - file: Exercises/translations_zh/chapter08/exercise-8-61.md
+              title: "8.61 一半分式设计的最大可能分辨度"
+            - file: Exercises/translations_zh/chapter08/exercise-8-62.md
+              title: "8.62 12 次 Plackett–Burman 设计的正则性判断"
+            - file: Exercises/translations_zh/chapter08/exercise-8-63.md
+              title: "8.63 $2^{k-p}$ 设计的投影性质判断"
+            - file: Exercises/translations_zh/chapter08/exercise-8-64.md
+              title: "8.64 筛选试验中因子水平数与探索区域的选择"
+            - file: Exercises/translations_zh/chapter08/exercise-8-65.md
+              title: "8.65 $2^{4-1}$ 主分式与另半分式序贯运行时的区组混杂"
+            - file: Exercises/translations_zh/chapter08/exercise-8-66.md
+              title: "8.66 $2^{k-2}$ 设计中每个效应的别名个数"
+            - file: Exercises/translations_zh/chapter08/exercise-8-67.md
+              title: "8.67 $2^{k-3}$ 设计完整定义关系的字数"
+            - file: Exercises/translations_zh/chapter08/exercise-8-68.md
+              title: "8.68 分式因子设计偏差（aberration）与定义字长的关系"
     - file: Chapter 01/translations_zh/00_Introduction_zh.md
       title: 第 1 章 引言
       children:

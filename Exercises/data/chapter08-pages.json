@@ -1,0 +1,342 @@
+[
+  {
+    "number": "8.1",
+    "title": "化学工艺开发 $2^{4-1}$ 一半分式设计与统计分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-1.md"
+  },
+  {
+    "number": "8.2",
+    "title": "等离子刻蚀试验的 $2^{3-1}$ 一半分式设计与分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-2.md"
+  },
+  {
+    "number": "8.3",
+    "title": "集成电路工艺 $2_{\\mathrm{III}}^{5-2}$ 分式设计与别名分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-3.md"
+  },
+  {
+    "number": "8.4",
+    "title": "集成电路 $2_{\\mathrm{III}}^{5-2}$ 设计的全折叠增广与去别名分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-4.md"
+  },
+  {
+    "number": "8.5",
+    "title": "信用卡直邮营销的 $2_{\\mathrm{IV}}^{4-1}$ 一半分式设计与分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-5.md"
+  },
+  {
+    "number": "8.6",
+    "title": "信用卡营销试验追加另半分式的去别名验证",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-6.md"
+  },
+  {
+    "number": "8.7",
+    "title": "信用卡营销 $2_{\\mathrm{IV}}^{4-1}$ 设计的部分折叠分离 $AB$ 交互作用",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-7.md"
+  },
+  {
+    "number": "8.8",
+    "title": "汽车钢板弹簧自由高度的重复 $2_{\\mathrm{IV}}^{5-1}$ 试验分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-8.md"
+  },
+  {
+    "number": "8.9",
+    "title": "钢板弹簧试验中抑制淬火油温波动的稳健水平设置",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-9.md"
+  },
+  {
+    "number": "8.10",
+    "title": "两区组 $2_{\\mathrm{V}}^{5-1}$ 半导体工艺分式设计与分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-10.md"
+  },
+  {
+    "number": "8.11",
+    "title": "产率试验的 $2_{\\mathrm{IV}}^{4-1}$ 主分式分析与 $2^3$ 投影",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-11.md"
+  },
+  {
+    "number": "8.12",
+    "title": "产率试验改用另半分式 $I=-ABCD$ 的分析与比较",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-12.md"
+  },
+  {
+    "number": "8.13",
+    "title": "例 8.1 向 $(A,B)$ 投影为两次重复 $2^2$ 设计的分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-13.md"
+  },
+  {
+    "number": "8.14",
+    "title": "$2_{\\mathrm{III}}^{5-2}$ 设计构造及其全折叠后的可估效应",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-14.md"
+  },
+  {
+    "number": "8.15",
+    "title": "折叠表 8.19 的 $2_{\\mathrm{III}}^{7-4}$ 构造最小 $2_{\\mathrm{IV}}^{8-4}$ 设计",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-15.md"
+  },
+  {
+    "number": "8.16",
+    "title": "折叠 $2_{\\mathrm{III}}^{5-2}$ 构造 $2_{\\mathrm{IV}}^{6-2}$ 设计并与表 8.10 比较",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-16.md"
+  },
+  {
+    "number": "8.17",
+    "title": "库存系统蒙特卡罗仿真 $2_{\\mathrm{III}}^{5-2}$ 及其单列/全折叠分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-17.md"
+  },
+  {
+    "number": "8.18",
+    "title": "两区组 $2_{\\mathrm{V}}^{5-1}$ 分式设计的构造与区组混杂分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-18.md"
+  },
+  {
+    "number": "8.19",
+    "title": "四区组 $2_{\\mathrm{IV}}^{7-2}$ 分式设计的构造与最小区组混杂分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-19.md"
+  },
+  {
+    "number": "8.20",
+    "title": "$2^4$ 设计的非正则四分之三分式（12 次试验）估计策略",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-20.md"
+  },
+  {
+    "number": "8.21",
+    "title": "环形炉碳阳极粘附填充料的重复 $2_{\\mathrm{III}}^{6-3}$ 试验分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-21.md"
+  },
+  {
+    "number": "8.22",
+    "title": "半导体基板翘曲度的重复 $2_{\\mathrm{IV}}^{6-2}$ 试验分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-22.md"
+  },
+  {
+    "number": "8.23",
+    "title": "旋涂机光刻胶厚度的 $2_{\\mathrm{VI}}^{6-1}$ 试验与投影分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-23.md"
+  },
+  {
+    "number": "8.24",
+    "title": "1985 年黑皮诺葡萄酒酿造的 $2_{\\mathrm{IV}}^{8-4}$ 试验分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-24.md"
+  },
+  {
+    "number": "8.25",
+    "title": "习题 6.35 的 $2_{\\mathrm{V}}^{5-1}$ 分式分析与三阶别名追查",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-25.md"
+  },
+  {
+    "number": "8.26",
+    "title": "表面活性素生产试验的 $2_{\\mathrm{IV}}^{4-1}$ 分式分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-26.md"
+  },
+  {
+    "number": "8.27",
+    "title": "磷灰石重金属铅修复试验的重复 $2_{\\mathrm{IV}}^{4-1}$ 双响应分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-27.md"
+  },
+  {
+    "number": "8.28",
+    "title": "超临界流体萃取甲醛的带中心点 $2_{\\mathrm{V}}^{5-1}$ 双响应分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-28.md"
+  },
+  {
+    "number": "8.29",
+    "title": "焊膏印刷工艺 $2_{\\mathrm{IV}}^{8-3}$ 双响应试验与优化",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-29.md"
+  },
+  {
+    "number": "8.30",
+    "title": "20 次 Plackett–Burman 直邮营销试验的别名与三维投影分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-30.md"
+  },
+  {
+    "number": "8.31",
+    "title": "由处理组合反推 $2_{\\mathrm{III}}^{5-2}$ 生成元与完整定义关系",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-31.md"
+  },
+  {
+    "number": "8.32",
+    "title": "$2_{\\mathrm{IV}}^{4-1}$ 设计识别与主效应计算",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-32.md"
+  },
+  {
+    "number": "8.33",
+    "title": "由 $2^{5-1}$ 编码回归方程计算自然水平点预测值",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-33.md"
+  },
+  {
+    "number": "8.34",
+    "title": "$2^{4-1}$ 设计的纯二次弯曲平方和与编码预测值",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-34.md"
+  },
+  {
+    "number": "8.35",
+    "title": "三次重复 $2^{6-2}$ 设计的误差自由度与层次性模型",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-35.md"
+  },
+  {
+    "number": "8.36",
+    "title": "$2_{\\mathrm{IV}}^{5-1}$ 设计的生成元、区组归属与主效应计算",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-36.md"
+  },
+  {
+    "number": "8.37",
+    "title": "$2_{\\mathrm{V}}^{5-1}$ 另半分式设计的生成元、区组与主效应计算",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-37.md"
+  },
+  {
+    "number": "8.38",
+    "title": "$2_{\\mathrm{III}}^{5-2}$ 设计的生成元识别与区组分配",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-38.md"
+  },
+  {
+    "number": "8.39",
+    "title": "$2_{\\mathrm{III}}^{5-2}$ 设计的生成元识别与全折叠分辨度",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-39.md"
+  },
+  {
+    "number": "8.40",
+    "title": "花生超临界 $\\mathrm{CO_2}$ 榨油的 $2_{\\mathrm{V}}^{5-1}$ 试验分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-40.md"
+  },
+  {
+    "number": "8.41",
+    "title": "克莱斯勒格栅缺陷计数数据的 $2_{\\mathrm{III}}^{9-5}$ 试验与方差稳定变换",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-41.md"
+  },
+  {
+    "number": "8.42",
+    "title": "半导体晶体管增益的 $2_{\\mathrm{IV}}^{6-2}$ 试验与目标窗口优化",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-42.md"
+  },
+  {
+    "number": "8.43",
+    "title": "齿轮热处理渗碳层厚度的 $2_{\\mathrm{IV}}^{6-2}$ 试验分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-43.md"
+  },
+  {
+    "number": "8.44",
+    "title": "干汤料包装灌装变异性的 $2_{\\mathrm{V}}^{5-1}$ 试验分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-44.md"
+  },
+  {
+    "number": "8.45",
+    "title": "$2_{\\mathrm{IV}}^{6-2}$ 设计按列 $B$ 与列 $E$ 单列折叠的比较",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-45.md"
+  },
+  {
+    "number": "8.46",
+    "title": "$2_{\\mathrm{IV}}^{7-3}$ 设计反转列 $A$ 折叠后的别名结构",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-46.md"
+  },
+  {
+    "number": "8.47",
+    "title": "$2_{\\mathrm{IV}}^{7-3}$ 设计反转列 $B$ 折叠及其与列 $A$ 折叠的比较",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-47.md"
+  },
+  {
+    "number": "8.48",
+    "title": "$2_{\\mathrm{IV}}^{7-3}$ 设计基于列 $A$ 的部分折叠正负号比较",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-48.md"
+  },
+  {
+    "number": "8.49",
+    "title": "$2_{\\mathrm{IV}}^{6-2}$ 设计反转列 $A$ 并保留 $C=+$ 的部分折叠别名分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-49.md"
+  },
+  {
+    "number": "8.50",
+    "title": "$2_{\\mathrm{III}}^{7-4}$ 设计基于列 $A$ 的部分折叠别名分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-50.md"
+  },
+  {
+    "number": "8.51",
+    "title": "$2_{\\mathrm{III}}^{5-2}$ 设计基于列 $A$ 的部分折叠别名分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-51.md"
+  },
+  {
+    "number": "8.52",
+    "title": "例 8.1 的部分折叠设计分离 $AC, BD, AD, BC$ 交互作用",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-52.md"
+  },
+  {
+    "number": "8.53",
+    "title": "基于 PB12 构造 $k=8, N=6$ 的超饱和设计",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-53.md"
+  },
+  {
+    "number": "8.54",
+    "title": "焊膏印刷 $2_{\\mathrm{IV}}^{8-3}$ 设计分离 $AB$ 交互作用的部分折叠方案",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-54.md"
+  },
+  {
+    "number": "8.55",
+    "title": "基于 PB20 构造 $k=12, N=10$ 的超饱和设计",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-55.md"
+  },
+  {
+    "number": "8.56",
+    "title": "习题 6.42 的 $2_{\\mathrm{V}}^{5-1}$ 主分式分析与全因子比较",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-56.md"
+  },
+  {
+    "number": "8.57",
+    "title": "习题 6.42 的 $2_{\\mathrm{V}}^{5-1}$ 另半分式分析及与主分式对比",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-57.md"
+  },
+  {
+    "number": "8.58",
+    "title": "习题 6.42 的 $2_{\\mathrm{III}}^{5-2}$ 主分式与全折叠分析",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-58.md"
+  },
+  {
+    "number": "8.59",
+    "title": "$2_{\\mathrm{III}}^{5-2}$ 全折叠设计与两个 $2_{\\mathrm{V}}^{5-1}$ 一半分式的比较",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-59.md"
+  },
+  {
+    "number": "8.60",
+    "title": "两水平分式因子设计分辨度的定义",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-60.md"
+  },
+  {
+    "number": "8.61",
+    "title": "一半分式设计的最大可能分辨度",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-61.md"
+  },
+  {
+    "number": "8.62",
+    "title": "12 次 Plackett–Burman 设计的正则性判断",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-62.md"
+  },
+  {
+    "number": "8.63",
+    "title": "$2^{k-p}$ 设计的投影性质判断",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-63.md"
+  },
+  {
+    "number": "8.64",
+    "title": "筛选试验中因子水平数与探索区域的选择",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-64.md"
+  },
+  {
+    "number": "8.65",
+    "title": "$2^{4-1}$ 主分式与另半分式序贯运行时的区组混杂",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-65.md"
+  },
+  {
+    "number": "8.66",
+    "title": "$2^{k-2}$ 设计中每个效应的别名个数",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-66.md"
+  },
+  {
+    "number": "8.67",
+    "title": "$2^{k-3}$ 设计完整定义关系的字数",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-67.md"
+  },
+  {
+    "number": "8.68",
+    "title": "分式因子设计偏差（aberration）与定义字长的关系",
+    "file": "Exercises/translations_zh/chapter08/exercise-8-68.md"
+  }
+]

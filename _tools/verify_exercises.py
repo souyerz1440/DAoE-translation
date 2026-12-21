@@ -11,11 +11,13 @@ import os
 os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'_out/exercises/matplotlib'))
 all_pages = [ROOT/'Exercises'/'index.md']
 manifest=json.loads((ROOT/'Exercises/data/pages.json').read_text(encoding='utf8'))
-expected_numbers=[f'{ch}.{n}' for ch,total in [(1,12),(2,60),(3,71),(4,59),(5,52)] for n in range(1,total+1)]
+CHAPTER_COUNTS = [(1,12),(2,60),(3,71),(4,59),(5,52),(6,53),(7,27),(8,68)]
+TOTAL_EXERCISES = sum(total for _, total in CHAPTER_COUNTS)
+expected_numbers=[f'{ch}.{n}' for ch,total in CHAPTER_COUNTS for n in range(1,total+1)]
 assert [item['number'] for item in manifest]==expected_numbers
-assert len({item['file'] for item in manifest})==254
+assert len({item['file'] for item in manifest})==TOTAL_EXERCISES
 toc=(ROOT/'toc.yml').read_text(encoding='utf8')
-for chapter,count in [(1,12),(2,60),(3,71),(4,59),(5,52)]:
+for chapter,count in CHAPTER_COUNTS:
     page=ROOT/'Exercises'/'translations_zh'/f'chapter{chapter:02}.md'
     text=page.read_text(encoding='utf8')
     numbers=[int(x) for x in re.findall(rf'^\| \[{chapter}\.(\d+)\]',text,re.M)]
@@ -42,7 +44,7 @@ for chapter,count in [(1,12),(2,60),(3,71),(4,59),(5,52)]:
         assert toc.count(f'- file: {rel}\n')==1,rel
         pos=expected_numbers.index(f'{chapter}.{n}')
         if pos: assert f'[上一题 {expected_numbers[pos-1]}]' in body
-        if pos<253: assert f'[下一题 {expected_numbers[pos+1]}]' in body
+        if pos<TOTAL_EXERCISES-1: assert f'[下一题 {expected_numbers[pos+1]}]' in body
         all_pages.append(single)
     print(f'Chapter {chapter}: {count} independent pages, directory entries and previous/next links')
 
@@ -182,4 +184,8 @@ if importlib.util.find_spec('numpy'):
     text510=(ROOT/'Exercises/translations_zh/chapter05/exercise-5-10.md').read_text(encoding='utf8')
     assert '-20.5157' in text510 and '-11.4843' in text510
     print('Chapter 5: independent 2F/3F/blocked ANOVA, Tukey nonadditivity, and corrected CI/RCBD/CRD cases verified')
-print('PASS: 254 exercises')
+    import runpy as _runpy
+    _runpy.run_path(str(ROOT/'_tools/verify_chapter06_exercises.py'), run_name='__main__')
+    _runpy.run_path(str(ROOT/'_tools/verify_chapter07_exercises.py'), run_name='__main__')
+    _runpy.run_path(str(ROOT/'_tools/verify_chapter08_exercises.py'), run_name='__main__')
+print(f'PASS: {TOTAL_EXERCISES} exercises')

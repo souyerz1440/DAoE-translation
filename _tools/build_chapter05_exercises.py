@@ -2900,6 +2900,8 @@ for n, (title, q, a, source) in sorted(P.items()):
     ]
     if n < 52:
         nav.append(f'[下一题 5.{n + 1}](./exercise-5-{n + 1}.md) →')
+    elif (ROOT / 'Exercises/translations_zh/chapter06/exercise-6-1.md').is_file():
+        nav.append('[下一题 6.1](../chapter06/exercise-6-1.md) →')
     rel_block = ''
     if n in RELATED:
         rel_links = ' · '.join(f'[{r}]({ex_link_5(r)})' for r in RELATED[n])
@@ -2967,22 +2969,26 @@ description: 第9版第五章52道习题及解答
 
 manifest_path = ROOT / 'Exercises/data/pages.json'
 existing = json.loads(manifest_path.read_text(encoding='utf8'))
-manifest_path.write_text(json.dumps([v for v in existing if not v['number'].startswith('5.')] + manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+before = [v for v in existing if int(v['number'].split('.')[0]) < 5]
+after = [v for v in existing if int(v['number'].split('.')[0]) > 5]
+manifest_path.write_text(json.dumps(before + manifest + after, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
 
 tocpath = ROOT / 'toc.yml'
 toc = tocpath.read_text(encoding='utf8')
 start = toc.find('        - file: Exercises/translations_zh/chapter05.md')
-end = toc.index('    - file: Chapter 01/')
+ch6_pos = toc.find('        - file: Exercises/translations_zh/chapter06.md')
+end = ch6_pos if ch6_pos >= 0 else toc.index('    - file: Chapter 01/')
 if start >= 0:
     toc = toc[:start] + toc[end:]
-end = toc.index('    - file: Chapter 01/')
+ch6_pos = toc.find('        - file: Exercises/translations_zh/chapter06.md')
+end = ch6_pos if ch6_pos >= 0 else toc.index('    - file: Chapter 01/')
 lines = [
     '        - file: Exercises/translations_zh/chapter05.md',
     '          title: 第 5 章　因子设计导论习题',
     '          children:',
 ]
 for v in manifest:
-    lines.extend([f'            - file: {v["file"]}', f'              title: "{v["number"]} {v["title"]}"'])
+    lines.extend([f'            - file: {v["file"]}', f'              title: {json.dumps(v["number"] + " " + v["title"], ensure_ascii=False)}'])
 toc_updated = toc[:end] + '\n'.join(lines) + '\n' + toc[end:]
 tocpath.write_bytes(toc_updated.replace('\r\n', '\n').replace('\n', '\r\n').encode('utf8'))
 

@@ -1765,7 +1765,7 @@ ans29 = '\n\n'.join([
          + f'\n\n**结论**：$A$、$C$、$AB$ 高度显著（$P<0.0001$）；纯二次弯曲 $F_0={f(res29_mw_red["ss_curv"]/res29_mw_red["mse"])}, P={fp(stats.f.sf(res29_mw_red["ss_curv"]/res29_mw_red["mse"],1,14))}$，失拟检验 $P={fp(stats.f.sf((res29_mw_red["ss_lof"]/11)/(res29_mw_red["ss_pe"]/3),11,3))}$，**均无显著弯曲或失拟迹象**。'),
     part('c', '分子量回归模型',
          '由于弯曲不显著，使用全部 20 次观测总均值作为截距，得编码变量预测模型：\n\n'
-         f'$${reg_eq_coded(res29_mw_red, response_sym=r"\\hat y_{\\text{MW}}", use_grand=True)}$$\n\n'
+         f'$${reg_eq_coded(res29_mw_red, response_sym=r"\hat y_{\text{MW}}", use_grand=True)}$$\n\n'
          '其中 $x_1=(A-110)/10, x_2=(B-6)/2, x_3=(C-25)/5$。'),
     part('d', '分子量残差诊断',
          '![习题 6.29 分子量残差诊断图](../../images/ch6-29-diag-mw.png)\n\n'
@@ -1778,7 +1778,7 @@ ans29 = '\n\n'.join([
          + anova_table(res29_vis_red['anova_rows'])
          + f'\n\n$A$ 与 $B$ 均高度显著（$P<0.0001$）；纯二次弯曲检验 $F_0={f(res29_vis_red["ss_curv"]/res29_vis_red["mse"])}, P={fp(stats.f.sf(res29_vis_red["ss_curv"]/res29_vis_red["mse"],1,16))}$，**无弯曲迹象**。\n\n'
          '**3. 黏度编码回归模型**：\n\n'
-         f'$${reg_eq_coded(res29_vis_red, response_sym=r"\\hat y_{\\text{Vis}}", use_grand=True)}$$\n\n'
+         f'$${reg_eq_coded(res29_vis_red, response_sym=r"\hat y_{\text{Vis}}", use_grand=True)}$$\n\n'
          '**4. 黏度残差诊断**：\n\n![习题 6.29 黏度残差诊断图](../../images/ch6-29-diag-vis.png)\n\n'
          + RESID_NOTE_WITH_ORDER + ' 残差满足正态性、独立性与方差齐性假定，模型充分。'),
 ])
@@ -1928,7 +1928,7 @@ ans32 = '\n\n'.join([
     part('d', '编码变量与自然变量预测方程',
          '基于更优的 $1/y$ 变换模型：\n'
          '- **编码变量方程**（$x_1=(A-13.5)/1.5, x_2=(B-350)/50, x_3=(C-12.5)/2.5$）：\n\n'
-         f'$${reg_eq_coded(res32_inv_red, response_sym=r"\\widehat{1/y}")}$$\n\n'
+         f'$${reg_eq_coded(res32_inv_red, response_sym=r"\widehat{1/y}")}$$\n\n'
          '- **自然变量方程**（代入编码换算并合并同类项）：\n\n'
          f'$$\\widehat{{1/y}} = {nat_0:.4f} {nat_A:+.4f}A {nat_B:+.4f}B {nat_C:+.4f}C {nat_AB:+.4f}AB,$$\n\n'
          '相应地，预测表面粗糙度为 $\\hat y = (\\widehat{1/y})^{-1}$。'),
@@ -1981,7 +1981,7 @@ ans33 = '\n\n'.join([
          f'**变换评价**：$\\ln(y)$ 变换不仅彻底消除了漏斗形异方差、显著改善了残差正态性，还将原来需 3 项的模型简化为仅含 $A,B$ 两个主效应的可加模型（$R^2={res33_ln_red["r2"]*100:.2f}\\%, F_0={f((res33_ln_red["ss_model"]/2)/res33_ln_red["mse"])}$），因此该变换**极为有益**。'),
     part('d', '编码变量预测模型',
          '在对数尺度下的编码变量预测模型为：\n\n'
-         f'$${reg_eq_coded(res33_ln_red, response_sym=r"\\widehat{\\ln y}")}$$\n\n'
+         f'$${reg_eq_coded(res33_ln_red, response_sym=r"\widehat{\ln y}")}$$\n\n'
          f'还原至原始电阻率尺度：$\\hat y = \\exp({res33_ln_red["y_grand"]:.4f} + {res33_ln_red["effects"]["A"]/2:.4f}x_1 {res33_ln_red["effects"]["B"]/2:+.4f}x_2)$。'),
 ])
 add_page(33, '硅片电阻率的 $2^4$ 试验与对数变换', q33, ans33, '对应 `Exercises/ch06.pdf` 的 6.33。')

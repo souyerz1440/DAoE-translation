@@ -375,7 +375,7 @@ def build_part2(add_page):
              + MODEL_2KP + '\n\n'
              '由半正态概率图清晰识别出最显著的因子为 **$D$（终转速，$+215.23$）、$E$（加速度，$-174.19$）、$B$（光刻胶批次，$+67.02$）** 及交互作用 **$DE$（$+41.94$）**（其次 $F$ 效应 $-25.73$ 相对小得多）。对模型 $B,D,E,DE$ 进行方差分析：\n\n'
              + anova_table(fit23_avg['rows']) + '\n\n'
-             f'编码模型：{format_coded_eq(fit23_avg)}（$R^2={f(fit23_avg["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit23_avg["r2_adj"])}$，$MS_E={f(fit23_avg["mse"])}$）。'
+             f'编码模型：\n\n{format_coded_eq(fit23_avg)}\n\n（$R^2={f(fit23_avg["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit23_avg["r2_adj"])}$，$MS_E={f(fit23_avg["mse"])}$）。'
              '全部四项均高度显著（$P<0.01$）。\n\n' + fig23_diag),
         part('c', '涂胶体积（$A$）不显著的工程意义',
              f'因子 $A$（涂胶体积 $3\\,\\mathrm{{cc}}$ vs $5\\,\\mathrm{{cc}}$）的主效应仅为 ${f(effs23_avg[0]["effect"])}$（贡献率仅 $0.06\\%$），且与所有其他因子的交互作用均微不足道。'
@@ -585,7 +585,7 @@ def build_part2(add_page):
              '注意：由于 $C$ 与 $D$ 主效应最大，按效应遗传原则，$AB+CD=+11.0$ 很可能实际来自 **$CD$ 交互作用**（而非 $AB$）！'
              '无论纳入 $A,B,C,D,AB$（按参考答案层次性，误差由 $AC+BD, AD+BC$ 组成，$df_E=2$）还是更简洁的投影模型 $C,D,CD$（此时 $df_E=4$），方差分析均清晰指出 $C,D$ 及 $AB+CD$ 高度显著：\n\n'
              + anova_table(fit26['rows']) + '\n\n'
-             f'编码模型：{format_coded_eq(fit26)}（$R^2={f(fit26["r2"])}$，$MS_E={f(fit26["mse"])}$）。'
+             f'编码模型：\n\n{format_coded_eq(fit26)}\n\n（$R^2={f(fit26["r2"])}$，$MS_E={f(fit26["mse"])}$）。'
              '若按效应遗传只保留 $C,D,CD$（投射为两次重复的 $2^2$ 设计），$C,D,CD$ 同样显著（$MS_E=4.375, F_{CD}=55.31, P=0.00174$）。'),
         part('b', '与习题 6.36 全因子试验的比较',
              '在习题 6.36 完整 $2^4$（含中心点）分析中，发现显著项主要是 **$C$（$\\mathrm{FeSO_4}$）、$D$（$\\mathrm{MnSO_4}$）及 $CD$ 交互作用**（同时还存在显著的纯二次弯曲）。'
@@ -788,11 +788,11 @@ def build_part2(add_page):
              MODEL_2KP + '\n\n'
              '**1. 体积匹配比（PVM）**：最大效应依次为 $D$（温度，$+0.11875$）、$F$（清洗间隔，$+0.0475$）、$AD+BG$（$-0.02375$）、$BD+AG$（$+0.02125$）等。\n\n'
              + fig29_ep + '\n\n' + anova_table(fit29_pvm['rows']) + '\n\n'
-             f'编码方程：{format_coded_eq(fit29_pvm, r"\\widehat{\\mathrm{PVM}}")}（$R^2={f(fit29_pvm["r2"])}$，$MS_E={f(fit29_pvm["mse"])}$）。'
+             f'编码方程：\n\n{format_coded_eq(fit29_pvm, r"\widehat{\mathrm{PVM}}")}\n\n（$R^2={f(fit29_pvm["r2"])}$，$MS_E={f(fit29_pvm["mse"])}$）。'
              '温度 $D$ 与清洗间隔 $F$ 极显著增大 PVM（$P<0.0001$），$AD+BG$ 亦显著（$P=0.043$）。\n\n'
              '**2. 单位不合格数（NPU）**：最大效应依次为 $D$（温度，$+9.0625$）、$F$（清洗间隔，$+3.6875$）、$B$（印刷速度，$+2.4375$）、$H$（相对湿度，$+2.0625$）、$G$（脱模速度，$+1.9375$）。\n\n'
              + fig29_en + '\n\n' + anova_table(fit29_npu['rows']) + '\n\n'
-             f'编码方程：{format_coded_eq(fit29_npu, r"\\widehat{\\mathrm{NPU}}")}（$R^2={f(fit29_npu["r2"])}$，$MS_E={f(fit29_npu["mse"])}$）。'
+             f'编码方程：\n\n{format_coded_eq(fit29_npu, r"\widehat{\mathrm{NPU}}")}\n\n（$R^2={f(fit29_npu["r2"])}$，$MS_E={f(fit29_npu["mse"])}$）。'
              '降低温度 $D$、缩短清洗间隔 $F$、降低印刷速度 $B$、湿度 $H$ 和脱模速度 $G$ 均能显著减少印刷缺陷。'),
         part('d', '残差诊断（采用真实运行顺序）',
              fig29_dp + '\n\n' + fig29_dn + '\n\n'
@@ -905,7 +905,7 @@ def build_part2(add_page):
              + anova_table(fit30_sgr['rows']) + '\n\n'
              f'结果彻底证实：**$S$（$P={f(fit30_sgr["p"][1])}$）、$G$（$P={f(fit30_sgr["p"][2])}$）与 $SG$ 交互作用（$P={f(fit30_sgr["p"][4])}$）全部极显著**，'
              f'而主效应 $R$（$P={f(fit30_sgr["p"][3])}$）及 $SR,GR,SGR$ 全部不显著！'
-             f'精简模型（仅保留 $S,G,SG$，$R^2={f(fit30_sg["r2"])}$）的编码方程为 {format_coded_eq(fit30_sg)}。\n\n' + fig30_int),
+             f'精简模型（仅保留 $S,G,SG$，$R^2={f(fit30_sg["r2"])}$）的编码方程为\n\n{format_coded_eq(fit30_sg)}\n\n' + fig30_int),
     ])
     add_page(30, '20 次 Plackett–Burman 直邮营销试验的别名与三维投影分析', q30, a30,
              '对应 `Exercises/ch08.pdf` 的 8.30；独立编程验证全部 2907 个别名权重、$(S,G,R)$ 投影与 Type III 回归 ANOVA。')

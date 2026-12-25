@@ -475,7 +475,7 @@ def build_part3(add_page):
              MODEL_2KP + '\n\n'
              '对模型 $D, F, AD$（注：$[AD]=AD+CH+\\cdots$）进行方差分析：\n\n'
              + anova_table(fit41_c['rows']) + '\n\n'
-             f'编码方程：{format_coded_eq(fit41_c)}（$R^2={f(fit41_c["r2"])}$，$MS_E={f(fit41_c["mse"])}$）。'),
+             f'编码方程：\n\n{format_coded_eq(fit41_c)}\n\n（$R^2={f(fit41_c["r2"])}$，$MS_E={f(fit41_c["mse"])}$）。'),
         part('d', '原始尺度残差诊断',
              fig41_dc + '\n\n**诊断问题显著**：原始缺陷数 $c$ 跨度从 $0$ 到 $56$，残差正态 Q–Q 图严重偏离直线（出现极端离群残差），残差 vs 拟合值图呈明显**喇叭形方差不齐**且出现负的缺陷数预测值，违背正态同方差假定。'),
         part('e', '平方根变换 $\\sqrt{c}$ 分析与残差改善评估',
@@ -483,13 +483,13 @@ def build_part3(add_page):
              + _effects_table(effs41_sq, amap41) + '\n\n'
              '在 $\\sqrt{c}$ 尺度下，$[D]$（$-2.256$）、$[F]$（$-2.244$）及 $[AD]$（$+2.138$）依然是最显著的三个效应链（与原尺度排序一致，但极端值 56、50 的杠杆大幅减弱）。方差分析如下：\n\n'
              + anova_table(fit41_sq['rows']) + '\n\n'
-             f'编码方程：{format_coded_eq(fit41_sq, r"\\widehat{\\sqrt{c}}")}（$R^2={f(fit41_sq["r2"])}$，$MS_E={f(fit41_sq["mse"])}$，$P<0.01$）。\n\n'
+             f'编码方程：\n\n{format_coded_eq(fit41_sq, r"\widehat{\sqrt{c}}")}\n\n（$R^2={f(fit41_sq["r2"])}$，$MS_E={f(fit41_sq["mse"])}$，$P<0.01$）。\n\n'
              + fig41_dsq + '\n\n残差正态性与方差齐性较原始尺度有**显著改善**，但因存在多个零缺陷点（$c=0$），低预测值处仍有轻微截断。'),
         part('f', 'Freeman–Tukey 修正变换 $[\\sqrt{c}+\\sqrt{c+1}]/2$ 分析',
              '对 $y_{\\text{FT}}=[\\sqrt{c}+\\sqrt{c+1}]/2$ 重算全部 15 个效应并拟合模型 $D, F, AD$：\n\n'
              + _effects_table(effs41_ft, amap41) + '\n\n'
              + anova_table(fit41_ft['rows']) + '\n\n'
-             f'编码方程：{format_coded_eq(fit41_ft, r"\\hat y_{\\text{FT}}")}（$R^2={f(fit41_ft["r2"])}$，$MS_E={f(fit41_ft["mse"])}$）。\n\n'
+             f'编码方程：\n\n{format_coded_eq(fit41_ft, r"\hat y_{\text{FT}}")}\n\n（$R^2={f(fit41_ft["r2"])}$，$MS_E={f(fit41_ft["mse"])}$）。\n\n'
              + fig41_dft + '\n\nFreeman–Tukey 变换平滑了 $c=0$ 处的离散边界（将 $0$ 映为 $0.50$），模型解释度（$R^2$）与残差方差齐性进一步略微改善，结论稳健一致：$D, F$ 及 $[AD]$ 别名链是影响格栅表面缺陷的核心因素（降低缺陷应取 $D=+1, F=+1$）。'),
     ])
     add_page(41, '克莱斯勒格栅缺陷计数数据的 $2_{\\mathrm{III}}^{9-5}$ 试验与方差稳定变换', q41, a41,
@@ -529,7 +529,7 @@ def build_part3(add_page):
              MODEL_2KP + '\n\n'
              '对模型 $A,B,C,AB$（$df_E=11$）作方差分析：\n\n'
              + anova_table(fit42['rows']) + '\n\n'
-             f'编码模型：{format_coded_eq(fit42)}（$R^2={f(fit42["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit42["r2_adj"])}$，$MS_E={f(fit42["mse"])}$，$\\hat\\sigma={f(np.sqrt(fit42["mse"]))}$）。四项均极显著（$P<10^{{-5}}$）。'),
+             f'编码模型：\n\n{format_coded_eq(fit42)}\n\n（$R^2={f(fit42["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit42["r2_adj"])}$，$MS_E={f(fit42["mse"])}$，$\\hat\\sigma={f(np.sqrt(fit42["mse"]))}$）。四项均极显著（$P<10^{{-5}}$）。'),
         part('c', '残差诊断（采用真实运行顺序）',
              fig42_diag + '\n\n残差正态 Q–Q 图高度线性，按真实运行序（Run Order）绘制的时序图无系统漂移，残差 vs 拟合值图无异方差（残差幅度仅 $\\pm 8$，远小于增益量级），模型极其充分。'),
         part('d', '达到增益 $1500\\pm 25$ 的操作条件',
@@ -572,7 +572,7 @@ def build_part3(add_page):
         part('b', '方差分析检验',
              MODEL_2KP + '\n\n'
              + anova_table(fit43['rows']) + '\n\n'
-             f'编码模型：{format_coded_eq(fit43)}（$R^2={f(fit43["r2"])}$，$MS_E={f(fit43["mse"])}$）。'
+             f'编码模型：\n\n{format_coded_eq(fit43)}\n\n（$R^2={f(fit43["r2"])}$，$MS_E={f(fit43["mse"])}$）。'
              f'$A, D, E$ 与 $AE$ 交互作用均极显著（$P<0.01$），而 $AD+EF$ 不显著（$P={f(fit43["p"][4])}$），最终精简模型可仅保留 **$A, D, E, AE$**。'),
         part('c', '残差诊断（采用真实运行顺序）',
              fig43_diag + '\n\n残差正态 Q–Q 图与残差 vs 拟合值图整体令人满意，按真实 Run Order 绘制的残差时序图无明显趋势或周期性，模型充分。'),

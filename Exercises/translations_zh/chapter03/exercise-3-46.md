@@ -19,9 +19,11 @@ description: 第9版习题3.46的完整中文题目、数据与答案解析
 
 令 $\mathbf m=(\bar y_1,\ldots,\bar y_4)^T$，三个两两正交的系数向量 $\mathbf c_k$ 均满足 $\mathbf c_k^T\mathbf1=0$。它们张成与常数向量正交的三维子空间。由正交投影的平方长度可加性，
 
-$$n\|\mathbf m-\bar y_{\cdot\cdot}\mathbf1\|^2
+$$
+n\|\mathbf m-\bar y_{\cdot\cdot}\mathbf1\|^2
 =\sum_{k=1}^{3}n\frac{(\mathbf c_k^T\mathbf m)^2}{\mathbf c_k^T\mathbf c_k}
-=\sum_{k=1}^{3}Q_k^2=SS_A.$$
+=\sum_{k=1}^{3}Q_k^2=SS_A.
+$$
 
 要求三组对比线性独立且构成完整的正交集合；不等样本量时要使用相应的加权正交条件。
 

@@ -26,8 +26,10 @@ description: 第9版习题2.46的完整中文题目、数据与答案解析
 
 使用 Welch–Satterthwaite 近似：
 
-$$ (\bar y_1-\bar y_2)\pm t_{1-\alpha/2,\nu}\sqrt{s_1^2/n_1+s_2^2/n_2},\qquad
-\nu=\frac{(s_1^2/n_1+s_2^2/n_2)^2}{(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}.$$
+$$
+(\bar y_1-\bar y_2)\pm t_{1-\alpha/2,\nu}\sqrt{s_1^2/n_1+s_2^2/n_2},\qquad
+\nu=\frac{(s_1^2/n_1+s_2^2/n_2)^2}{(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}.
+$$
 
 **估计量公式**：$\hat\Delta=\bar y_1-\bar y_2$，$SE=\sqrt{s_1^2/n_1+s_2^2/n_2}$，$\nu=\dfrac{(s_1^2/n_1+s_2^2/n_2)^2}{(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}$。
 

@@ -137,7 +137,7 @@ $$y = \beta_0 + \sum_{Q\in\mathcal{M}} \beta_Q x_Q + \epsilon,\qquad \epsilon\ov
 
 在对数尺度下的编码变量预测模型为：
 
-$$\\widehat{\\ln y} = 1.1854 + 0.8129x_1 - 0.3143x_2$$
+$$\widehat{\ln y} = 1.1854 + 0.8129x_1 - 0.3143x_2$$
 
 还原至原始电阻率尺度：$\hat y = \exp(1.1854 + 0.8129x_1 -0.3143x_2)$。
 

@@ -157,7 +157,7 @@ def build_part1(add_page):
         '**3. 方差分析与结论（含别名警示）**\n\n'
         + MODEL_2KP + '\n\n'
         + anova_table(fit3['rows']) + '\n\n'
-        f'编码回归方程为：{format_coded_eq(fit3)}（$R^2={f(fit3["r2"])}$，$MS_E={f(fit3["mse"])}$）。\n\n'
+        f'编码回归方程为：\n\n{format_coded_eq(fit3)}\n\n（$R^2={f(fit3["r2"])}$，$MS_E={f(fit3["mse"])}$）。\n\n'
         '表面上 $A,B,C,D$ 均高度显著（$P<0.01$）。然而由于本设计分辨度仅为 $\\mathrm{III}$，且 **$D$ 与 $AB$ 交互作用互为别名**（$[D]\\to D+AB$），'
         '我们无法仅凭这 8 次试验判断 $[D]=7.75$ 究竟来源于主效应 $D$ 还是 $AB$ 交互作用（事实上习题 6.24 完整 $2^5$ 分析表明真实显著的是 $A,B,C,AB$，而 $D$ 并不显著！）。'
         '因此必须通过后续折叠试验（见习题 [8.4](./exercise-8-4.md)）对主效应与二阶交互作用去别名。\n\n'
@@ -306,7 +306,7 @@ def build_part1(add_page):
         '主分式与另半分式分别对应区组 1（$ABCD=+1$）与区组 2（$ABCD=-1$），仅四因子交互作用 $ABCD$ 与区组效应混杂，所有主效应与二、三阶交互作用均不受区组影响。'
         '对显著模型 $A,B,C,D,AB$（含区组项）进行方差分析：\n\n'
         + MODEL_2KP + '\n\n' + anova_table(fit6['rows']) + '\n\n'
-        f'可见 $A,B,C,D,AB$ 全部高度显著（$P<0.01$），编码模型为 {format_coded_eq(fit6)}（$R^2={f(fit6["r2"])}$，$MS_E={f(fit6["mse"])}$），与例 6.6 全因子分析结论完全一致。'
+        f'可见 $A,B,C,D,AB$ 全部高度显著（$P<0.01$），编码模型为\n\n{format_coded_eq(fit6)}\n\n（$R^2={f(fit6["r2"])}$，$MS_E={f(fit6["mse"])}$），与例 6.6 全因子分析结论完全一致。'
     )
     add_page(6, '信用卡营销试验追加另半分式的去别名验证', q6, a6,
              '对应 `Exercises/ch08.pdf` 的 8.6；补充了全部 14 个去别名效应对照与含区组方差分析。',
@@ -352,7 +352,7 @@ def build_part1(add_page):
         + MODEL_2KP + '\n\n'
         '对主效应 $A,B,C,D$、目标交互作用 $AB$ 及区组项拟合最小二乘模型（残差自由度 $df_E=5$）：\n\n'
         + anova_table(fit7['rows']) + '\n\n'
-        f'编码回归方程为：{format_coded_eq(fit7)}（$R^2={f(fit7["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit7["r2_adj"])}$，$MS_E={f(fit7["mse"])}$）。\n\n'
+        f'编码回归方程为：\n\n{format_coded_eq(fit7)}\n\n（$R^2={f(fit7["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit7["r2_adj"])}$，$MS_E={f(fit7["mse"])}$）。\n\n'
         f'可见 $A$（$P={f(fit7["p"][fit7["names"].index("A")])}$）、$B$（$P={f(fit7["p"][fit7["names"].index("B")])}$）、$D$（$P={f(fit7["p"][fit7["names"].index("D")])}$）以及被分离出的 **$AB$ 交互作用**（$\\hat\\beta_{{AB}}={f(RESULTS["8.7"]["beta_AB"])}$，效应 $\\hat\\ell_{{AB}}={f(2*RESULTS["8.7"]["beta_AB"])}$，$P={f(fit7["p"][fit7["names"].index("AB")])}$）均显著，'
         '成功用 12 次试验（而非 16 次全因子）识别出例 6.6 的核心结论。\n\n'
         '**4. 残差诊断**\n\n' + fig7_diag
@@ -418,7 +418,7 @@ def build_part1(add_page):
              + MODEL_2KP + '\n\n'
              '选用显著主效应 $A,B,D,E$（按层次性及对比可保留 $C$ 或仅 $A,B,D,E,BE$；此处列出 $A,B,C,D,E,BE$ 模型，$C$ 不显著 $P=0.228$）：\n\n'
              + anova_table(fit8['rows']) + '\n\n'
-             f'编码回归方程为：{format_coded_eq(fit8)}（$R^2={f(fit8["r2"])}$，$MS_E={f(fit8["mse"])}$）。\n\n'
+             f'编码回归方程为：\n\n{format_coded_eq(fit8)}\n\n（$R^2={f(fit8["r2"])}$，$MS_E={f(fit8["mse"])}$）。\n\n'
              '**结论**：在 $\\alpha=0.05$ 水平下，主效应 **$A$（炉温）、$B$（加热时间）、$D$（保压时间）、$E$（淬火油温）** 以及 **$BE$ 交互作用**（加热时间 × 淬火油温）显著影响平均自由高度；因子 $C$（转移时间）对均值影响不显著。'
              '\n\n' + fig8_int),
         part('c', '极差与标准差（变异性）分析',
@@ -518,7 +518,7 @@ def build_part1(add_page):
         + MODEL_2KP + '\n\n'
         '**方案一（推荐：$\\text{Block}=DE=ABC$，保留 $A,B,C,AB$）**：\n\n'
         + anova_table(fit10_de['rows']) + '\n\n'
-        f'编码回归方程：{format_coded_eq(fit10_de)}（$R^2={f(fit10_de["r2"])}$，$MS_E={f(fit10_de["mse"])}$）。$A,B,C,AB$ 全部极显著（$P<10^{{-7}}$），区组项不显著（$P=0.587$）。\n\n'
+        f'编码回归方程：\n\n{format_coded_eq(fit10_de)}\n\n（$R^2={f(fit10_de["r2"])}$，$MS_E={f(fit10_de["mse"])}$）。$A,B,C,AB$ 全部极显著（$P<10^{{-7}}$），区组项不显著（$P=0.587$）。\n\n'
         '**方案二（参考答案方案：$\\text{Block}=AB=CDE$）**：由于 $AB$ 与区组完全混杂（此时区组平方和 $SS_{\\text{区组}}=264.0625$ 实际就是 $SS_{AB}$），仅能检验主效应 $A,B,C$：\n\n'
         + anova_table(fit10_ab['rows']) + '\n\n'
         f'在方案二中 $A,B,C$ 依然极显著（$MS_E={f(fit10_ab["mse"])}$），但显著的 $AB$ 交互作用被掩盖在“区组效应”之中。工程实践中应尽量将最不可能活跃的二阶交互作用（如 $DE$）与区组混杂。'
@@ -560,7 +560,7 @@ def build_part1(add_page):
         '**3. 方差分析与回归模型**\n\n'
         + MODEL_2KP + '\n\n'
         + anova_table(fit11['rows']) + '\n\n'
-        f'编码回归方程为：{format_coded_eq(fit11)}（$R^2={f(fit11["r2"])}$，$MS_E={f(fit11["mse"])}$）。'
+        f'编码回归方程为：\n\n{format_coded_eq(fit11)}\n\n（$R^2={f(fit11["r2"])}$，$MS_E={f(fit11["mse"])}$）。'
         '在 $\\alpha=0.05$ 下，$A,C,D,AC,AD$ 全部显著（$P<0.04$），与习题 6.26 全因子分析结果一致。\n\n'
         '**4. 残差诊断**\n\n' + fig11_diag
     )
@@ -595,7 +595,7 @@ def build_part1(add_page):
         '与主分式相同，因子 $B$（$0.75$）和 $AB-CD$（$-0.75$）极小，舍去 $B$ 后同样投影为 $(A,C,D)$ 上的完整 $2^3$ 设计。'
         '对模型 $A,C,D,AC,AD$ 进行方差分析：\n\n'
         + MODEL_2KP + '\n\n' + anova_table(fit12['rows']) + '\n\n'
-        f'编码回归方程为：{format_coded_eq(fit12)}（$R^2={f(fit12["r2"])}$，$MS_E={f(fit12["mse"])}$）。\n\n'
+        f'编码回归方程为：\n\n{format_coded_eq(fit12)}\n\n（$R^2={f(fit12["r2"])}$，$MS_E={f(fit12["mse"])}$）。\n\n'
         '**3. 与主分式（习题 8.11）的比较与结论**\n\n'
         '**不会改变定性解释**。主分式与另半分式同样识别出 $A,C,D,AC,AD$ 为重要效应（且投影后的方向完全一致：$A>0, C>0, D>0, AC<0, AD>0$）；'
         '细微差别仅在于另半分式中 $C$（$1.25$，$P=0.264$）和 $D$（$2.25$，$P=0.100$）的估计值受三阶交互作用与随机误差扰动略低于主分式，在 $\\alpha=0.05$ 下仅有 $A,AC,AD$ 显著，但按层次性原则仍必须保留主效应 $C$ 和 $D$。'
@@ -629,7 +629,7 @@ def build_part1(add_page):
         '将 $2_{\\mathrm{IV}}^{4-1}$ 投影到两因子子集 $(A,B)$ 上时，原本属于 $C,D,AC+BD,AD+BC$ 的 4 个自由度全部合并进入“纯误差”残差项。'
         + '\n\n' + MODEL_2KP + '\n\n'
         + anova_table(fit13['rows']) + '\n\n'
-        f'编码回归方程为：{format_coded_eq(fit13)}（$R^2={f(fit13["r2"])}$，$MS_E={f(fit13["mse"])}$，$\\hat\\sigma={f(np.sqrt(fit13["mse"]))}$）。\n\n'
+        f'编码回归方程为：\n\n{format_coded_eq(fit13)}\n\n（$R^2={f(fit13["r2"])}$，$MS_E={f(fit13["mse"])}$，$\\hat\\sigma={f(np.sqrt(fit13["mse"]))}$）。\n\n'
         '**2. 结论与方法论教训**\n\n'
         '在投影后的 $(A,B)$ 两次重复 $2^2$ 设计中，**没有任何效应显著**（整体模型 $F=0.4146$，$P=0.7523$；即便在完整分析中非常显著的主效应 $A$，此时也因 $P=0.3291$ 而不显著！）。\n\n'
         '原因在于：在例 8.1 中真正重要的因子是 $A,C,D$ 及其交互作用 $AC,AD$，而 $B$ 是不活跃因子；强行向错误子集 $(A,B)$ 投影会把极其显著的 $C,D,AC,AD$ 变异全部扔进误差项，使误差均方暴增至 $MS_E=585.75$，从而彻底淹没了主效应 $A$ 的信号！'

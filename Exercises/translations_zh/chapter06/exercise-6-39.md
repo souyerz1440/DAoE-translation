@@ -21,6 +21,8 @@ description: 第9版习题6.39的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）预测响应 $\hat y(\mathbf{x})$ 的方差推导
 
 设包含截距、全部 $k$ 个主效应和全部 $\binom{k}{2}$ 个两因子交互作用的拟合模型为
@@ -44,6 +46,8 @@ $$\mathrm{se}[\hat y(\mathbf{x})] = \sqrt{\widehat{\mathrm{Var}}[\hat y(\mathbf{
 因此在点 $\mathbf{x}=(x_1,\ldots,x_k)$ 处真实平均响应 $E[y(\mathbf{x})]$ 的 $100(1-\alpha)\%$ 双侧置信区间为：
 
 $$\hat y(\mathbf{x}) - t_{\alpha/2,\,df_E}\,\mathrm{se}[\hat y(\mathbf{x})] \;\le\; E[y(\mathbf{x})] \;\le\; \hat y(\mathbf{x}) + t_{\alpha/2,\,df_E}\,\mathrm{se}[\hat y(\mathbf{x})].$$
+
+::::
 
 ---
 

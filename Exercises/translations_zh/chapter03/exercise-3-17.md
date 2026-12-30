@@ -32,21 +32,23 @@ description: 第9版习题3.17的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）车型与平均租期
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究车型对租车天数的影响（$a=4$ 个水平，每组重复 $n=10$ 次，总样本量 $N=40$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,4$，$j=1,\ldots,10$），可识别约束 $\sum_{i=1}^4\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4$（各车型的总体均值相等）；$H_1$：至少两种车型的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=4.225$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^4 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=10(4.1-4.225)^2 + 10(3.9-4.225)^2 + 10(3.6-4.225)^2 + 10(5.3-4.225)^2=16.675,$$
+$$SS_E=\sum_{i=1}^4\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^4(n_i-1)s_i^2=9\times 3.87778 + 9\times 5.21111 + 9\times 4.93333 + 9\times 6.01111=180.3,$$
+$$SS_T=SS_A+SS_E=16.675+180.3=196.975,$$
+$$MS_A=\frac{SS_A}{3}=\frac{16.675}{3}=5.55833,\qquad MS_E=\frac{SS_E}{36}=\frac{180.3}{36}=5.00833,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{5.55833}{5.00833}=1.10982\overset{H_0}{\sim}F_{3,36},\qquad P=P(F_{3,36}\ge 1.10982)=0.357824.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=5.00833$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -78,6 +80,8 @@ $P>0.05$，未发现车型均值有显著差异，不应继续从未预设的两
 ### （c）计数响应的影响
 
 租期为正整数，连续正态误差只是近似。如果均值与方差有关、存在强偏态或过度离散，可采用适当计数模型作敏感性分析。随机抽取合同不等于随机分配车型，还可能存在客户选择车型等混杂。
+
+::::
 
 ---
 

@@ -26,25 +26,19 @@ description: 第9版习题5.33的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）原始尺度方差分析
 
-**模型与模型假设**：设因子 $A,B,C$ 分别有 $a,b,c$ 个水平，每个处理组合重复 $n$ 次，采用三因子固定效应方差分析模型：
+**模型与模型假设**：研究因子 $A$（配方，$a=2$）、$B$（洗涤次数，$b=2$）、$C$（助洗剂，$c=2$）对污渍深浅度的影响，每格重复 $n=2$ 次（$N=16$），采用三因子固定效应模型：
 
 $$y_{ijkl}=\mu+\tau_i+\beta_j+\gamma_k+(\tau\beta)_{ij}+(\tau\gamma)_{ik}+(\beta\gamma)_{jk}+(\tau\beta\gamma)_{ijk}+\epsilon_{ijkl},$$
 
-其中 $i=1,\ldots,a$，$j=1,\ldots,b$，$k=1,\ldots,c$，$l=1,\ldots,n$；各主效应与各级交互作用对任一下标求和均为零，全部 $abcn$ 次运行完全随机化，随机误差 $\epsilon_{ijkl}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态且同方差。
+其中 $i=1,\ldots,2$，$j=1,\ldots,2$，$k=1,\ldots,2$，$l=1,\ldots,2$，各效应满足和为零约束，$\epsilon_{ijkl}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立同方差。
 
-**原假设与备择假设**：对主效应 $A,B,C$ 分别检验 $H_0:\tau_i=0\ (\forall i)$、$H_0:\beta_j=0\ (\forall j)$、$H_0:\gamma_k=0\ (\forall k)$；对二阶交互作用 $AB,AC,BC$ 分别检验 $H_0:(\tau\beta)_{ij}=0$、$H_0:(\tau\gamma)_{ik}=0$、$H_0:(\beta\gamma)_{jk}=0$；对三阶交互作用 $ABC$ 检验 $H_0:(\tau\beta\gamma)_{ijk}=0$；各备择假设均为至少一个对应效应参数非零。
+**原假设与备择假设**（$\alpha=0.05$）：对主效应 $A,B,C$ 及交互作用 $AB,AC,BC,ABC$ 分别检验 $H_0$：对应效应参数全为零，对 $H_1$：至少一个非零。
 
-**平方和与检验统计量公式**：令 $C=y_{\cdots\cdot}^2/(abcn)$，
-
-$$SS_T=\sum_{i,j,k,l}y_{ijkl}^2-C,\quad SS_A=\frac{\sum_i y_{i\cdots}^2}{bcn}-C,\quad SS_B=\frac{\sum_j y_{\cdot j\cdot\cdot}^2}{acn}-C,\quad SS_C=\frac{\sum_k y_{\cdot\cdot k\cdot}^2}{abn}-C,$$
-$$SS_{AB}=\frac{\sum_{i,j}y_{ij\cdot\cdot}^2}{cn}-C-SS_A-SS_B,\quad SS_{AC}=\frac{\sum_{i,k}y_{i\cdot k\cdot}^2}{bn}-C-SS_A-SS_C,\quad SS_{BC}=\frac{\sum_{j,k}y_{\cdot jk\cdot}^2}{an}-C-SS_B-SS_C,$$
-$$SS_{\text{小计}(ABC)}=\frac{\sum_{i,j,k}y_{ijk\cdot}^2}{n}-C,\quad SS_{ABC}=SS_{\text{小计}(ABC)}-SS_A-SS_B-SS_C-SS_{AB}-SS_{AC}-SS_{BC},\quad SS_E=SS_T-SS_{\text{小计}(ABC)}.$$
-
-各效应均方 $MS_Q=SS_Q/df_Q$，误差均方 $MS_E=SS_E/[abc(n-1)]$，检验统计量 $F_Q=MS_Q/MS_E\overset{H_0}{\sim}F_{df_Q,abc(n-1)}$。
-
-本题为 $2^3$ 因子设计，重复 $n=2$ 次，$df_E=8$。
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots\cdot}=111$，校正项 $C=111^2/16=770.062$，$SS_T=937-770.062=166.938$，$SS_E=7.5$，$MS_E=\frac{7.5}{8}=0.9375$；检验统计量 $F_Q=MS_Q/MS_E\sim F_{df_Q,8}$，如 $F_{\text{A}}=\frac{138.062}{0.9375}=147.267$，$F_{\text{B}}=\frac{14.0625}{0.9375}=15$，$F_{\text{C}}=\frac{0.5625}{0.9375}=0.6$，$F_{\text{AB 交互作用}}=\frac{5.0625}{0.9375}=5.4$（完整结果见下表）。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -95,6 +89,8 @@ $$SS_{\text{小计}(ABC)}=\frac{\sum_{i,j,k}y_{ijk\cdot}^2}{n}-C,\quad SS_{ABC}=
 残差 Shapiro–Wilk 统计量 $W=0.895796$，$P=0.0688537$（拟合残差受模型线性约束而不完全独立，仅作正态性辅助参考）。
 
 幂变换改善了高低两端的方差齐性；变换后配方主效应 $A$（$P=2.91692e-07$）和洗涤次数主效应 $B$（$P=0.00363333$）依然显著，而 $AB$ 交互作用不再显著（$P=0.193521$），说明原始尺度的边缘交互项主要受评分上界压缩与非恒定方差影响。无论在原始尺度还是变换尺度下，实际结论一致：**新配方配合洗涤 2 次**去渍效果最佳（污渍最浅，平均评分仅 $2.5$），助洗剂无显著作用。
+
+::::
 
 ---
 

@@ -24,11 +24,15 @@ description: 第9版习题4.21的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 采用 $y_{ij}=\mu+\tau_i+\beta_j+\epsilon_{ij}$，约束 $\sum_i\tau_i=\sum_j\beta_j=0$。最小二乘估计为
 
 $$\hat\mu=\bar y_{\cdot\cdot},\quad \hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot},\quad \hat\beta_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}.$$
 
 $\hat\mu=71.75$；$\hat\tau_i$ 依次为 -1.15、-0.35、0.65、0.85；$\hat\beta_j$ 依次为 1.75、-3.25、3.75、1、-3.25。两组估计的和均为零。
+
+::::
 
 ---
 

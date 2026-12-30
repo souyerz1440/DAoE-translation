@@ -34,28 +34,13 @@ description: 第9版习题5.52的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）区组设计下的误差标准差估计判断
 
-**模型与模型假设**：将每次完整重复作为一个区组（共 $n$ 个区组，每个区组内按随机顺序运行全部 $ab$ 个处理组合），采用随机完全区组中的两因子效应模型：
+**模型与模型假设（区组化两因子设计）**：因子 $A$（$a=2$）与 因子 $B$（$b=3$）对响应值的影响，以 $n=2$ 次完整重复为区组（$N=12$）：$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk}$，固定效应和为零，$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，无区组×处理交互。
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
-
-其中固定效应满足 $\sum_i\tau_i=0$，$\sum_j\beta_j=0$，$\sum_i(\tau\beta)_{ij}=\sum_j(\tau\beta)_{ij}=0$；$\delta_k$ 为第 $k$ 个区组的效应（估计区组方差分量时设 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 并与误差独立），$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，且假定区组与各处理效应之间无交互作用。
-
-**原假设与备择假设**：
-- $H_0^{(A)}:\tau_1=\cdots=\tau_a=0$ 对 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- $H_0^{(B)}:\beta_1=\cdots=\beta_b=0$ 对 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
-
-**平方和、检验统计量与方差分量估计公式**：令 $C=y_{\cdots}^2/(abn)$，主效应及交互作用平方和 $SS_A,SS_B,SS_{AB}$ 与未区组化时相同，区组与误差平方和为
-
-$$SS_{\text{区组}}=\frac{1}{ab}\sum_{k=1}^n y_{\cdot\cdot k}^2-C,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB},$$
-
-其中 $df_{\text{区组}}=n-1$，$df_E=(ab-1)(n-1)$。各因子及交互作用的检验统计量为 $F_Q=MS_Q/MS_E$（$Q\in\{A,B,AB\}$）。由于 $E(MS_E)=\sigma^2$、$E(MS_{\text{区组}})=\sigma^2+ab\sigma_\delta^2$，区组方差分量的矩估计（ANOVA 估计）为
-
-$$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
-
-（若 $MS_{\text{区组}}<MS_E$，无约束矩估计为负，在非负参数空间内截断为 $0$）。
+**原假设与备择假设**（$\alpha=0.05$）：$H_0^{(A)}:\tau_1=\tau_2=0$、$H_0^{(B)}:\beta_1=\beta_2=\beta_3=0$、$H_0^{(AB)}:(\tau\beta)_{ij}=0$，备择均为至少一个非零；检验统计量 $F_Q=MS_Q/MS_E\sim F_{df_Q,5}$（其中 $MS_E=3$）。
 
 补全后的随机完全区组方差分析表如下（$df_E=11-1-2-2-1=5$，$SS_E=185.00-170.00=15.00$，$MS_E=15.00/5=3.00$）：
 
@@ -84,23 +69,9 @@ $$SS_E^{\text{CRD}}=15.00+10.00=25.00,\qquad MS_E^{\text{CRD}}=\frac{25.00}{6}=\
 
 ### （d）完全随机设计下交互作用显著性判断与勘误
 
-**模型与模型假设**：设行因子 $A$ 有 $a$ 个水平、列因子 $B$ 有 $b$ 个水平，每个处理组合重复 $n$ 次，采用两因子固定效应方差分析模型：
+**模型与模型假设（两因子完全随机设计）**：因子 $A$（$a=2$）与 因子 $B$（$b=3$）对响应值的影响，每格重复 $n=2$ 次（$N=12$）：$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk}$，固定效应和为零，$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立同方差。
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
-
-其中 $\tau_i$、$\beta_j$ 分别为因子 $A$、$B$ 的主效应，$(\tau\beta)_{ij}$ 为两因子交互作用效应，满足可识别约束 $\sum_{i=1}^a\tau_i=0$，$\sum_{j=1}^b\beta_j=0$，$\sum_{i=1}^a(\tau\beta)_{ij}=\sum_{j=1}^b(\tau\beta)_{ij}=0$。假定全部 $abn$ 次试验按完全随机化顺序实施，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 相互独立、服从正态分布且方差齐同。
-
-**原假设与备择假设**：
-- 因子 $A$ 主效应：$H_0^{(A)}:\tau_1=\cdots=\tau_a=0$，备择假设 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- 因子 $B$ 主效应：$H_0^{(B)}:\beta_1=\cdots=\beta_b=0$，备择假设 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $AB$ 交互作用：$H_0^{(AB)}$：对一切 $(i,j)$ 有 $(\tau\beta)_{ij}=0$，备择假设 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
-
-**平方和与检验统计量公式**：令 $C=y_{\cdots}^2/(abn)$，
-
-$$SS_T=\sum_{i=1}^a\sum_{j=1}^b\sum_{k=1}^n y_{ijk}^2-C,\qquad SS_A=\frac{1}{bn}\sum_{i=1}^a y_{i\cdot\cdot}^2-C,\qquad SS_B=\frac{1}{an}\sum_{j=1}^b y_{\cdot j\cdot}^2-C,$$
-$$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}.$$
-
-相应均方为 $MS_A=SS_A/(a-1)$，$MS_B=SS_B/(b-1)$，$MS_{AB}=SS_{AB}/[(a-1)(b-1)]$，$MS_E=SS_E/[ab(n-1)]$；各效应检验统计量分别为 $F_A=MS_A/MS_E$、$F_B=MS_B/MS_E$、$F_{AB}=MS_{AB}/MS_E$，在各自原假设下分别服从自由度为 $(a-1,df_E)$、$(b-1,df_E)$、$((a-1)(b-1),df_E)$ 的 $F$ 分布（其中 $df_E=ab(n-1)$）。除另有说明外，显著性水平取 $\alpha=0.05$。
+**原假设与备择假设**（$\alpha=0.05$）：$H_0^{(A)}:\tau_1=\tau_2=0$、$H_0^{(B)}:\beta_1=\beta_2=\beta_3=0$、$H_0^{(AB)}:(\tau\beta)_{ij}=0$，备择均为至少一个非零；检验统计量 $F_Q=MS_Q/MS_E\sim F_{df_Q,6}$（其中 $MS_E=4.16667$）。
 
 完全随机化设计（CRD）下的完整方差分析表如下：
 
@@ -113,6 +84,8 @@ $$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad S
 | 总计（Total） | 11 | 185 | — | — | — |
 
 **错误（False）**。在完全随机设计下，$F_{AB}=MS_{AB}/MS_E^{\text{CRD}}=15.00/(25/6)=3.60$，自由度为 $(2,6)$，而临界值 $F_{0.95;2,6}=5.1433$，对应 $P=0.0939144>0.05$（实际上即便在原区组设计下 $F_{AB}=5.00 < F_{0.95;2,5}=5.7861$，$P=0.06417>0.05$；甚至若代入参考答案误算的 $MS_E=3.5$，也有 $F_{AB}=4.2857<5.1433$），因此在 $\alpha=0.05$ 水平下交互作用**不显著**。`Exercises/ch05.pdf` 的 5.52（d）误判为 True，此处已更正。
+
+::::
 
 ---
 

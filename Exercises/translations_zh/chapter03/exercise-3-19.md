@@ -28,21 +28,23 @@ description: 第9版习题3.19的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）募捐方式的总体比较
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究募捐方式对人均募捐金额（美元）的影响（$a=3$ 个水平，每组重复 $n=8$ 次，总样本量 $N=24$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,3$，$j=1,\ldots,8$），可识别约束 $\sum_{i=1}^3\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3$（各募捐方式的总体均值相等）；$H_1$：至少两种募捐方式的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=1408.33$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^3 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=8(1306.25-1408.33)^2 + 8(1737.5-1408.33)^2 + 8(1181.25-1408.33)^2=1.36271e+06,$$
+$$SS_E=\sum_{i=1}^3\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^3(n_i-1)s_i^2=7\times 87455.4 + 7\times 74107.1 + 7\times 55669.6=1.52062e+06,$$
+$$SS_T=SS_A+SS_E=1.36271e+06+1.52062e+06=2.88333e+06,$$
+$$MS_A=\frac{SS_A}{2}=\frac{1.36271e+06}{2}=681354,\qquad MS_E=\frac{SS_E}{21}=\frac{1.52062e+06}{21}=72410.7,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{681354}{72410.7}=9.40958\overset{H_0}{\sim}F_{2,21},\qquad P=P(F_{2,21}\ge 9.40958)=0.00120875.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=72410.7$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -69,6 +71,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 **时序资料的限制**：原题只提供分组观测，没有实际运行时间和随机运行次序。左下图按原表组内记录顺序排列，虚线表示组界，**不是实际残差时序图**；组界附近的变化不能解释为时间效应。若要完成真正的时序诊断，须取得原始运行顺序后按该顺序重画。当前不能仅凭此图断言误差在时间上独立。单样本或配对差的拟合值为常数时，残差 vs 拟合值图也不能检验复杂均值结构。
 
 组内散布相近，未见极端异常；金额响应可能偏态，仍需结合试验样本范围解释。没有实际访问或响应时间，不能从记录序号推断时间独立性。
+
+::::
 
 ---
 

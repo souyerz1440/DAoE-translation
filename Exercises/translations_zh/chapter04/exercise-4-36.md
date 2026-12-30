@@ -17,6 +17,8 @@ description: 第9版习题4.36的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 设缺失值为 $x$；所在行、列、处理的已知总和为 $R^\prime,C^\prime,T^\prime$，所有已知观测总和为 $G^\prime$。令其余观测的平方和为 $K$，补值后的 SSE 中与 $x$ 有关的项为
 
 $$SSE(x)=K+x^2-\frac{(R^\prime+x)^2+(C^\prime+x)^2+(T^\prime+x)^2}{p}+\frac{2(G^\prime+x)^2}{p^2}+\text{与 }x\text{ 无关的项}.$$
@@ -26,6 +28,8 @@ $$SSE(x)=K+x^2-\frac{(R^\prime+x)^2+(C^\prime+x)^2+(T^\prime+x)^2}{p}+\frac{2(G^
 $$\hat x=\frac{p(R^\prime+C^\prime+T^\prime)-2G^\prime}{(p-1)(p-2)}.$$
 
 需 $p>2$ 且剩余设计参数可估计。补值仅用于拟合计算，误差自由度比完整拉丁方减少 1。
+
+::::
 
 ---
 

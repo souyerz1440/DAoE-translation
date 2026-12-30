@@ -26,21 +26,23 @@ description: 第9版习题3.13的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **共同模型、假设与方差估计依据**
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究水泥混合方法对Portland 水泥抗拉强度（lb/in²）的影响（$a=4$ 个水平，每组重复 $n=4$ 次，总样本量 $N=16$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,4$，$j=1,\ldots,4$），可识别约束 $\sum_{i=1}^4\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4$（各水泥混合方法的总体均值相等）；$H_1$：至少两种水泥混合方法的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=2931.81$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^4 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=4(2971-2931.81)^2 + 4(3156.25-2931.81)^2 + 4(2933.75-2931.81)^2 + 4(2666.25-2931.81)^2=489740,$$
+$$SS_E=\sum_{i=1}^4\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^4(n_i-1)s_i^2=3\times 14534 + 3\times 18489.6 + 3\times 11722.9 + 3\times 6556.25=153908,$$
+$$SS_T=SS_A+SS_E=489740+153908=643648,$$
+$$MS_A=\frac{SS_A}{3}=\frac{489740}{3}=163247,\qquad MS_E=\frac{SS_E}{12}=\frac{153908}{12}=12825.7,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{163247}{12825.7}=12.7281\overset{H_0}{\sim}F_{3,12},\qquad P=P(F_{3,12}\ge 12.7281)=0.000488715.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=12825.7$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -57,7 +59,7 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 
 **各方法平均强度的估计与区间**
 
-**估计量与区间公式**：$\hat\mu_i=\bar y_i$，$\widehat{SE}(\bar y_i)=\sqrt{MS_E/n_i}$，区间为 $\bar y_i\pm t_{1-\alpha/2,N-a}\sqrt{MS_E/n_i}$。以下各区间均为逐个区间。
+**估计量与逐组区间计算**：$\hat\mu_i=\bar y_i$，$MS_E=12825.7$，$df_E=12$，$t_{0.975,12}=2.17881$，各组区间为 $\bar y_i\pm 2.17881\sqrt{12825.7/n_i}$（逐个区间）。
 
 | 组别 | 均值点估计 | 估计标准误 | 95% 均值置信区间（逐个区间） |
 | --- | --- | --- | --- |
@@ -68,11 +70,11 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 
 **方法 1 与 3 的均值差**
 
-$\widehat{\mu_i-\mu_j}=\bar y_i-\bar y_j$，$SE=\sqrt{MS_E(1/n_i+1/n_j)}$，区间为 $(\bar y_i-\bar y_j)\pm t_{1-\alpha/2,N-a}SE$。
-
-对第 1 组减第 3 组，点估计 37.25，标准误 80.0802；95% 区间为 $(-137.23, 211.73)$。
+第 1 组减第 3 组：$\widehat{\mu_1-\mu_3}=\bar y_1-\bar y_3=2971-2933.75=37.25$，$SE=\sqrt{12825.7(\frac{1}{4}+\frac{1}{4})}=80.0802$，95% 置信区间为 $37.25\pm 2.17881\times80.0802=(-137.23, 211.73)$。
 
 均值差区间为 $(-137.23,211.73)$ lb/in²，包含零，未发现 1 与 3 的显著差异。区间直接量化可容许的差异范围；不能以两个均值区间是否重叠代替均值差检验。
+
+::::
 
 ---
 

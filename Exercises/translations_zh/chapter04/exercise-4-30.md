@@ -24,23 +24,22 @@ description: 第9版习题4.30的中文题目、数据与答案解析
 
 ## 答案与解析
 
-**混合模型**：$y_{ij}=\mu+\tau_i+B_j+\epsilon_{ij}$，$\sum_i\tau_i=0$；$B_j\overset{iid}\sim N(0,\sigma_B^2)$，$\epsilon_{ij}\overset{iid}\sim N(0,\sigma^2)$，二者独立，无处理×区组交互作用。
+::::{dropdown} 查看参考答案与解析
 
-$$E(MS_E)=\sigma^2,\quad E(MS_B)=\sigma^2+a\sigma_B^2,\quad \hat\sigma^2=MS_E,\quad \hat\sigma_B^2=\frac{MS_B-MS_E}{a}.$$
+**混合模型**：$y_{ij}=\mu+\tau_i+B_j+\epsilon_{ij}$（$i=1,\ldots,4$ 为压头，$j=1,\ldots,4$ 为随机抽取的试片，响应为Rockwell C 硬度读数（减 40）），$\sum_{i=1}^4\tau_i=0$；$B_j\overset{\mathrm{iid}}{\sim}N(0,\sigma_B^2)$，$\epsilon_{ij}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，二者独立，无处理×区组交互作用。
 
-$MS_B=0.275$，$MS_E=0.00888889$，$a=4$，故 $\hat\sigma_B^2=0.0665278$。
+$$E(MS_E)=\sigma^2,\quad E(MS_B)=\sigma^2+4\sigma_B^2,\quad \hat\sigma^2=MS_E=0.00888889,\quad \hat\sigma_B^2=\frac{MS_B-MS_E}{4}=\frac{0.275-0.00888889}{4}=0.0665278.$$
 
-下表用于展示平方和及计算基础；处理检验为 $H_0:\tau_i=0$，备择为至少一个非零，采用 RCBD 处理 F 检验。
+**模型与假设（RCBD）**：研究 4 种压头对Rockwell C 硬度读数（减 40）的影响，以 4 个试片为区组（$a=4,b=4,N=16$），采用随机完全区组模型 $y_{ij}=\mu+\tau_i+\beta_j+\epsilon_{ij}$（$i=1,\ldots,4$，$j=1,\ldots,4$），$\sum_{i=1}^{4}\tau_i=\sum_{j=1}^{4}\beta_j=0$，$\epsilon_{ij}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，假定压头与试片效应可加、无交互作用，且各试片内随机分配。
 
-**模型与假设**：$y_{ij}=\mu+\tau_i+\beta_j+\epsilon_{ij}$，$\sum_i\tau_i=\sum_j\beta_j=0$；误差独立且服从 $N(0,\sigma^2)$，处理与区组效应可加，没有处理×区组交互作用。处理在各区组内随机分配。
+**原假设与备择假设**：$H_0:\tau_1=\tau_2=\tau_3=\tau_4=0$（4 种压头平均Rockwell C 硬度读数（减 40）无差异）；$H_1$：至少有一种压头效应非零（$\alpha=0.05$）。
 
-**假设与检验**：$H_0:\tau_1=\cdots=\tau_a=0$；$H_1$：至少一个处理效应非零。令 $C=G^2/(ab)$，$T_i$、$B_j$ 分别为处理及区组总和，
+**平方和与检验统计量（代入本题数据计算）**：总和 $G=154$，校正项 $C=G^2/16=1482.25$；处理总和 $T_i=(38.3, 38.4, 37.8, 39.5)$，区组总和 $B_j=(37.6, 37.7, 38.9, 39.8)$，
 
-$$SS_T=\sum_{ij}y_{ij}^2-C,\quad SS_A=\frac{\sum_iT_i^2}{b}-C,\quad SS_B=\frac{\sum_jB_j^2}{a}-C,$$
-$$SS_E=SS_T-SS_A-SS_B,\quad F_0=\frac{SS_A/(a-1)}{SS_E/[(a-1)(b-1)]}\sim F_{a-1,(a-1)(b-1)}\quad(H_0).$$
-
-除题目另有说明，取 $\alpha=0.05$，以 $P<0.05$ 拒绝原假设。本文 $t_q,F_q$ 均指下侧累积概率为 $q$ 的分位数。区组作为控制因素，不将其显著性作为保留区组的前提。
-
+$$SS_T=\sum_{i,j} y_{ij}^2-C=1483.54-1482.25=1.29,\qquad SS_A=\frac{1}{4}\sum_{i=1}^{4} T_i^2-C=0.385,\qquad SS_B=\frac{1}{4}\sum_{j=1}^{4} B_j^2-C=0.825,$$
+$$SS_E=SS_T-SS_A-SS_B=1.29-0.385-0.825=0.08,$$
+$$MS_A=\frac{0.385}{3}=0.128333,\qquad MS_B=\frac{0.825}{3}=0.275,\qquad MS_E=\frac{0.08}{9}=0.00888889,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{0.128333}{0.00888889}=14.4375\overset{H_0}{\sim}F_{3,9}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -48,6 +47,10 @@ $$SS_E=SS_T-SS_A-SS_B,\quad F_0=\frac{SS_A/(a-1)}{SS_E/[(a-1)(b-1)]}\sim F_{a-1,
 | 处理（调整后） | 3 | 0.385 | 0.128333 | 14.4375 | 0.000871272 |
 | 误差 | 9 | 0.08 | 0.00888889 | — | — |
 | 总计 | 15 | 1.29 | — | — | — |
+
+$F_0=14.4375$，$P=0.000871272$，拒绝原假设，有充分证据表明各处理均值存在显著差异。
+
+::::
 
 ---
 

@@ -47,6 +47,8 @@ C. F. Eye Care 公司制造白内障手术后植入眼内的人工晶状体。�
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）因子 A 的平方和
 
 由 $SS_T=SS_A+SS_B+SS_{AB}+SS_E$ 得 $SS_A=118.667-96.333-12.167-10.000=0.167$（或由 $df_A\cdot MS_A=2\times 0.0833=0.1666$，精确分数值为 $1/6\approx 0.1667$）。
@@ -65,23 +67,9 @@ $MS_E=SS_E/df_E=10.000/6=1.66667$（注：原表误差行 $F$ 栏的问号应留
 
 ### （e）交互作用 P 值的上界
 
-**模型与模型假设**：设行因子 $A$ 有 $a$ 个水平、列因子 $B$ 有 $b$ 个水平，每个处理组合重复 $n$ 次，采用两因子固定效应方差分析模型：
+**模型与模型假设（两因子完全随机设计）**：因子 $A$（$a=3$）与 因子 $B$（$b=2$）对晶状体抛光响应的影响，每格重复 $n=2$ 次（$N=12$）：$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk}$，固定效应和为零，$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立同方差。
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
-
-其中 $\tau_i$、$\beta_j$ 分别为因子 $A$、$B$ 的主效应，$(\tau\beta)_{ij}$ 为两因子交互作用效应，满足可识别约束 $\sum_{i=1}^a\tau_i=0$，$\sum_{j=1}^b\beta_j=0$，$\sum_{i=1}^a(\tau\beta)_{ij}=\sum_{j=1}^b(\tau\beta)_{ij}=0$。假定全部 $abn$ 次试验按完全随机化顺序实施，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 相互独立、服从正态分布且方差齐同。
-
-**原假设与备择假设**：
-- 因子 $A$ 主效应：$H_0^{(A)}:\tau_1=\cdots=\tau_a=0$，备择假设 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- 因子 $B$ 主效应：$H_0^{(B)}:\beta_1=\cdots=\beta_b=0$，备择假设 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $AB$ 交互作用：$H_0^{(AB)}$：对一切 $(i,j)$ 有 $(\tau\beta)_{ij}=0$，备择假设 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
-
-**平方和与检验统计量公式**：令 $C=y_{\cdots}^2/(abn)$，
-
-$$SS_T=\sum_{i=1}^a\sum_{j=1}^b\sum_{k=1}^n y_{ijk}^2-C,\qquad SS_A=\frac{1}{bn}\sum_{i=1}^a y_{i\cdot\cdot}^2-C,\qquad SS_B=\frac{1}{an}\sum_{j=1}^b y_{\cdot j\cdot}^2-C,$$
-$$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}.$$
-
-相应均方为 $MS_A=SS_A/(a-1)$，$MS_B=SS_B/(b-1)$，$MS_{AB}=SS_{AB}/[(a-1)(b-1)]$，$MS_E=SS_E/[ab(n-1)]$；各效应检验统计量分别为 $F_A=MS_A/MS_E$、$F_B=MS_B/MS_E$、$F_{AB}=MS_{AB}/MS_E$，在各自原假设下分别服从自由度为 $(a-1,df_E)$、$(b-1,df_E)$、$((a-1)(b-1),df_E)$ 的 $F$ 分布（其中 $df_E=ab(n-1)$）。除另有说明外，显著性水平取 $\alpha=0.05$。
+**原假设与备择假设**（$\alpha=0.05$）：$H_0^{(A)}:\tau_1=\tau_2=\tau_3=0$、$H_0^{(B)}:\beta_1=\beta_2=0$、$H_0^{(AB)}:(\tau\beta)_{ij}=0$，备择均为至少一个非零；检验统计量 $F_Q=MS_Q/MS_E\sim F_{df_Q,6}$（其中 $MS_E=1.66667$）。
 
 补全后的完整方差分析表如下：
 
@@ -114,6 +102,8 @@ $b=df_B+1=1+1=2$ 个水平。
 ### （j）响应变量标准差估计
 
 估计量公式为 $\hat\sigma=\sqrt{MS_E}=\sqrt{10.000/6}=1.29099$。
+
+::::
 
 ---
 

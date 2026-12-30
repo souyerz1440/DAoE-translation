@@ -30,28 +30,21 @@ description: 第9版习题5.27的中文题目、数据与答案解析
 
 ## 答案与解析
 
-**模型与模型假设**：将每次完整重复作为一个区组（共 $n$ 个区组，每个区组内按随机顺序运行全部 $ab$ 个处理组合），采用随机完全区组中的两因子效应模型：
+::::{dropdown} 查看参考答案与解析
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+**模型与模型假设（区组化两因子设计）**：研究 温度（°C）（$a=4$）与 铜含量（%）（$b=4$）对翘曲量的影响，将 $n=2$ 次完整重复作为重复区组（$N=32$，每区组含全部 $16$ 个处理组合并区组内随机化）：
 
-其中固定效应满足 $\sum_i\tau_i=0$，$\sum_j\beta_j=0$，$\sum_i(\tau\beta)_{ij}=\sum_j(\tau\beta)_{ij}=0$；$\delta_k$ 为第 $k$ 个区组的效应（估计区组方差分量时设 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 并与误差独立），$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，且假定区组与各处理效应之间无交互作用。
+$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,4,\quad j=1,\ldots,4,\quad k=1,\ldots,2,$$
 
-**原假设与备择假设**：
-- $H_0^{(A)}:\tau_1=\cdots=\tau_a=0$ 对 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- $H_0^{(B)}:\beta_1=\cdots=\beta_b=0$ 对 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
+固定效应满足和为零约束，区组效应 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 与 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立且无区组×处理交互。
 
-**平方和、检验统计量与方差分量估计公式**：令 $C=y_{\cdots}^2/(abn)$，主效应及交互作用平方和 $SS_A,SS_B,SS_{AB}$ 与未区组化时相同，区组与误差平方和为
+**原假设与备择假设**（$\alpha=0.05$）：$H_0^{(A)}:\tau_1=\tau_2=\tau_3=\tau_4=0$、$H_0^{(B)}:\beta_1=\beta_2=\beta_3=\beta_4=0$、$H_0^{(AB)}:(\tau\beta)_{ij}=0$，各备择假设为至少一个对应参数非零。
 
-$$SS_{\text{区组}}=\frac{1}{ab}\sum_{k=1}^n y_{\cdot\cdot k}^2-C,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB},$$
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots}=669$，$C=13986.3$，区组总和 $y_{\cdot\cdot k}=(344, 325)$，
 
-其中 $df_{\text{区组}}=n-1$，$df_E=(ab-1)(n-1)$。各因子及交互作用的检验统计量为 $F_Q=MS_Q/MS_E$（$Q\in\{A,B,AB\}$）。由于 $E(MS_E)=\sigma^2$、$E(MS_{\text{区组}})=\sigma^2+ab\sigma_\delta^2$，区组方差分量的矩估计（ANOVA 估计）为
-
-$$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
-
-（若 $MS_{\text{区组}}<MS_E$，无约束矩估计为负，在非负参数空间内截断为 $0$）。
-
-本题 $a=4$（温度），$b=4$（铜含量），区组数 $n=2$，$df_{\text{区组}}=1$，$df_E=15\times 1=15$。
+$$SS_{\text{区组}}=\frac{1}{16}\sum_{k=1}^2 y_{\cdot\cdot k}^2-C=11.2812,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB}=97.2188,$$
+$$MS_{\text{区组}}=\frac{11.2812}{1}=11.2812,\quad MS_E=\frac{97.2188}{15}=6.48125,$$
+$$F_A=\frac{52.0312}{6.48125}=8.02797\sim F_{3,15},\quad F_B=\frac{232.781}{6.48125}=35.9161\sim F_{3,15},\quad F_{AB}=\frac{12.6424}{6.48125}=1.95061\sim F_{9,15}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -63,6 +56,8 @@ $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
 | 总计 | 31 | 1076.72 | — | — | — |
 
 **结论与比较**：区组方差分量估计为 $\hat\sigma_\delta^2=(11.2812-6.48125)/16=0.3$。引入区组后误差均方从习题 [5.12](./exercise-5-12.md) 的 $6.78125$ 略微降至 $6.48125$；温度主效应（$P=0.00200221$）和铜含量主效应（$P=4.35576e-07$）仍然显著，交互作用（$P=0.121403$）仍不显著，与未区组化分析结论一致。
+
+::::
 
 ---
 

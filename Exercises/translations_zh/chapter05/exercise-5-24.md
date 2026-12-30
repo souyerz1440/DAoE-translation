@@ -23,23 +23,17 @@ description: 第9版习题5.24的中文题目、数据与答案解析
 
 ## 答案与解析
 
-**模型与模型假设**：设因子 $A,B,C$ 分别有 $a,b,c$ 个水平，每个处理组合重复 $n$ 次，采用三因子固定效应方差分析模型：
+::::{dropdown} 查看参考答案与解析
+
+**模型与模型假设**：研究因子 $A$（循环时间，$a=3$）、$B$（操作员，$b=3$）、$C$（温度（°C），$c=2$）对染色评分的影响，每格重复 $n=3$ 次（$N=54$），采用三因子固定效应模型：
 
 $$y_{ijkl}=\mu+\tau_i+\beta_j+\gamma_k+(\tau\beta)_{ij}+(\tau\gamma)_{ik}+(\beta\gamma)_{jk}+(\tau\beta\gamma)_{ijk}+\epsilon_{ijkl},$$
 
-其中 $i=1,\ldots,a$，$j=1,\ldots,b$，$k=1,\ldots,c$，$l=1,\ldots,n$；各主效应与各级交互作用对任一下标求和均为零，全部 $abcn$ 次运行完全随机化，随机误差 $\epsilon_{ijkl}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态且同方差。
+其中 $i=1,\ldots,3$，$j=1,\ldots,3$，$k=1,\ldots,2$，$l=1,\ldots,3$，各效应满足和为零约束，$\epsilon_{ijkl}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立同方差。
 
-**原假设与备择假设**：对主效应 $A,B,C$ 分别检验 $H_0:\tau_i=0\ (\forall i)$、$H_0:\beta_j=0\ (\forall j)$、$H_0:\gamma_k=0\ (\forall k)$；对二阶交互作用 $AB,AC,BC$ 分别检验 $H_0:(\tau\beta)_{ij}=0$、$H_0:(\tau\gamma)_{ik}=0$、$H_0:(\beta\gamma)_{jk}=0$；对三阶交互作用 $ABC$ 检验 $H_0:(\tau\beta\gamma)_{ijk}=0$；各备择假设均为至少一个对应效应参数非零。
+**原假设与备择假设**（$\alpha=0.05$）：对主效应 $A,B,C$ 及交互作用 $AB,AC,BC,ABC$ 分别检验 $H_0$：对应效应参数全为零，对 $H_1$：至少一个非零。
 
-**平方和与检验统计量公式**：令 $C=y_{\cdots\cdot}^2/(abcn)$，
-
-$$SS_T=\sum_{i,j,k,l}y_{ijkl}^2-C,\quad SS_A=\frac{\sum_i y_{i\cdots}^2}{bcn}-C,\quad SS_B=\frac{\sum_j y_{\cdot j\cdot\cdot}^2}{acn}-C,\quad SS_C=\frac{\sum_k y_{\cdot\cdot k\cdot}^2}{abn}-C,$$
-$$SS_{AB}=\frac{\sum_{i,j}y_{ij\cdot\cdot}^2}{cn}-C-SS_A-SS_B,\quad SS_{AC}=\frac{\sum_{i,k}y_{i\cdot k\cdot}^2}{bn}-C-SS_A-SS_C,\quad SS_{BC}=\frac{\sum_{j,k}y_{\cdot jk\cdot}^2}{an}-C-SS_B-SS_C,$$
-$$SS_{\text{小计}(ABC)}=\frac{\sum_{i,j,k}y_{ijk\cdot}^2}{n}-C,\quad SS_{ABC}=SS_{\text{小计}(ABC)}-SS_A-SS_B-SS_C-SS_{AB}-SS_{AC}-SS_{BC},\quad SS_E=SS_T-SS_{\text{小计}(ABC)}.$$
-
-各效应均方 $MS_Q=SS_Q/df_Q$，误差均方 $MS_E=SS_E/[abc(n-1)]$，检验统计量 $F_Q=MS_Q/MS_E\overset{H_0}{\sim}F_{df_Q,abc(n-1)}$。
-
-本题 $a=3$（循环时间：40、50、60），$b=3$（操作员：1、2、3），$c=2$（温度：300、350 °C），$n=3$，$df_E=36$。
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots\cdot}=1704$，校正项 $C=1704^2/54=53770.7$，$SS_T=55128-53770.7=1357.33$，$SS_E=118$，$MS_E=\frac{118}{36}=3.27778$；检验统计量 $F_Q=MS_Q/MS_E\sim F_{df_Q,36}$，如 $F_{\text{A}}=\frac{218}{3.27778}=66.5085$，$F_{\text{B}}=\frac{130.667}{3.27778}=39.8644$，$F_{\text{C}}=\frac{50.0741}{3.27778}=15.2768$，$F_{\text{AB 交互作用}}=\frac{88.9167}{3.27778}=27.1271$（完整结果见下表）。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -66,6 +60,8 @@ $$SS_{\text{小计}(ABC)}=\frac{\sum_{i,j,k}y_{ijk\cdot}^2}{n}-C,\quad SS_{ABC}=
 ![习题 5.24：残差对各因子水平散点图](../../images/ch5-24-factor-residuals.png)
 
 **模型适合性**：残差正态 Q–Q 图与拟合值散点图、各因子水平散点图均呈良好对称等方差分布，未见异常点，模型适合性良好。
+
+::::
 
 ---
 

@@ -28,27 +28,27 @@ description: 第9版习题5.31的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）方差分析与结论
 
-**模型与模型假设**：设行因子 $A$ 有 $a$ 个水平、列因子 $B$ 有 $b$ 个水平，每个处理组合重复 $n$ 次，采用两因子固定效应方差分析模型：
+**模型与模型假设**：研究行因子 $A$（电池品牌，$a=2$ 个水平）与列因子 $B$（设备类型，$b=3$ 个水平）对电池寿命（小时）的影响，每格重复 $n=2$ 次（$N=12$），采用两因子固定效应模型：
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,2,\quad j=1,\ldots,3,\quad k=1,\ldots,2,$$
 
-其中 $\tau_i$、$\beta_j$ 分别为因子 $A$、$B$ 的主效应，$(\tau\beta)_{ij}$ 为两因子交互作用效应，满足可识别约束 $\sum_{i=1}^a\tau_i=0$，$\sum_{j=1}^b\beta_j=0$，$\sum_{i=1}^a(\tau\beta)_{ij}=\sum_{j=1}^b(\tau\beta)_{ij}=0$。假定全部 $abn$ 次试验按完全随机化顺序实施，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 相互独立、服从正态分布且方差齐同。
+满足和为零约束，全部 $12$ 次运行完全随机化，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态且方差齐同。
 
-**原假设与备择假设**：
-- 因子 $A$ 主效应：$H_0^{(A)}:\tau_1=\cdots=\tau_a=0$，备择假设 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- 因子 $B$ 主效应：$H_0^{(B)}:\beta_1=\cdots=\beta_b=0$，备择假设 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $AB$ 交互作用：$H_0^{(AB)}$：对一切 $(i,j)$ 有 $(\tau\beta)_{ij}=0$，备择假设 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
+**原假设与备择假设**（$\alpha=0.05$）：
+- 电池品牌主效应：$H_0^{(A)}:\tau_1=\tau_2=0$ 对 $H_1^{(A)}$：至少一个 $\tau_i\ne 0$；
+- 设备类型主效应：$H_0^{(B)}:\beta_1=\beta_2=\beta_3=0$ 对 $H_1^{(B)}$：至少一个 $\beta_j\ne 0$；
+- 电池品牌×设备类型 交互作用：$H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少一个 $(\tau\beta)_{ij}\ne 0$；
 
-**平方和与检验统计量公式**：令 $C=y_{\cdots}^2/(abn)$，
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots}=91.5$，校正项 $C=91.5^2/12=697.688$，
 
-$$SS_T=\sum_{i=1}^a\sum_{j=1}^b\sum_{k=1}^n y_{ijk}^2-C,\qquad SS_A=\frac{1}{bn}\sum_{i=1}^a y_{i\cdot\cdot}^2-C,\qquad SS_B=\frac{1}{an}\sum_{j=1}^b y_{\cdot j\cdot}^2-C,$$
-$$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}.$$
-
-相应均方为 $MS_A=SS_A/(a-1)$，$MS_B=SS_B/(b-1)$，$MS_{AB}=SS_{AB}/[(a-1)(b-1)]$，$MS_E=SS_E/[ab(n-1)]$；各效应检验统计量分别为 $F_A=MS_A/MS_E$、$F_B=MS_B/MS_E$、$F_{AB}=MS_{AB}/MS_E$，在各自原假设下分别服从自由度为 $(a-1,df_E)$、$(b-1,df_E)$、$((a-1)(b-1),df_E)$ 的 $F$ 分布（其中 $df_E=ab(n-1)$）。除另有说明外，显著性水平取 $\alpha=0.05$。
-
-本题 $a=2$（品牌 A、B），$b=3$（三种设备），$n=2$，$df_E=6$。
+$$SS_T=\sum y_{ijk}^2-C=721.53-697.688=23.8425,\qquad SS_A=0.800833,\qquad SS_B=22.445,$$
+$$SS_{AB}=0.0816667,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}=23.8425-0.800833-22.445-0.0816667=0.515,$$
+$$MS_A=\frac{0.800833}{1}=0.800833,\quad MS_B=\frac{22.445}{2}=11.2225,\quad MS_{AB}=\frac{0.0816667}{2}=0.0408333,\quad MS_E=\frac{0.515}{6}=0.0858333,$$
+$$F_A=\frac{0.800833}{0.0858333}=9.3301\sim F_{1,6},\quad F_B=\frac{11.2225}{0.0858333}=130.748\sim F_{2,6},\quad F_{AB}=\frac{0.0408333}{0.0858333}=0.475728\sim F_{2,6}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -77,6 +77,8 @@ $$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad S
 ![习题 5.31：电池品牌与设备类型交互作用图](../../images/ch5-31-interaction.png)
 
 **推荐选择品牌 B。** 品牌 B 的边际平均寿命为 $\bar y_{2\cdot\cdot}=7.88333\text{ 小时}$，高于品牌 A 的 $\bar y_{1\cdot\cdot}=7.36667\text{ 小时}$，均值差估计 $\widehat{\mu_B-\mu_A}=0.516667\text{ 小时}$（95% 置信区间为 $[0.102776,\ 0.930557]$ 小时）；且无交互作用，品牌 B 在收音机、照相机和便携式 DVD 三类设备上均一致优于品牌 A。
+
+::::
 
 ---
 

@@ -17,6 +17,8 @@ description: 第9版习题5.19的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **模型与约束**：设每格仅有一个观测值（$n=1$），两因子固定效应模型为
 
 $$y_{ij}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ij},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,$$
@@ -55,6 +57,8 @@ $$E(SS_{AB})=(a-1)(b-1)\sigma^2+\sum_{i=1}^a\sum_{j=1}^b(\tau\beta)_{ij}^2\impli
 | 总计 | $ab-1$ | $\sum_{i,j}y_{ij}^2-\frac{y_{\cdot\cdot}^2}{ab}$ | — |
 
 由此可见，每格仅有一个观测时不存在独立的纯误差项；只有当 $(\tau\beta)_{ij}=0$（无交互作用）时，$MS_{AB}$ 才是 $\sigma^2$ 的无偏估计。注：`Exercises/ch05.pdf` 的 5.16 在自由度列中误把 $(a-1)(b-1)$ 印成了 $(a-1)(b-1)/(ab-1)$，上表已更正。
+
+::::
 
 ---
 

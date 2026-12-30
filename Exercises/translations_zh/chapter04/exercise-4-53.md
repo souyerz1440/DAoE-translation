@@ -27,6 +27,8 @@ description: 第9版习题4.53的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **模型**：$y_{ij}=\mu+\tau_i+B_j+\epsilon_{ij}$，$\sum_i\tau_i=0$；随机区组 $B_j\sim N(0,\sigma_B^2)$，独立误差 $\epsilon_{ij}\sim N(0,\sigma^2)$，二者独立。区组总和向量满足
 
 $$B=k\mu\mathbf1+N^T\tau+u,\quad \operatorname{Var}(u)=(k\sigma^2+k^2\sigma_B^2)I.$$
@@ -53,6 +55,8 @@ $MS_{B\mid A}=65.6825$，$\hat\sigma^2=21.0714$，$\hat\sigma_B^2=19.119$。
 | 7 | -0.857143 | 10.7143 | -0.0322102 |
 
 组间信息可能很弱；合并权重由方差决定，不能简单平均两套估计。方差代入后属于经验估计，不能直接声称保留已知方差时的精确分布。
+
+::::
 
 ---
 

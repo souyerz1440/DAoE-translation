@@ -26,25 +26,27 @@ description: 第9版习题3.58的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 全模型有截距和 3 个处理指示变量，约简模型只有截距。
 
 $$F_0=\frac{[SS_E(R)-SS_E(F)]/(4-1)}{SS_E(F)/(20-4)}.$$
 
 约简残差平方和就是总平方和，全模型残差平方和就是组内平方和；差值是处理平方和，故与单因子 ANOVA 完全一致。
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究射频功率对刻蚀速率（Å/min）的影响（$a=4$ 个水平，每组重复 $n=5$ 次，总样本量 $N=20$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,4$，$j=1,\ldots,5$），可识别约束 $\sum_{i=1}^4\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4$（各射频功率的总体均值相等）；$H_1$：至少两种射频功率的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=617.75$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^4 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=5(551.2-617.75)^2 + 5(587.4-617.75)^2 + 5(625.4-617.75)^2 + 5(707-617.75)^2=66870.5,$$
+$$SS_E=\sum_{i=1}^4\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^4(n_i-1)s_i^2=4\times 400.7 + 4\times 280.3 + 4\times 421.3 + 4\times 232.5=5339.2,$$
+$$SS_T=SS_A+SS_E=66870.5+5339.2=72209.7,$$
+$$MS_A=\frac{SS_A}{3}=\frac{66870.5}{3}=22290.2,\qquad MS_E=\frac{SS_E}{16}=\frac{5339.2}{16}=333.7,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{22290.2}{333.7}=66.7971\overset{H_0}{\sim}F_{3,16},\qquad P=P(F_{3,16}\ge 66.7971)=2.88287e-09.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=333.7$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -60,6 +62,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 | 4 | 5 | 707 | 15.248 |
 
 得到 $F_0=66.7971$。原答案一处将处理均方写为 22290.8，按实际平方和除以 3 应为 22290.1833。
+
+::::
 
 ---
 

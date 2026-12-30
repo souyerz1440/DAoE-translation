@@ -31,21 +31,20 @@ description: 第9版习题5.43的中文题目、数据与答案解析
 
 ## 答案与解析
 
-**模型与模型假设**：将每次完整重复作为一个区组（共 $n$ 个区组，每区组含全部 $abc$ 个处理组合并在区组内随机化），统计模型为
+::::{dropdown} 查看参考答案与解析
+
+**模型与模型假设（区组化三因子设计）**：研究 循环时间（$a=3$）、操作员（$b=3$）、温度（°C）（$c=2$）对染色评分的影响，将 $n=3$ 次完整重复作为重复区组（$N=54$，每区组含 $18$ 次运行）：
 
 $$y_{ijkl}=\mu+\tau_i+\beta_j+\gamma_k+(\tau\beta)_{ij}+(\tau\gamma)_{ik}+(\beta\gamma)_{jk}+(\tau\beta\gamma)_{ijk}+\delta_l+\epsilon_{ijkl},$$
 
-其中各设计因子及其交互作用为固定效应且满足和为零约束，$\delta_l\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 为随机区组效应，$\epsilon_{ijkl}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 与 $\delta_l$ 独立，且假定区组与各因子效应无交互作用。
+固定效应满足和为零约束，随机区组效应 $\delta_l\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 与 $\epsilon_{ijkl}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立且无区组×处理交互。
 
-**原假设、平方和与检验统计量公式**：对 $A,B,C,AB,AC,BC,ABC$ 的原假设与备择假设同完全随机三因子模型，且各项平方和保持不变。令 $C=y_{\cdots\cdot}^2/(abcn)$，区组平方和与误差平方和为
+**原假设与备择假设**（$\alpha=0.05$）：对 $A,B,C,AB,AC,BC,ABC$ 分别检验 $H_0$：对应效应为零，对 $H_1$：至少一个非零。
 
-$$SS_{\text{区组}}=\frac{1}{abc}\sum_{l=1}^n y_{\cdots l}^2-C,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_{\text{小计}(ABC)},$$
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots\cdot}=1704$，$C=53770.7$，区组总和 $y_{\cdots l}=(564, 577, 563)$，
 
-其中 $df_{\text{区组}}=n-1$，$df_E=(abc-1)(n-1)$，检验统计量为 $F_Q=MS_Q/MS_E$。由 $E(MS_{\text{区组}})=\sigma^2+abc\sigma_\delta^2$，区组方差分量的矩估计为
-
-$$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{abc}$$
-
-（当 $MS_{\text{区组}}<MS_E$ 时，截断估计取 $0$）。
+$$SS_{\text{区组}}=\frac{1}{18}\sum_{l=1}^3 y_{\cdots l}^2-C=6.77778,\qquad MS_{\text{区组}}=\frac{6.77778}{2}=3.38889,$$
+$$SS_E=111.222,\qquad MS_E=\frac{111.222}{34}=3.27124,\qquad F_Q=\frac{MS_Q}{MS_E}\sim F_{df_Q,34}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -65,6 +64,8 @@ $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{abc}$$
 $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{abc}=\frac{3.38889-3.27124}{18}=0.00653595.$$
 
 **区组化效果评价**：引入区组后，误差均方仅从习题 [5.24](./exercise-5-24.md) 的 $3.27778$ 微降至 $3.27124$，区组方差分量估计仅 $0.00653595$，区组效应微乎其微，区组化在该试验中几乎没有实际收益。
+
+::::
 
 ---
 

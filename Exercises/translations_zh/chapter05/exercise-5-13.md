@@ -27,27 +27,29 @@ description: 第9版习题5.13的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）方差分析与结论
 
-**模型与模型假设**：设行因子 $A$ 有 $a$ 个水平、列因子 $B$ 有 $b$ 个水平，每个处理组合重复 $n$ 次，采用两因子固定效应方差分析模型：
+**模型与模型假设**：研究行因子 $A$（操作员，$a=3$ 个水平）与列因子 $B$（机器，$b=4$ 个水平）对断裂强度的影响，每格重复 $n=2$ 次（$N=24$），采用两因子固定效应模型：
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,3,\quad j=1,\ldots,4,\quad k=1,\ldots,2,$$
 
-其中 $\tau_i$、$\beta_j$ 分别为因子 $A$、$B$ 的主效应，$(\tau\beta)_{ij}$ 为两因子交互作用效应，满足可识别约束 $\sum_{i=1}^a\tau_i=0$，$\sum_{j=1}^b\beta_j=0$，$\sum_{i=1}^a(\tau\beta)_{ij}=\sum_{j=1}^b(\tau\beta)_{ij}=0$。假定全部 $abn$ 次试验按完全随机化顺序实施，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 相互独立、服从正态分布且方差齐同。
+满足和为零约束，全部 $24$ 次运行完全随机化，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态且方差齐同。
 
-**原假设与备择假设**：
-- 因子 $A$ 主效应：$H_0^{(A)}:\tau_1=\cdots=\tau_a=0$，备择假设 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- 因子 $B$ 主效应：$H_0^{(B)}:\beta_1=\cdots=\beta_b=0$，备择假设 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $AB$ 交互作用：$H_0^{(AB)}$：对一切 $(i,j)$ 有 $(\tau\beta)_{ij}=0$，备择假设 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
+**原假设与备择假设**（$\alpha=0.05$）：
+- 操作员主效应：$H_0^{(A)}:\tau_1=\tau_2=\tau_3=0$ 对 $H_1^{(A)}$：至少一个 $\tau_i\ne 0$；
+- 机器主效应：$H_0^{(B)}:\beta_1=\beta_2=\beta_3=\beta_4=0$ 对 $H_1^{(B)}$：至少一个 $\beta_j\ne 0$；
+- 操作员×机器 交互作用：$H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少一个 $(\tau\beta)_{ij}\ne 0$；
 
-**平方和与检验统计量公式**：令 $C=y_{\cdots}^2/(abn)$，
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots}=2695$，校正项 $C=2695^2/24=302626$，
 
-$$SS_T=\sum_{i=1}^a\sum_{j=1}^b\sum_{k=1}^n y_{ijk}^2-C,\qquad SS_A=\frac{1}{bn}\sum_{i=1}^a y_{i\cdot\cdot}^2-C,\qquad SS_B=\frac{1}{an}\sum_{j=1}^b y_{\cdot j\cdot}^2-C,$$
-$$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}.$$
+$$SS_T=\sum y_{ijk}^2-C=302889-302626=262.958,\qquad SS_A=160.333,\qquad SS_B=12.4583,$$
+$$SS_{AB}=44.6667,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}=262.958-160.333-12.4583-44.6667=45.5,$$
+$$MS_A=\frac{160.333}{2}=80.1667,\quad MS_B=\frac{12.4583}{3}=4.15278,\quad MS_{AB}=\frac{44.6667}{6}=7.44444,\quad MS_E=\frac{45.5}{12}=3.79167,$$
+$$F_A=\frac{80.1667}{3.79167}=21.1429\sim F_{2,12},\quad F_B=\frac{4.15278}{3.79167}=1.09524\sim F_{3,12},\quad F_{AB}=\frac{7.44444}{3.79167}=1.96337\sim F_{6,12}.$$
 
-相应均方为 $MS_A=SS_A/(a-1)$，$MS_B=SS_B/(b-1)$，$MS_{AB}=SS_{AB}/[(a-1)(b-1)]$，$MS_E=SS_E/[ab(n-1)]$；各效应检验统计量分别为 $F_A=MS_A/MS_E$、$F_B=MS_B/MS_E$、$F_{AB}=MS_{AB}/MS_E$，在各自原假设下分别服从自由度为 $(a-1,df_E)$、$(b-1,df_E)$、$((a-1)(b-1),df_E)$ 的 $F$ 分布（其中 $df_E=ab(n-1)$）。除另有说明外，显著性水平取 $\alpha=0.05$。
-
-本题将操作员与机器均视为固定效应（针对这 3 名特定操作员与 4 台特定机器）：$a=3$，$b=4$，$n=2$，$df_E=12$。
+（注：本题将 3 名特定操作员与 4 台特定机器均视为固定效应。）
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -70,6 +72,8 @@ $$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad S
 ![习题 5.13：残差对各因子水平散点图](../../images/ch5-13-factor-residuals.png)
 
 残差正态 Q–Q 图无明显偏态或重尾；残差对拟合值图显示拟合值较高处残差离散度略有增大，但程度很轻，模型整体适用。
+
+::::
 
 ---
 

@@ -23,19 +23,17 @@ description: 第9版习题3.8的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+::::{dropdown} 查看参考答案与解析
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**模型与模型假设（固定效应）**：$a=5$ 个处理水平、每组 $n=6$ 次重复（$N=30$），$y_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,5$；$j=1,\ldots,6$），$\sum_{i=1}^5\tau_i=0$，$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立同方差。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4=\mu_5$；$H_1$：至少一个总体均值不同。
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+**平方和与检验统计量（代入题给汇总量计算）**：已知 $SS_T=1174.24$、$SS_A=987.71$，故
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+$$SS_E=SS_T-SS_A=1174.24-987.71=186.53,$$
+$$MS_A=\frac{SS_A}{4}=\frac{987.71}{4}=246.928,\qquad MS_E=\frac{SS_E}{25}=\frac{186.53}{25}=7.4612,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{246.928}{7.4612}=33.0949\overset{H_0}{\sim}F_{4,25},\qquad P=P(F_{4,25}\ge 33.0949)=1.18478e-09.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -44,6 +42,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 | 总计 | 29 | 1174.24 | — | — | — |
 
 $df_A=29-25=4$，$a=5$；$SS_A=1174.24-186.53=987.71$。误差均方为 7.4612，$F_0=33.0949$；$P<0.0001$。题目给出的 246.93 为处理均方的舍入值。
+
+::::
 
 ---
 

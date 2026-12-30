@@ -23,23 +23,22 @@ description: 第9版习题4.29的中文题目、数据与答案解析
 
 ## 答案与解析
 
-**混合模型**：$y_{ij}=\mu+\tau_i+B_j+\epsilon_{ij}$，$\sum_i\tau_i=0$；$B_j\overset{iid}\sim N(0,\sigma_B^2)$，$\epsilon_{ij}\overset{iid}\sim N(0,\sigma^2)$，二者独立，无处理×区组交互作用。
+::::{dropdown} 查看参考答案与解析
 
-$$E(MS_E)=\sigma^2,\quad E(MS_B)=\sigma^2+a\sigma_B^2,\quad \hat\sigma^2=MS_E,\quad \hat\sigma_B^2=\frac{MS_B-MS_E}{a}.$$
+**混合模型**：$y_{ij}=\mu+\tau_i+B_j+\epsilon_{ij}$（$i=1,\ldots,3$ 为洗涤液，$j=1,\ldots,4$ 为随机抽取的试验日，响应为细菌生长量），$\sum_{i=1}^3\tau_i=0$；$B_j\overset{\mathrm{iid}}{\sim}N(0,\sigma_B^2)$，$\epsilon_{ij}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，二者独立，无处理×区组交互作用。
 
-$MS_B=368.972$，$MS_E=8.63889$，$a=3$，故 $\hat\sigma_B^2=120.111$。
+$$E(MS_E)=\sigma^2,\quad E(MS_B)=\sigma^2+3\sigma_B^2,\quad \hat\sigma^2=MS_E=8.63889,\quad \hat\sigma_B^2=\frac{MS_B-MS_E}{3}=\frac{368.972-8.63889}{3}=120.111.$$
 
-下表用于展示平方和及计算基础；处理检验为 $H_0:\tau_i=0$，备择为至少一个非零，采用 RCBD 处理 F 检验。
+**模型与假设（RCBD）**：研究 3 种洗涤液对细菌生长量的影响，以 4 个试验日为区组（$a=3,b=4,N=12$），采用随机完全区组模型 $y_{ij}=\mu+\tau_i+\beta_j+\epsilon_{ij}$（$i=1,\ldots,3$，$j=1,\ldots,4$），$\sum_{i=1}^{3}\tau_i=\sum_{j=1}^{4}\beta_j=0$，$\epsilon_{ij}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，假定洗涤液与试验日效应可加、无交互作用，且各试验日内随机分配。
 
-**模型与假设**：$y_{ij}=\mu+\tau_i+\beta_j+\epsilon_{ij}$，$\sum_i\tau_i=\sum_j\beta_j=0$；误差独立且服从 $N(0,\sigma^2)$，处理与区组效应可加，没有处理×区组交互作用。处理在各区组内随机分配。
+**原假设与备择假设**：$H_0:\tau_1=\tau_2=\tau_3=0$（3 种洗涤液平均细菌生长量无差异）；$H_1$：至少有一种洗涤液效应非零（$\alpha=0.05$）。
 
-**假设与检验**：$H_0:\tau_1=\cdots=\tau_a=0$；$H_1$：至少一个处理效应非零。令 $C=G^2/(ab)$，$T_i$、$B_j$ 分别为处理及区组总和，
+**平方和与检验统计量（代入本题数据计算）**：总和 $G=225$，校正项 $C=G^2/12=4218.75$；处理总和 $T_i=(92, 101, 32)$，区组总和 $B_j=(34, 50, 36, 105)$，
 
-$$SS_T=\sum_{ij}y_{ij}^2-C,\quad SS_A=\frac{\sum_iT_i^2}{b}-C,\quad SS_B=\frac{\sum_jB_j^2}{a}-C,$$
-$$SS_E=SS_T-SS_A-SS_B,\quad F_0=\frac{SS_A/(a-1)}{SS_E/[(a-1)(b-1)]}\sim F_{a-1,(a-1)(b-1)}\quad(H_0).$$
-
-除题目另有说明，取 $\alpha=0.05$，以 $P<0.05$ 拒绝原假设。本文 $t_q,F_q$ 均指下侧累积概率为 $q$ 的分位数。区组作为控制因素，不将其显著性作为保留区组的前提。
-
+$$SS_T=\sum_{i,j} y_{ij}^2-C=6081-4218.75=1862.25,\qquad SS_A=\frac{1}{4}\sum_{i=1}^{3} T_i^2-C=703.5,\qquad SS_B=\frac{1}{3}\sum_{j=1}^{4} B_j^2-C=1106.92,$$
+$$SS_E=SS_T-SS_A-SS_B=1862.25-703.5-1106.92=51.8333,$$
+$$MS_A=\frac{703.5}{2}=351.75,\qquad MS_B=\frac{1106.92}{3}=368.972,\qquad MS_E=\frac{51.8333}{6}=8.63889,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{351.75}{8.63889}=40.717\overset{H_0}{\sim}F_{2,6}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,6 +46,10 @@ $$SS_E=SS_T-SS_A-SS_B,\quad F_0=\frac{SS_A/(a-1)}{SS_E/[(a-1)(b-1)]}\sim F_{a-1,
 | 处理（调整后） | 2 | 703.5 | 351.75 | 40.717 | 0.000323155 |
 | 误差 | 6 | 51.8333 | 8.63889 | — | — |
 | 总计 | 11 | 1862.25 | — | — | — |
+
+$F_0=40.717$，$P=0.000323155$，拒绝原假设，有充分证据表明各处理均值存在显著差异。
+
+::::
 
 ---
 

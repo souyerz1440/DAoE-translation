@@ -32,21 +32,23 @@ description: 第9版习题3.31的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）催化剂效应的 ANOVA
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究催化剂类型对组分浓度的影响（$a=4$ 个水平，各组样本量 $n_i=(5, 4, 3, 4)$，总样本量 $N=16$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,4$，$j=1,\ldots,n_i$），可识别约束 $\sum_{i=1}^4 n_i\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4$（各催化剂类型的总体均值相等）；$H_1$：至少两种催化剂类型的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=54.4875$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^4 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=5(56.9-54.4875)^2 + 4(55.775-54.4875)^2 + 3(53.2333-54.4875)^2 + 4(51.125-54.4875)^2=85.6758,$$
+$$SS_E=\sum_{i=1}^4\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^4(n_i-1)s_i^2=4\times 2.31 + 3\times 1.20917 + 2\times 7.72333 + 3\times 2.0825=34.5617,$$
+$$SS_T=SS_A+SS_E=85.6758+34.5617=120.237,$$
+$$MS_A=\frac{SS_A}{3}=\frac{85.6758}{3}=28.5586,\qquad MS_E=\frac{SS_E}{12}=\frac{34.5617}{12}=2.88014,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{28.5586}{2.88014}=9.91571\overset{H_0}{\sim}F_{3,12},\qquad P=P(F_{3,12}\ge 9.91571)=0.00143563.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=2.88014$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -77,7 +79,7 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 
 ### （c）催化剂 1 的均值区间
 
-**估计量与区间公式**：$\hat\mu_i=\bar y_i$，$\widehat{SE}(\bar y_i)=\sqrt{MS_E/n_i}$，区间为 $\bar y_i\pm t_{1-\alpha/2,N-a}\sqrt{MS_E/n_i}$。以下各区间均为逐个区间。
+**估计量与逐组区间计算**：$\hat\mu_i=\bar y_i$，$MS_E=2.88014$，$df_E=12$，$t_{0.995,12}=3.05454$，各组区间为 $\bar y_i\pm 3.05454\sqrt{2.88014/n_i}$（逐个区间）。
 
 | 组别 | 均值点估计 | 估计标准误 | 99% 均值置信区间（逐个区间） |
 | --- | --- | --- | --- |
@@ -87,6 +89,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 | 4 | 51.125 | 0.848549 | (48.5331, 53.7169) |
 
 第 1 行即所求，点估计为第 1 组均值；本表是逐组 99% 区间，不是全部均值的同时区间。
+
+::::
 
 ---
 

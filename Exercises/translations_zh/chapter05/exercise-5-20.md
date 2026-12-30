@@ -23,6 +23,8 @@ description: 第9版习题5.20的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **模型与假设**：单次重复两因子固定效应可加模型为 $y_{ij}=\mu+\tau_i+\beta_j+\epsilon_{ij}$（$\sum_i\tau_i=\sum_j\beta_j=0$，$\epsilon_{ij}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，全部 $ab$ 次运行完全随机化）。为检验是否存在乘积型交互作用，引入 Tukey（1949）单自由度非可加性模型：
 
 $$y_{ij}=\mu+\tau_i+\beta_j+\gamma\tau_i\beta_j+\epsilon_{ij}.$$
@@ -65,6 +67,8 @@ $$F_N=\frac{SS_N}{SS_{\text{误差}}/[(a-1)(b-1)-1]}\overset{H_0^{(N)}}{\sim}F_{
 残差 Shapiro–Wilk 统计量 $W=0.906272$，$P=0.191077$（拟合残差受模型线性约束而不完全独立，仅作正态性辅助参考）。
 
 残差诊断图未见明显偏离正态与同方差假设的迹象。
+
+::::
 
 ---
 

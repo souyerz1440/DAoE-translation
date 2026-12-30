@@ -25,6 +25,8 @@ description: 第9版习题4.46的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 本设计 $a=b=5,r=k=4,\lambda=3$。采用调整后效应 $\hat\tau_i=kQ_i/(\lambda a)$。对比系数满足 $\sum_i c_i=0$，估计量 $\hat L=c^T\hat\tau$，
 
 $$\operatorname{Var}(\hat L)=\frac{k\sigma^2}{\lambda a}\sum_i c_i^2,\quad SS_L=\frac{\hat L^2}{[k/(\lambda a)]\sum_i c_i^2},\quad F_L=SS_L/MS_E.$$
@@ -37,6 +39,8 @@ $$\operatorname{Var}(\hat L)=\frac{k\sigma^2}{\lambda a}\sum_i c_i^2,\quad SS_L=
 | -1,-1,4,-1,-1 | -1 | 0.1875 | 0.205907 | 0.658816 |
 
 各系数向量两两内积为零，平方和之和为 35.7334，等于调整后处理平方和（末位受显示精度影响）。检验 $H_0:L=0$ 对 $H_1:L\ne0$，误差自由度为 11。未作多重检验校正时，对比 1 在 1% 水平显著；对比 2 在 5% 水平显著。
+
+::::
 
 ---
 

@@ -27,21 +27,23 @@ description: 第9版习题3.15的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **共同模型、假设与方差估计依据**
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究棉含量水平对合成纤维抗拉强度（lb）的影响（$a=5$ 个水平，每组重复 $n=5$ 次，总样本量 $N=25$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,5$，$j=1,\ldots,5$），可识别约束 $\sum_{i=1}^5\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4=\mu_5$（各棉含量水平的总体均值相等）；$H_1$：至少两种棉含量水平的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=15.04$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^5 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=5(9.8-15.04)^2 + 5(15.4-15.04)^2 + 5(17.6-15.04)^2 + 5(21.6-15.04)^2 + 5(10.8-15.04)^2=475.76,$$
+$$SS_E=\sum_{i=1}^5\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^5(n_i-1)s_i^2=4\times 11.2 + 4\times 9.8 + 4\times 4.3 + 4\times 6.8 + 4\times 8.2=161.2,$$
+$$SS_T=SS_A+SS_E=475.76+161.2=636.96,$$
+$$MS_A=\frac{SS_A}{4}=\frac{475.76}{4}=118.94,\qquad MS_E=\frac{SS_E}{20}=\frac{161.2}{20}=8.06,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{118.94}{8.06}=14.7568\overset{H_0}{\sim}F_{4,20},\qquad P=P(F_{4,20}\ge 14.7568)=9.12794e-06.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=8.06$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -71,6 +73,8 @@ $$ (\bar y_i-\bar y_4)\pm d_{1-\alpha;k,\nu}SE_i,\qquad k=4,\quad\nu=20.$$
 | 35% | −10.8 | (−15.56,−6.04) | 显著低于对照 |
 
 Dunnett 比较的集合是“各处理对同一对照”，不能用普通 t 临界值替代。
+
+::::
 
 ---
 

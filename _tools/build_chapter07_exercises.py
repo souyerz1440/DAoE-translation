@@ -774,6 +774,69 @@ $$\widehat{\text{Effect}}_S=\frac{\text{Contrast}_S^{(\text{未混杂})}}{m_S 2^
 相对信息量为 $m_S/n$；误差平方和与均方为 $SS_E=SS_T-SS_{\text{重复}}-SS_{\text{重复内区组}}-\sum_{S\in\mathcal{M}}SS_S$、$MS_E=SS_E/df_E$，检验统计量 $F_S=MS_S/MS_E$（$\alpha=0.05$）。'''
 
 
+def desc_7_rep_block(r, ds_key, block_name='重复区组', resp_override=None):
+    d = DATA_SOURCE[ds_key]
+    k = d['k']; nrep = r['nrep']; N = r['N']; dfe = r['dfe']; mse = r['mse']; dfblk = r['df_blk']
+    fac_str = '、'.join(d['factors'])
+    resp = resp_override or d.get('response', '响应值')
+    top = sorted(r['ss'].items(), key=lambda kv: kv[1], reverse=True)[:3]
+    ss_ex = '，'.join(f'$SS_{{{t}}}={f(v)}$' for t, v in top)
+    f_ex = '，'.join(f'$F_{{{t}}}=\\frac{{{f(v)}}}{{{f(mse)}}}={f(v/mse)}$' for t, v in top)
+    return (
+        f'**模型与模型假定（区组化 $2^{k}$ 因子设计）**：研究 {fac_str} 对{resp}的影响，将 $n={nrep}$ 次完整重复作为{block_name}（每区组含 $2^{k}={2**k}$ 次随机化运行，$N={N}$）：\n\n'
+        f'$$y_{{jr}}=\\mu+\\delta_r+\\sum_{{S\\ne\\varnothing}}\\beta_S x_{{S,j}}+\\epsilon_{{jr}},\\qquad j=1,\\ldots,{2**k},\\quad r=1,\\ldots,{nrep},$$\n\n'
+        f'其中 $\\sum_{{r=1}}^{{{nrep}}}\\delta_r=0$，假定区组与各处理效应无交互作用，$\\epsilon_{{jr}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$ 独立、正态且同方差。\n\n'
+        f'**原假设与备择假设**（$\\alpha=0.05$）：对每个主效应与交互作用 $S$，检验 $H_0^{{(S)}}:\\beta_S=0$ 对 $H_1^{{(S)}}:\\beta_S\\ne 0$。\n\n'
+        f'**平方和与检验统计量（代入本题数据计算）**：总平方和 $SS_T={f(r["sst"])}$，区组平方和 $SS_{{\\text{{区组}}}}={f(r["ss_blk"])}$（$df_{{\\text{{区组}}}}={dfblk}$，$MS_{{\\text{{区组}}}}={f(r["ss_blk"]/dfblk)}$），'
+        f'主要效应平方和如 {ss_ex}，\n\n'
+        f'$$SS_E=SS_T-SS_{{\\text{{区组}}}}-SS_{{\\text{{模型}}}}={f(r["sse"])},\\qquad MS_E=\\frac{{{f(r["sse"])}}}{{{dfe}}}={f(mse)},$$\n\n'
+        f'各效应检验统计量 $F_S=SS_S/MS_E\\sim F_{{1,{dfe}}}$，如 {f_ex}（完整 ANOVA 表见下）。'
+    )
+
+
+def desc_7_unrep_conf(r, ds_key, model_terms, resp_override=None):
+    d = DATA_SOURCE[ds_key]
+    k = d['k']; N = 2 ** k; nb = len(r['blocks']); bsize = N // nb
+    dfe = r['dfe']; mse = r['mse']; dfblk = r['df_blk']
+    conf_str = '、'.join(r['conf_all'])
+    fac_str = '、'.join(d['factors'])
+    resp = resp_override or d.get('response', '响应值')
+    top = sorted(model_terms, key=lambda t: r['ss'][t], reverse=True)[:3]
+    ss_ex = '，'.join(f'$SS_{{{t}}}={f(r["ss"][t])}$' for t in top)
+    f_ex = '，'.join(f'$F_{{{t}}}=\\frac{{{f(r["ss"][t])}}}{{{f(mse)}}}={f(r["ss"][t]/mse)}$' for t in top)
+    return (
+        f'**模型与模型假定（单次重复 $2^{k}$ 分 {nb} 区组混杂设计）**：研究 {fac_str} 对{resp}的影响（$N={N}$，每区组大小 ${bsize}$，与区组混杂效应为 {conf_str}），'
+        f'保留 {len(model_terms)} 个未混杂活跃项 $\\mathcal{{M}}=\\{{{", ".join(model_terms)}\\}}$，其余未混杂高阶效应合并为误差（$df_E={dfe}$）：\n\n'
+        f'$$y_j=\\mu+\\delta_{{b(j)}}+\\sum_{{S\\in\\mathcal{{M}}}}\\beta_S x_{{S,j}}+\\epsilon_j,\\qquad \\sum_{{b=1}}^{{{nb}}}\\delta_b=0,\\quad \\epsilon_j\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2).$$\n\n'
+        f'**原假设与备择假设**（$\\alpha=0.05$）：对各入选模型项 $S\\in\\mathcal{{M}}$，检验 $H_0^{{(S)}}:\\beta_S=0$ 对 $H_1^{{(S)}}:\\beta_S\\ne 0$。\n\n'
+        f'**平方和与检验统计量（代入本题数据计算）**：总平方和 $SS_T={f(r["sst"])}$，区组平方和 $SS_{{\\text{{区组}}}}=\\sum_{{C\\in\\mathcal{{C}}}}SS_C={f(r["ss_blk"])}$（$df_{{\\text{{区组}}}}={dfblk}$，$MS_{{\\text{{区组}}}}={f(r["ss_blk"]/dfblk)}$），'
+        f'主要效应平方和如 {ss_ex}，\n\n'
+        f'$$SS_E=SS_T-SS_{{\\text{{区组}}}}-\\sum_{{S\\in\\mathcal{{M}}}}SS_S={f(r["sse"])},\\qquad MS_E=\\frac{{{f(r["sse"])}}}{{{dfe}}}={f(mse)},$$\n\n'
+        f'各效应检验统计量 $F_S=SS_S/MS_E\\sim F_{{1,{dfe}}}$，如 {f_ex}（完整 ANOVA 表见下）。'
+    )
+
+
+def desc_7_partial_conf(r, ds_key, conf_per_rep):
+    d = DATA_SOURCE[ds_key]
+    k = d['k']; nrep = len(conf_per_rep); N = nrep * (2 ** k)
+    dfe = r['dfe']; mse = r['mse']
+    fac_str = '、'.join(d['factors'])
+    resp = d.get('response', '响应值')
+    conf_desc = '、'.join(f'重复 {i+1} 混杂 ${c}$' for i, c in enumerate(conf_per_rep))
+    top = sorted(r['ss'].items(), key=lambda kv: kv[1], reverse=True)[:3]
+    f_ex = '，'.join(f'$F_{{{t}}}=\\frac{{{f(v)}}}{{{f(mse)}}}={f(v/mse)}$' for t, v in top)
+    return (
+        f'**模型与模型假定（部分混杂 $2^{k}$ 设计）**：研究 {fac_str} 对{resp}的影响，共 $n={nrep}$ 次重复（$N={N}$），每次重复分为两个区组（{conf_desc}）：\n\n'
+        f'$$y_{{jr}}=\\mu+\\rho_r+\\delta_{{b(j,r)|r}}+\\sum_{{S\\ne\\varnothing}}\\beta_S x_{{S,j}}+\\epsilon_{{jr}},\\qquad \\epsilon_{{jr}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2),$$\n\n'
+        f'假定区组与未混杂处理效应无交互作用，误差独立、正态且同方差。\n\n'
+        f'**原假设与备择假设**（$\\alpha=0.05$）：对各效应 $S$，检验 $H_0^{{(S)}}:\\beta_S=0$ 对 $H_1^{{(S)}}:\\beta_S\\ne 0$。\n\n'
+        f'**平方和与检验统计量（代入本题数据计算）**：总平方和 $SS_T={f(r["sst"])}$，重复平方和 $SS_{{\\text{{重复}}}}={f(r["ss_rep"])}$（$df={nrep-1}$），'
+        f'重复内区组平方和 $SS_{{\\text{{重复内区组}}}}={f(r["ss_blk_within"])}$（$df={nrep}$），各效应仅用其未混杂的 $m_S$ 次重复计算平方和 $SS_S=(\\text{{Contrast}}_S^{{(\\text{{未混杂}})}})^2/(m_S 2^{k})$，\n\n'
+        f'$$SS_E={f(r["sse"])},\\qquad MS_E=\\frac{{{f(r["sse"])}}}{{{dfe}}}={f(mse)},$$\n\n'
+        f'检验统计量 $F_S=SS_S/MS_E\\sim F_{{1,{dfe}}}$，如 {f_ex}（完整 ANOVA 表见下）。'
+    )
+
+
 # ---------------------------------------------------------------------------
 # Page collector
 # ---------------------------------------------------------------------------
@@ -806,7 +869,7 @@ RESULTS['7.1'] = dict(
 eff_rows_1 = [[t, f(r1_full['effs'][t]), f(r1_full['ss'][t])] for t in r1_full['effs']]
 diag1 = diag_plots('1', r1_red['yh'], r1_red['e'])
 ans1 = (
-    MODEL_REP_BLOCK
+    desc_7_rep_block(r1_full, '6.5', block_name='生产班次区组')
     + '\n\n各因子效应估计值与平方和如下：\n\n'
     + tab(['效应', '效应估计值', '平方和'], eff_rows_1)
     + '\n\n**全模型区组方差分析表**（$df_E=14$，$MS_E=' + f(r1_full['mse']) + '$）：\n\n'
@@ -834,7 +897,7 @@ RESULTS['7.2'] = dict(ss_blk=r2['ss_blk'], sse=r2['sse'], mse=r2['mse'], ss=r2['
 eff_rows_2 = [[t, f(r2['effs'][t]), f(r2['ss'][t])] for t in r2['effs']]
 diag2 = diag_plots('2', r2['yh'], r2['e'])
 ans2 = (
-    MODEL_REP_BLOCK
+    desc_7_rep_block(r2, '6.9', block_name='重复区组')
     + '\n\n各因子效应估计值与平方和如下：\n\n'
     + tab(['效应', '效应估计值', '平方和'], eff_rows_2)
     + '\n\n**区组方差分析表**（$df_{\\text{区组}}=3$，$df_E=9$，$MS_E=' + f(r2['mse']) + '$）：\n\n'
@@ -871,7 +934,7 @@ ans3 = (
     + f'\n\n![习题 7.3：未混杂效应正态概率图](../../images/{fn3_eff})\n\n'
     + f'由效应估计值及正态概率图（Lenth $\\text{{PSE}}={f(r3["pse"])}$）可见，交互作用 $AC=-13.75$、主效应 $B=12.75$ 和主效应 $C=9.75$ 幅度最大，构成主要活跃效应；为维持模型层次性，在方差分析模型中一并保留主效应 $A$，将未入选的 $AB,BC$ 合并作为误差（$df_E=2$）。\n\n'
     + '**3. 方差分析**：\n\n'
-    + MODEL_UNREP_CONF
+    + desc_7_unrep_conf(r3, '6.5', ['A', 'B', 'C', 'AC'])
     + '\n\n' + anova_table(r3['rows'])
     + '\n\n**结论**：由于仅使用单次重复且合并后误差自由度仅 $df_E=2$（$MS_E=30.625$），模型及各项在 $\\alpha=0.05$ 下均未达到严格显著（$AC$ 的 $P=0.0723$，$B$ 的 $P=0.0827$，$C$ 的 $P=0.1303$），但正态概率图识别出的重要效应（$B,C,AC$）与习题 6.5（三次重复）完全一致。区组（混杂 $ABC$）平方和为 $91.125$。\n\n'
     + diag3
@@ -912,7 +975,7 @@ ans4 = (
     + f'\n\n![习题 7.4：未混杂效应正态概率图](../../images/{fn4_eff})\n\n'
     + f'正态概率图（Lenth $\\text{{PSE}}={f(r4["pse"])}$）显示 $A=-10.0$、$ABC=-6.0$、$D=5.0$、$ABD=4.75$、$AB=4.5$、$AD=-3.75$ 为主要活跃效应。为保持包含 $ABC,ABD$ 时的完整层次结构，模型纳入主效应 $A,B,C,D$、二阶交互 $AB,AC,AD,BC,BD$ 及三阶交互 $ABC,ABD$（共 11 项），其余 3 项（$CD,ACD,BCD$）合并作为误差（$df_E=3$）。\n\n'
     + '**3. 方差分析**：\n\n'
-    + MODEL_UNREP_CONF
+    + desc_7_unrep_conf(r4, '6.11', ['A', 'B', 'C', 'D', 'AB', 'AC', 'AD', 'BC', 'BD', 'ABC', 'ABD'])
     + '\n\n' + anova_table(r4['rows'])
     + '\n\n**结论**：模型整体显著（$F=9.6373, P=0.0438$）。在 $\\alpha=0.05$ 水平下，$A$（$P=0.0063$）、$ABC$（$P=0.0256$）、$D$（$P=0.0410$）和 $ABD$（$P=0.0466$）显著；$AB$（$P=0.0532$）与 $AD$（$P=0.0814$）处于边缘显著。区组（$ABCD$）平方和为 $42.25$。\n\n'
     + diag4
@@ -947,7 +1010,7 @@ ans5 = (
     + f'\n\n![习题 7.5：未混杂效应正态概率图](../../images/{fn5_eff})\n\n'
     + '由于在习题 7.4 中显著的两个三因子交互作用 $ABC$ 和 $ABD$ 在本方案中均被混杂进区组，区组平方和大幅增至 $SS_{\\text{区组}}=SS_{ABD}+SS_{ABC}+SS_{CD}=90.25+144.00+9.00=243.25$。在剩余 12 个未混杂效应中，$A=-10.0$、$D=5.0$、$AB=4.5$、$AD=-3.75$ 及 $ABCD=-3.25$ 相对突出。为保持 $AB$ 的层次性纳入 $B$，同时纳入 $ABCD$（不对 $ABCD$ 强行补齐全部子项以保留 $df_E=6$ 的误差自由度）。\n\n'
     + '**3. 方差分析**：\n\n'
-    + MODEL_UNREP_CONF
+    + desc_7_unrep_conf(r5, '6.11', ['A', 'B', 'D', 'AB', 'AD', 'ABCD'])
     + '\n\n' + anova_table(r5['rows'])
     + '\n\n**结论**：模型整体显著（$F=19.6187, P=0.00108$）。在 $\\alpha=0.05$ 水平下，$A$、$D$、$AB$、$AD$ 和 $ABCD$ 均显著。但必须指出，本区组方案将原工艺中活跃的三因子交互作用 $ABC$ 与 $ABD$ 以及二阶交互作用 $CD$ 全部混杂到了区组中，导致这两项重要交互作用信息永久损失，同时使区组均方（$81.0833$）虚高。\n\n'
     + diag5
@@ -977,7 +1040,7 @@ ans6 = (
     + f'![习题 7.6：未混杂效应正态概率图](../../images/{fn6_eff})\n\n'
     + f'正态概率图（Lenth $\\text{{PSE}}={f(r6["pse"])}$）极其清晰地识别出 4 个显著效应：$B={f(r6["effs"]["B"])}$、$A={f(r6["effs"]["A"])}$、$C={f(r6["effs"]["C"])}$ 和 $AB={f(r6["effs"]["AB"])}$；其余 26 个未混杂效应均紧密落在零附近的噪声直线上，合并作为误差（$df_E=26$）。\n\n'
     + '**3. 方差分析**：\n\n'
-    + MODEL_UNREP_CONF
+    + desc_7_unrep_conf(r6, '6.24', ['A', 'B', 'C', 'AB'])
     + '\n\n' + anova_table(r6['rows'])
     + '\n\n**结论**：$A$（光圈设置）、$B$（曝光时间）、$C$（显影时间）和 $AB$ 交互作用均高度显著（$P<0.0001$）。区组（$ABCDE$）平方和仅 $0.28125$（远小于 $MS_E=3.02163$），表明区组效应可忽略，分析结果与习题 6.24 完全一致。\n\n'
     + diag6
@@ -1003,7 +1066,7 @@ ans7 = (
     + format_blocks_table(5, r7['blocks'], names5, y=y624, uniq=r7['uniq'], gens=['ABC', 'CDE'])
     + '\n\n**2. 效应正态概率图与方差分析**：\n\n'
     + f'![习题 7.7：未混杂效应正态概率图](../../images/{fn7_eff})\n\n'
-    + MODEL_UNREP_CONF
+    + desc_7_unrep_conf(r7, '6.24', ['A', 'B', 'C', 'AB'])
     + '\n\n' + anova_table(r7['rows'])
     + '\n\n**结论**：与习题 7.6 完全一致，显著效应仍为 $A$、$B$、$C$ 和 $AB$（均 $P<0.0001$）。区组平方和为 $SS_{\\text{区组}}=SS_{ABC}+SS_{CDE}+SS_{ABDE}=13.8438$（$MS_{\\text{区组}}=4.61458$），误差均方 $MS_E=2.70833$（$df_E=24$）。\n\n'
     + diag7
@@ -1033,7 +1096,7 @@ ans8 = (
     + format_blocks_table(5, r8['blocks'], names5, y=y624, uniq=r8['uniq'], gens=['ACDE', 'BCD'])
     + '\n\n**2. 效应正态概率图与方差分析**：\n\n'
     + f'![习题 7.8：未混杂效应正态概率图](../../images/{fn8_eff})\n\n'
-    + MODEL_UNREP_CONF
+    + desc_7_unrep_conf(r8, '6.24', ['A', 'B', 'C', 'AB'])
     + '\n\n' + anova_table(r8['rows'])
     + '\n\n**结论**：与习题 7.6、7.7 相同，活跃效应仍为 $A$、$B$、$C$ 和 $AB$（均 $P<0.0001$）。本方案下区组平方和为 $SS_{\\text{区组}}=SS_{ACDE}+SS_{BCD}+SS_{ABE}=2.59375$（$MS_{\\text{区组}}=0.864583$），误差均方 $MS_E=3.17708$（$df_E=24$），区组化并未引入显著差异。\n\n'
     + diag8
@@ -1057,7 +1120,7 @@ RESULTS['7.9'] = dict(ss_blk=r9_full['ss_blk'], full_sse=r9_full['sse'], red_sse
 eff_rows_9 = [[t, f(r9_full['effs'][t]), f(r9_full['ss'][t])] for t in r9_full['effs']]
 diag9 = diag_plots('9', r9_red['yh'], r9_red['e'])
 ans9 = (
-    MODEL_REP_BLOCK
+    desc_7_rep_block(r9_full, '6.20', block_name='重复区组')
     + '\n\n各效应估计值与平方和如下：\n\n'
     + tab(['效应', '效应估计值', '平方和'], eff_rows_9)
     + '\n\n**全模型区组方差分析表**（$df_E=7$，$MS_E=' + f(r9_full['mse']) + '$）：\n\n'
@@ -1103,7 +1166,7 @@ ans10 = (
     + tab(['重复 I · 班次 1', '重复 I · 班次 2', '重复 II · 班次 1', '重复 II · 班次 2'], rows10_blk)
     + '\n\n由此，$A,B,C,AB,BC$ 获得全部（100%）信息，而 $AC$（仅由重复 I 估计）与 $ABC$（仅由重复 II 估计）各获得 $1/2$ 相对信息量。\n\n'
     + '**2. 方差分析**：\n\n'
-    + MODEL_PARTIAL_CONF
+    + desc_7_partial_conf(r10_full, '6.20', ['ABC', 'AC'])
     + '\n\n**全模型部分混杂方差分析表**（重复 1 df、重复内区组 2 df，合计区组 3 df，$SS_{\\text{区组总}}=1.00+0.50=1.50$；$df_E=5$，$MS_E=' + f(r10_full['mse']) + '$）：\n\n'
     + anova_table(r10_full['rows'])
     + '\n\n**精简模型方差分析表**（保留 $A,B,C,AB$，与 Design-Expert 输出一致，$df_E=8$，$MS_E=' + f(r10_red['mse']) + '$）：\n\n'
@@ -1135,7 +1198,7 @@ RESULTS['7.11'] = dict(
 diag11_raw = diag_plots('11', r11_raw['yh'], r11_raw['e'], suffix='-raw', caption_extra='原始尺度 ')
 diag11_sq = diag_plots('11', r11_sq_red['yh'], r11_sq_red['e'], suffix='-sqrt', caption_extra='平方根变换后 ')
 ans11 = (
-    MODEL_REP_BLOCK
+    desc_7_rep_block(r11_raw, '6.21', block_name='受试者（高尔夫球手）区组')
     + '\n\n**1. 原始尺度区组方差分析与残差诊断**：\n\n'
     + anova_table(r11_raw['rows'])
     + '\n\n在原始尺度下，$A$（推杆距离，$P=' + f(r11_raw['rows'][1][5]) + '$）与 $B$（推杆类型，$P=' + f(r11_raw['rows'][2][5]) + '$）显著，$D$ 接近边缘显著，其余交互作用均不显著。但检查原始尺度残差：\n\n'
@@ -1179,7 +1242,7 @@ ans12 = '\n\n'.join([
         'b', '数据分析与区组化重要性评价',
         f'![习题 7.12：未混杂效应半正态概率图](../../images/{fn12_eff})\n\n'
         f'由半正态效应概率图（Lenth $\\text{{PSE}}={f(r12["pse"])}$）可见，活跃效应为 $D,E,AD,A,DE,BE,AB,ABE,AE,ADE$（因子 $C$ 及其全部交互作用均不活跃）。为保持模型层次性纳入主效应 $B$（共 11 个模型项），将其余 17 个未混杂高阶/含 $C$ 效应合并作为误差（$df_E=17$）。\n\n'
-        + MODEL_UNREP_CONF
+        + desc_7_unrep_conf(r12, '6.35', m11)
         + '\n\n' + anova_table(r12['rows'])
         + '\n\n**区组化是否重要**：在本方案下，区组平方和 $SS_{\\text{区组}}=2.57819$，区组均方 $MS_{\\text{区组}}=0.859396$ 小于误差均方 $MS_E=1.76232$，因此**区组化在此数据上表现得并不重要**。然而需要指出，若当初恰好误选了活跃的三因子交互作用 $ABE$ 或 $ADE$ 作为混杂生成元，则其巨大的平方和（$SS_{ABE}=44.959$ 或 $SS_{ADE}=26.010$）会混入区组平方和，导致区组看起来“重要”且丢失真实的工艺交互信息。\n\n'
         + diag12
@@ -1205,7 +1268,7 @@ ans13 = (
     + '\n\n**2. 半正态效应图与方差分析**：\n\n'
     + f'![习题 7.13：未混杂效应半正态概率图](../../images/{fn13_eff})\n\n'
     + '半正态图识别出的活跃效应与习题 7.12 完全一致（$A,D,E,AB,AD,AE,BE,DE,ABE,ADE$，纳入 $B$ 维持层次性，其余 19 项合并作为误差，$df_E=19$）：\n\n'
-    + MODEL_UNREP_CONF
+    + desc_7_unrep_conf(r13, '6.35', m11)
     + '\n\n' + anova_table(r13['rows'])
     + '\n\n**结论**：全部 10 个活跃效应均高度显著（$P\\le 0.0005$）。区组（混杂 $ABCDE$）平方和为 $SS_{\\text{区组}}=4.03990$（$MS_{\\text{区组}}=4.03990$，相对 $MS_E=1.49988$ 的比值为 $2.69$，$P=0.117>0.05$），说明**区组效应不显著、区组化在此数据上并不重要**；与四区组方案（习题 7.12）相比，两区组保留了多 2 个误差自由度（$df_E=19$ 对 $17$）且避免了混杂任何三因子交互作用。\n\n'
     + diag13
@@ -1233,7 +1296,7 @@ q14 = (
     + tab(['A', 'B', 'C', '处理组合', '重复（区组）', '鱼骨 Pb (mM)', '鱼骨 pH', '羟基磷灰石 Pb (mM)', '羟基磷灰石 pH'], rows_638)
     + '\n\n假设每次重复为一个区组。分析该区组化设计的全部四个响应。所得结果是否与习题 6.38 的结果可比？区组效应大吗？'
 )
-sec14 = [MODEL_REP_BLOCK]
+sec14 = []
 RESULTS['7.14'] = {}
 for idx_r, (rk, rinfo) in enumerate(d638['responses'].items(), 1):
     Y = np.array(rinfo['y'], float)
@@ -1242,6 +1305,8 @@ for idx_r, (rk, rinfo) in enumerate(d638['responses'].items(), 1):
     sig_terms = [r[0] for r in res['rows'][1:-2] if r[5] is not None and r[5] < 0.05]
     sec14.append(
         f'#### {idx_r}. {rinfo["label"]}\n\n'
+        + desc_7_rep_block(res, '6.38', block_name='重复区组', resp_override=rinfo['label'])
+        + '\n\n'
         + anova_table(res['rows'])
         + f'\n\n在 $\\alpha=0.05$ 水平下，显著项为：**{"、".join(sig_terms)}**；区组平方和 $SS_{{\\text{{区组}}}}={f(res["ss_blk"])}$（$MS_{{\\text{{区组}}}}={f(res["ss_blk"])}$，误差均方 $MS_E={f(res["mse"])}$）。'
     )
@@ -1349,7 +1414,7 @@ ans17 = (
     + '**2. 对其他效应的影响与方差分析**：\n\n'
     + f'![习题 7.17：未混杂效应正态概率图](../../images/{fn17_eff})\n\n'
     + '由于所有 14 个未混杂效应的对比在每个区组内都各有 4 个“$+$”号和 4 个“$-$”号，给区组 2 全部观测值加上常数 $20$ 在每个未混杂对比中完全抵消，**因此其余所有 14 个效应估计值、平方和、误差平方和 $SS_E=187.5625$ 及各检验 $F$ 值均丝毫不受影响！**\n\n'
-    + MODEL_UNREP_CONF
+    + desc_7_unrep_conf(r17, 'ex7.2', ['A', 'C', 'D', 'AC', 'AD'])
     + '\n\n' + anova_table(r17['rows'])
     + '\n\n**区组是否重要**：区组平方和由原例 7.2 的 $1387.5625$ 猛增至 $SS_{\\text{区组}}=5967.5625$（占总变异 $11690.9375$ 的 $51.04\\%$，远大于 $MS_E=20.8403$），**区组现在显然是一个极其重要的因子**；而通过区组化设计，巨大的批次漂移被完全隔离在区组项中，依然准确识别出 $A,C,D,AC,AD$（均 $P\\le 0.0019$）。\n\n'
     + diag17
@@ -1401,7 +1466,7 @@ ans18 = (
     + '\n\n**2. 因子效应估计值（点估计）**：未混杂效应 $A,B,C,AC$ 用全部 3 次重复计算（分母 $3\\times 4=12$）；部分混杂效应 $AB,BC,ABC$ 各自仅用其未混杂的 2 次重复计算（分母 $2\\times 4=8$，相对信息量 $2/3$）：\n\n'
     + tab(['效应', '所用重复', '相对信息量', '效应估计值', '平方和'], eff_rows_18)
     + '\n\n**3. 方差分析表**：\n\n'
-    + MODEL_PARTIAL_CONF
+    + desc_7_partial_conf(r18, '6.5', ['ABC', 'AB', 'BC'])
     + '\n\n' + anova_table(r18['rows'])
     + '\n\n**结论**：在 $\\alpha=0.05$ 水平下，刀具几何形状 $B$（$F=20.7672, P=0.00082$）、切削角度 $C$（$F=7.5497, P=0.01898$）及 $AC$ 交互作用（$F=12.6157, P=0.00454$）显著，其余效应均不显著，与习题 6.5 和 7.1 结论一致。\n\n'
     + diag18
@@ -1468,7 +1533,7 @@ diag20 = diag_plots('20', r20['yh'], r20['e'])
 ans20 = (
     '**1. 部分混杂结构**：重复 I 按 $L=x_1+x_2+x_3+x_4\\pmod 2$ 混杂 $ABCD$，重复 II 按 $L=x_1+x_2+x_3\\pmod 2$ 混杂 $ABC$。因此，$ABC$ 仅由重复 I 估计，$ABCD$ 仅由重复 II 估计（相对信息量各为 $1/2$），其余 13 个效应均由全部两次重复完整估计。\n\n'
     + '**2. 方差分析表**：\n\n'
-    + MODEL_PARTIAL_CONF
+    + desc_7_partial_conf(r20, '6.11', ['ABCD', 'ABC'])
     + '\n\n' + anova_table(r20['rows'])
     + '\n\n**勘误说明**：`Exercises/ch07.pdf` 的 7.20 中 $SS_E=100.65625$ 四舍五入应为 `100.66`（误印为 `100.65`），且将 $ABC$ 的检验统计量 $F_0=144.00/7.742788=18.5980$ 误算为 `18.64`，此处已全部按精确浮点值修正。\n\n'
     + '**结论**：在 $\\alpha=0.05$ 水平下，主效应 $A,C,D$、二阶交互 $AB,AD$（$AD$ 为 $F=4.9441, P=0.04453$）以及三阶交互 $ABC$（$P=0.00084$）、$ABD$（$P=0.00037$）均显著。重复内区组均方为 $59.4063$（主要由重复 II 中被混杂的活跃三因子交互 $ABC$ 贡献：$SS_{ABC}^{(2)}=76.5625$，重复 I 中 $SS_{ABCD}^{(1)}=42.25$）。\n\n'
@@ -1612,7 +1677,7 @@ ans26 = (
     + '**2. 效应筛选与方差分析**：\n\n'
     + f'![习题 7.26：未混杂效应半正态概率图](../../images/{fn26_eff})\n\n'
     + f'由半正态图（Lenth $\\text{{PSE}}={f(r26_full4["pse"])}$）可见，因子 $C$ 及其所有交互作用以及全部四因子交互作用均不活跃；将 $C$ 投影剔除后，先拟合含区组与活跃四因子 $A,B,D,E$ 全部主效应、二阶和三阶交互作用的 14 项模型（对应 `ch07.pdf` Minitab 输出，$df_E=16$，$MS_E={f(r26_full4["mse"])}$，$R^2=97.30\\%$，$R^2_{{\\text{{adj}}}}=94.77\\%$）：\n\n'
-    + MODEL_UNREP_CONF
+    + desc_7_unrep_conf(r26_full4, '6.35', ['A','B','D','E','AB','AD','AE','BD','BE','DE','ABD','ABE','ADE','BDE'])
     + '\n\n' + anova_table(r26_full4['rows'])
     + '\n\n进一步剔除不显著的 $BD,ABD,BDE$（保留 $B$ 维持层次性），得到 11 项精简模型（与习题 7.13 同表，$df_E=19, MS_E=' + f(r26_pars['mse']) + '$）：所有 10 个活跃效应（$A,D,E,AB,AD,AE,BE,DE,ABE,ADE$）均高度显著（$P\\le 0.0005$）。\n\n'
     + '**3. 与习题 6.42 完全随机化设计的比较**：\n\n'
@@ -1752,7 +1817,11 @@ description: 第9版习题7.{n}的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{{dropdown}} 查看参考答案与解析
+
 {a}
+
+::::
 
 ---
 

@@ -17,6 +17,8 @@ description: 第9版习题2.44的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 由枢轴量 $(n-1)s^2/\sigma^2\sim\chi^2_{n-1}$，
 
 $$P\left(\chi^2_{\alpha/2,n-1}\le\frac{(n-1)s^2}{\sigma^2}\le\chi^2_{1-\alpha/2,n-1}\right)=1-\alpha.$$
@@ -24,6 +26,8 @@ $$P\left(\chi^2_{\alpha/2,n-1}\le\frac{(n-1)s^2}{\sigma^2}\le\chi^2_{1-\alpha/2,
 不等式两端取倒数并重新排序，得到
 
 $$\boxed{\frac{(n-1)s^2}{\chi^2_{1-\alpha/2,n-1}}\le\sigma^2\le\frac{(n-1)s^2}{\chi^2_{\alpha/2,n-1}}}.$$
+
+::::
 
 ---
 

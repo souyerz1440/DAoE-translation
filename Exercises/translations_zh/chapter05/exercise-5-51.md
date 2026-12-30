@@ -37,6 +37,8 @@ description: 第9版习题5.51的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）完全随机设计下的纯误差标准差估计
 
 **是（Yes）**。原完全随机设计中 $SS_E=172.00-50.00-80.00-30.00=12.00$，$MS_E=12.00/12=1.00$，纯误差标准差估计为 $\hat\sigma=\sqrt{MS_E}=1$。
@@ -57,26 +59,9 @@ $SS_E^{\text{RCBD}}=12.00-1.33333=\frac{32}{3}\approx 10.6667$，误差自由度
 
 ### （e）随机完全区组设计的误差标准差估计
 
-**模型与模型假设**：将每次完整重复作为一个区组（共 $n$ 个区组，每个区组内按随机顺序运行全部 $ab$ 个处理组合），采用随机完全区组中的两因子效应模型：
+**模型与模型假设（区组化两因子设计）**：因子 $A$（$a=2$）与 因子 $B$（$b=3$）对响应值的影响，以 $n=3$ 次完整重复为区组（$N=18$）：$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk}$，固定效应和为零，$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，无区组×处理交互。
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
-
-其中固定效应满足 $\sum_i\tau_i=0$，$\sum_j\beta_j=0$，$\sum_i(\tau\beta)_{ij}=\sum_j(\tau\beta)_{ij}=0$；$\delta_k$ 为第 $k$ 个区组的效应（估计区组方差分量时设 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 并与误差独立），$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，且假定区组与各处理效应之间无交互作用。
-
-**原假设与备择假设**：
-- $H_0^{(A)}:\tau_1=\cdots=\tau_a=0$ 对 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- $H_0^{(B)}:\beta_1=\cdots=\beta_b=0$ 对 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
-
-**平方和、检验统计量与方差分量估计公式**：令 $C=y_{\cdots}^2/(abn)$，主效应及交互作用平方和 $SS_A,SS_B,SS_{AB}$ 与未区组化时相同，区组与误差平方和为
-
-$$SS_{\text{区组}}=\frac{1}{ab}\sum_{k=1}^n y_{\cdot\cdot k}^2-C,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB},$$
-
-其中 $df_{\text{区组}}=n-1$，$df_E=(ab-1)(n-1)$。各因子及交互作用的检验统计量为 $F_Q=MS_Q/MS_E$（$Q\in\{A,B,AB\}$）。由于 $E(MS_E)=\sigma^2$、$E(MS_{\text{区组}})=\sigma^2+ab\sigma_\delta^2$，区组方差分量的矩估计（ANOVA 估计）为
-
-$$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
-
-（若 $MS_{\text{区组}}<MS_E$，无约束矩估计为负，在非负参数空间内截断为 $0$）。
+**原假设与备择假设**（$\alpha=0.05$）：$H_0^{(A)}:\tau_1=\tau_2=0$、$H_0^{(B)}:\beta_1=\beta_2=\beta_3=0$、$H_0^{(AB)}:(\tau\beta)_{ij}=0$，备择均为至少一个非零；检验统计量 $F_Q=MS_Q/MS_E\sim F_{df_Q,10}$（其中 $MS_E=1.06667$）。
 
 重建后的区组方差分析表如下：
 
@@ -90,6 +75,8 @@ $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
 | 总计（Total） | 17 | 172 | — | — | — |
 
 误差均方 $MS_E=(32/3)/10=16/15\approx 1.06667$，因此误差标准差点估计为 $\hat\sigma=\sqrt{MS_E}=\sqrt{16/15}\approx 1.0328$。
+
+::::
 
 ---
 

@@ -33,21 +33,23 @@ description: 第9版习题3.32的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）原始失效时间的 ANOVA
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究绝缘材料类型对失效时间（分钟）的影响（$a=5$ 个水平，每组重复 $n=4$ 次，总样本量 $N=20$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,5$，$j=1,\ldots,4$），可识别约束 $\sum_{i=1}^5\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4=\mu_5$（各绝缘材料类型的总体均值相等）；$H_1$：至少两种绝缘材料类型的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=1768.3$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^5 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=4(159.75-1768.3)^2 + 4(6.25-1768.3)^2 + 4(2941.75-1768.3)^2 + 4(5723-1768.3)^2 + 4(10.75-1768.3)^2=1.03191e+08,$$
+$$SS_E=\sum_{i=1}^5\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^5(n_i-1)s_i^2=3\times 1329.58 + 3\times 62.9167 + 3\times 4.84619e+06 + 3\times 1.59875e+07 + 3\times 152.25=6.25057e+07,$$
+$$SS_T=SS_A+SS_E=1.03191e+08+6.25057e+07=1.65697e+08,$$
+$$MS_A=\frac{SS_A}{4}=\frac{1.03191e+08}{4}=2.57979e+07,\qquad MS_E=\frac{SS_E}{15}=\frac{6.25057e+07}{15}=4.16704e+06,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{2.57979e+07}{4.16704e+06}=6.19093\overset{H_0}{\sim}F_{4,15},\qquad P=P(F_{4,15}\ge 6.19093)=0.00378596.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=4.16704e+06$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -81,21 +83,19 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 
 取 $z_{ij}=\ln y_{ij}$，在变换后的响应上重新设定正态、独立、同方差误差模型。
 
-本次分析的响应为 $z_{ij}=\ln(y_{ij})$；以下模型与平方和中的 $y$ 均代表该变换后的响应。
+**模型与模型假设（固定效应）**：研究绝缘材料类型对对数变换响应 $z_{ij}=\ln(y_{ij})$（原响应：失效时间（分钟））的影响（$a=5$ 个水平，每组重复 $n=4$ 次，总样本量 $N=20$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,5$，$j=1,\ldots,4$），可识别约束 $\sum_{i=1}^5\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4=\mu_5$（各绝缘材料类型的总体均值相等）；$H_1$：至少两种绝缘材料类型的总体均值不同。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=4.82568$，代入得
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+$$SS_A=\sum_{i=1}^5 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=4(5.05159-4.82568)^2 + 4(1.24245-4.82568)^2 + 4(7.7164-4.82568)^2 + 4(8.21401-4.82568)^2 + 4(1.90395-4.82568)^2=165.056,$$
+$$SS_E=\sum_{i=1}^5\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^5(n_i-1)s_i^2=3\times 0.0623406 + 3\times 1.52725 + 3\times 0.794524 + 3\times 1.86287 + 3\times 1.23197=16.4369,$$
+$$SS_T=SS_A+SS_E=165.056+16.4369=181.493,$$
+$$MS_A=\frac{SS_A}{4}=\frac{165.056}{4}=41.2641,\qquad MS_E=\frac{SS_E}{15}=\frac{16.4369}{15}=1.09579,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{41.2641}{1.09579}=37.6569\overset{H_0}{\sim}F_{4,15},\qquad P=P(F_{4,15}\ge 37.6569)=1.17609e-07.$$
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
-
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=1.09579$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -120,6 +120,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 **时序资料的限制**：原题只提供分组观测，没有实际运行时间和随机运行次序。左下图按原表组内记录顺序排列，虚线表示组界，**不是实际残差时序图**；组界附近的变化不能解释为时间效应。若要完成真正的时序诊断，须取得原始运行顺序后按该顺序重画。当前不能仅凭此图断言误差在时间上独立。单样本或配对差的拟合值为常数时，残差 vs 拟合值图也不能检验复杂均值结构。
 
 变换后仍有显著材料差异，方差尺度较接近。模型检验针对对数响应；$\exp(\bar z_i)$ 是几何均值的代入估计，不能直接叫作原尺度算术平均寿命。
+
+::::
 
 ---
 

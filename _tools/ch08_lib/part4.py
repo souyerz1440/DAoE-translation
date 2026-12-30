@@ -4,7 +4,7 @@ import numpy as np
 from scipy import stats
 
 from .math_engine import (
-    RESULTS, MODEL_2KP, f, tab, part, anova_table,
+    RESULTS, MODEL_2KP, desc_2kp, f, tab, part, anova_table,
     defining_relation, design_resolution, roman_res, format_defining_relation,
     alias_chains, build_regular_design, tc_label, term_column,
     compute_alias_matrix, format_partial_aliases,
@@ -400,7 +400,7 @@ def build_part4(add_page):
         '主分式 16 次试验数据同习题 [8.25](./exercise-8-25.md)（生成元 $E=ABCD$，分辨度 $\\mathrm{V}$）。全部 15 个正交效应如下：\n\n'
         + _effects_table(effs56_p) + '\n\n'
         '**2. 方差分析与与全因子结果比较**\n\n'
-        + MODEL_2KP + '\n\n'
+        + desc_2kp(fit56_p, '$2_{\\mathrm{V}}^{5-1}$ 主分式，$I=ABCDE$', '响应 $y$') + '\n\n'
         + anova_table(fit56_p['rows']) + '\n\n'
         f'编码模型 $R^2={f(fit56_p["r2"])}$，$MS_E={f(fit56_p["mse"])}$。主分式准确识别出了 $A,D,E$ 与 $AB,AD,AE,BE,DE$，'
         '但因为三因子交互作用 $ADE=+2.11$、$ABE=+2.02$ 与 $BC, CD$ 互为别名（$BC+ADE=+1.98$，$CD+ABE=+2.12$），导致主分式误将 $BC, CD$ 判为显著（而在全因子设计中 $C$ 及其二阶交互作用均不显著）。'
@@ -433,7 +433,7 @@ def build_part4(add_page):
                for e1, e2 in zip(effs56_p, effs57_a)])
         + '\n\n' + fig57_eff + '\n\n'
         '**2. 方差分析与比较结论**\n\n'
-        + MODEL_2KP + '\n\n' + anova_table(fit57_a['rows']) + '\n\n'
+        + desc_2kp(fit57_a, '$2_{\\mathrm{V}}^{5-1}$ 另半分式，$I=-ABCDE$', '响应 $y$') + '\n\n' + anova_table(fit57_a['rows']) + '\n\n'
         f'（注：`Exercises/ch08.pdf` 8.57 题干末行误将“Problem 8.56”印作“Problem 8.48”。）\n\n'
         '对照上表可见极为精彩的现象：在主分式中 $[BC]=BC+ADE=+1.98$、$[CD]=CD+ABE=+2.12$ 均为正；'
         '而在另半分式中 $[BC]\'=BC-ADE=-2.24$、$[CD]\'=CD-ABE=-1.92$ 恰好**符号完全反转、绝对值几乎相等**！'
@@ -482,7 +482,7 @@ def build_part4(add_page):
               [[i + 1] + [int(v) for v in X58_2[i]] + [f'${tc_label(X58_2[i], names58)}$', f'{y58_2[i]:.2f}'] for i in range(8)])
         + '\n\n合并 16 次试验（定义关系 $I=BCDE$）的 15 个正交效应与方差分析如下：\n\n'
         + _effects_table(effs58_all, amap58_all) + '\n\n'
-        + MODEL_2KP + '\n\n' + anova_table(fit58_all['rows']) + '\n\n'
+        + desc_2kp(fit58_all, '$2_{\\mathrm{III}}^{5-2}$ 全折叠合并 16 次试验，$I=BCDE$', '响应 $y$') + '\n\n' + anova_table(fit58_all['rows']) + '\n\n'
         f'全折叠后（$R^2={f(fit58_all["r2"])}$，$MS_E={f(fit58_all["mse"])}$），**全部 5 个主效应**（$D=6.92, E=5.06, A=3.70, B=1.18, C=0.49$）'
         '以及含 $A$ 的二阶交互作用 **$AD=4.44, AE=2.66, AB=2.57$** 全部成功去别名并高度显著；但 $BC+DE$（$+4.29$）和 $BE+CD$（$+2.13$）依然成对混杂（需借助效应遗传将其归因于 $DE$ 与 $BE$）。'
     )

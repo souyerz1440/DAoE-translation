@@ -472,6 +472,131 @@ $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{abc}$$
 （当 $MS_{\text{区组}}<MS_E$ 时，截断估计取 $0$）。'''
 
 
+def _eq0(sym, m):
+    return '='.join(f'{sym}_{i}' for i in range(1, m + 1)) + '=0'
+
+
+def desc_2f(k, res, transform_note='', additive=False):
+    d = DATA_2F[k]
+    a, b, n = res['a'], res['b'], res['n']
+    N = a * b * n
+    y = res['y']
+    G = float(y.sum()); sum_y2 = float(np.sum(y ** 2)); C = G * G / N
+    dfa, dfb, dfab, dfe = a - 1, b - 1, (a - 1) * (b - 1), res['dfe']
+    msa, msb, msab, mse = res['ssa'] / dfa, res['ssb'] / dfb, res['ssab'] / dfab, res['mse']
+    Fa, Fb, Fab = msa / mse, msb / mse, msab / mse
+    resp = transform_note if transform_note else d['response']
+    inter_term = '' if additive else '+(\\tau\\beta)_{ij}'
+    hyp_ab = '' if additive else f'\n- {d["A_name"]}×{d["B_name"]} 交互作用：$H_0^{{(AB)}}:(\\tau\\beta)_{{ij}}=0\\ (\\forall i,j)$ 对 $H_1^{{(AB)}}$：至少一个 $(\\tau\\beta)_{{ij}}\\ne 0$；'
+    calc_ab = (
+        f'$$SS_E=SS_T-SS_A-SS_B={f(res["sst"])}-{f(res["ssa"])}-{f(res["ssb"])}={f(res["sse"])},$$'
+        if additive else
+        f'$$SS_{{AB}}={f(res["ssab"])},\\qquad SS_E=SS_T-SS_A-SS_B-SS_{{AB}}={f(res["sst"])}-{f(res["ssa"])}-{f(res["ssb"])}-{f(res["ssab"])}={f(res["sse"])},$$'
+    )
+    f_line = (
+        f'$$MS_A=\\frac{{{f(res["ssa"])}}}{{{dfa}}}={f(msa)},\\quad MS_B=\\frac{{{f(res["ssb"])}}}{{{dfb}}}={f(msb)},\\quad MS_E=\\frac{{{f(res["sse"])}}}{{{dfe}}}={f(mse)},$$\n'
+        f'$$F_A=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(Fa)}\\sim F_{{{dfa},{dfe}}},\\qquad F_B=\\frac{{{f(msb)}}}{{{f(mse)}}}={f(Fb)}\\sim F_{{{dfb},{dfe}}}.$$'
+        if additive else
+        f'$$MS_A=\\frac{{{f(res["ssa"])}}}{{{dfa}}}={f(msa)},\\quad MS_B=\\frac{{{f(res["ssb"])}}}{{{dfb}}}={f(msb)},\\quad MS_{{AB}}=\\frac{{{f(res["ssab"])}}}{{{dfab}}}={f(msab)},\\quad MS_E=\\frac{{{f(res["sse"])}}}{{{dfe}}}={f(mse)},$$\n'
+        f'$$F_A=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(Fa)}\\sim F_{{{dfa},{dfe}}},\\quad F_B=\\frac{{{f(msb)}}}{{{f(mse)}}}={f(Fb)}\\sim F_{{{dfb},{dfe}}},\\quad F_{{AB}}=\\frac{{{f(msab)}}}{{{f(mse)}}}={f(Fab)}\\sim F_{{{dfab},{dfe}}}.$$'
+    )
+    return (
+        f'**模型与模型假设**：研究行因子 $A$（{d["A_name"]}，$a={a}$ 个水平）与列因子 $B$（{d["B_name"]}，$b={b}$ 个水平）对{resp}的影响，每格重复 $n={n}$ 次（$N={N}$），采用两因子固定效应模型：\n\n'
+        f'$$y_{{ijk}}=\\mu+\\tau_i+\\beta_j{inter_term}+\\epsilon_{{ijk}},\\qquad i=1,\\ldots,{a},\\quad j=1,\\ldots,{b},\\quad k=1,\\ldots,{n},$$\n\n'
+        f'满足和为零约束，全部 ${N}$ 次运行完全随机化，随机误差 $\\epsilon_{{ijk}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$ 独立、正态且方差齐同。\n\n'
+        f'**原假设与备择假设**（$\\alpha=0.05$）：\n'
+        f'- {d["A_name"]}主效应：$H_0^{{(A)}}:{_eq0("\\tau", a)}$ 对 $H_1^{{(A)}}$：至少一个 $\\tau_i\\ne 0$；\n'
+        f'- {d["B_name"]}主效应：$H_0^{{(B)}}:{_eq0("\\beta", b)}$ 对 $H_1^{{(B)}}$：至少一个 $\\beta_j\\ne 0$；{hyp_ab}\n\n'
+        f'**平方和与检验统计量（代入本题数据计算）**：总和 $y_{{\\cdots}}={f(G)}$，校正项 $C={f(G)}^2/{N}={f(C)}$，\n\n'
+        f'$$SS_T=\\sum y_{{ijk}}^2-C={f(sum_y2)}-{f(C)}={f(res["sst"])},\\qquad SS_A={f(res["ssa"])},\\qquad SS_B={f(res["ssb"])},$$\n'
+        f'{calc_ab}\n'
+        f'{f_line}'
+    )
+
+
+def desc_2f_block(k, res, block_name=None):
+    d = DATA_2F[k]
+    a, b, n = res['a'], res['b'], res['n']
+    N = a * b * n
+    y = res['y']
+    G = float(y.sum()); sum_y2 = float(np.sum(y ** 2)); C = G * G / N
+    dfa, dfb, dfab, dfblk, dfe = a - 1, b - 1, (a - 1) * (b - 1), n - 1, res['dfe']
+    msa, msb, msab, msblk, mse = res['ssa'] / dfa, res['ssb'] / dfb, res['ssab'] / dfab, res['ssblk'] / dfblk, res['mse']
+    Fa, Fb, Fab = msa / mse, msb / mse, msab / mse
+    bname = block_name or d.get('block_name', '重复区组')
+    blk_sums = [float(y[:, :, r].sum()) for r in range(n)]
+    return (
+        f'**模型与模型假设（区组化两因子设计）**：研究 {d["A_name"]}（$a={a}$）与 {d["B_name"]}（$b={b}$）对{d["response"]}的影响，'
+        f'将 $n={n}$ 次完整重复作为{bname}（$N={N}$，每区组含全部 ${a*b}$ 个处理组合并区组内随机化）：\n\n'
+        f'$$y_{{ijk}}=\\mu+\\tau_i+\\beta_j+(\\tau\\beta)_{{ij}}+\\delta_k+\\epsilon_{{ijk}},\\qquad i=1,\\ldots,{a},\\quad j=1,\\ldots,{b},\\quad k=1,\\ldots,{n},$$\n\n'
+        f'固定效应满足和为零约束，区组效应 $\\delta_k\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma_\\delta^2)$ 与 $\\epsilon_{{ijk}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$ 独立且无区组×处理交互。\n\n'
+        f'**原假设与备择假设**（$\\alpha=0.05$）：$H_0^{{(A)}}:{_eq0("\\tau", a)}$、$H_0^{{(B)}}:{_eq0("\\beta", b)}$、$H_0^{{(AB)}}:(\\tau\\beta)_{{ij}}=0$，各备择假设为至少一个对应参数非零。\n\n'
+        f'**平方和与检验统计量（代入本题数据计算）**：总和 $y_{{\\cdots}}={f(G)}$，$C={f(C)}$，区组总和 $y_{{\\cdot\\cdot k}}=({", ".join(f(v) for v in blk_sums)})$，\n\n'
+        f'$$SS_{{\\text{{区组}}}}=\\frac{{1}}{{{a*b}}}\\sum_{{k=1}}^{n} y_{{\\cdot\\cdot k}}^2-C={f(res["ssblk"])},\\qquad SS_E=SS_T-SS_{{\\text{{区组}}}}-SS_A-SS_B-SS_{{AB}}={f(res["sse"])},$$\n'
+        f'$$MS_{{\\text{{区组}}}}=\\frac{{{f(res["ssblk"])}}}{{{dfblk}}}={f(msblk)},\\quad MS_E=\\frac{{{f(res["sse"])}}}{{{dfe}}}={f(mse)},$$\n'
+        f'$$F_A=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(Fa)}\\sim F_{{{dfa},{dfe}}},\\quad F_B=\\frac{{{f(msb)}}}{{{f(mse)}}}={f(Fb)}\\sim F_{{{dfb},{dfe}}},\\quad F_{{AB}}=\\frac{{{f(msab)}}}{{{f(mse)}}}={f(Fab)}\\sim F_{{{dfab},{dfe}}}.$$'
+    )
+
+
+def desc_3f(k, res, which='y', transform_note=''):
+    d = DATA_3F[k]
+    a, b, c, n = res['a'], res['b'], res['c'], res['n']
+    N = a * b * c * n
+    y = res['y']
+    G = float(y.sum()); sum_y2 = float(np.sum(y ** 2)); C = G * G / N
+    dfe, mse = res['dfe'], res['mse']
+    resp = transform_note if transform_note else d.get('response', '响应值')
+    f_items = [r for r in res['rows'] if r[4] is not None]
+    f_str = '，'.join(f'$F_{{\\text{{{r[0].split("：")[0]}}}}}=\\frac{{{f(r[3])}}}{{{f(mse)}}}={f(r[4])}$' for r in f_items[:4])
+    return (
+        f'**模型与模型假设**：研究因子 $A$（{d["A_name"]}，$a={a}$）、$B$（{d["B_name"]}，$b={b}$）、$C$（{d["C_name"]}，$c={c}$）对{resp}的影响，每格重复 $n={n}$ 次（$N={N}$），采用三因子固定效应模型：\n\n'
+        f'$$y_{{ijkl}}=\\mu+\\tau_i+\\beta_j+\\gamma_k+(\\tau\\beta)_{{ij}}+(\\tau\\gamma)_{{ik}}+(\\beta\\gamma)_{{jk}}+(\\tau\\beta\\gamma)_{{ijk}}+\\epsilon_{{ijkl}},$$\n\n'
+        f'其中 $i=1,\\ldots,{a}$，$j=1,\\ldots,{b}$，$k=1,\\ldots,{c}$，$l=1,\\ldots,{n}$，各效应满足和为零约束，$\\epsilon_{{ijkl}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$ 独立同方差。\n\n'
+        f'**原假设与备择假设**（$\\alpha=0.05$）：对主效应 $A,B,C$ 及交互作用 $AB,AC,BC,ABC$ 分别检验 $H_0$：对应效应参数全为零，对 $H_1$：至少一个非零。\n\n'
+        f'**平方和与检验统计量（代入本题数据计算）**：总和 $y_{{\\cdots\\cdot}}={f(G)}$，校正项 $C={f(G)}^2/{N}={f(C)}$，$SS_T={f(sum_y2)}-{f(C)}={f(res["sst"])}$，$SS_E={f(res["sse"])}$，$MS_E=\\frac{{{f(res["sse"])}}}{{{dfe}}}={f(mse)}$；'
+        f'检验统计量 $F_Q=MS_Q/MS_E\\sim F_{{df_Q,{dfe}}}$，如 {f_str}（完整结果见下表）。'
+    )
+
+
+def desc_3f_block(k, res, block_name=None):
+    d = DATA_3F[k]
+    a, b, c, n = res['a'], res['b'], res['c'], res['n']
+    N = a * b * c * n
+    y = res['y']
+    G = float(y.sum()); C = G * G / N
+    dfblk, dfe = n - 1, res['dfe']
+    msblk, mse = res['ssblk'] / dfblk, res['mse']
+    bname = block_name or '重复区组'
+    blk_sums = [float(y[:, :, :, r].sum()) for r in range(n)]
+    return (
+        f'**模型与模型假设（区组化三因子设计）**：研究 {d["A_name"]}（$a={a}$）、{d["B_name"]}（$b={b}$）、{d["C_name"]}（$c={c}$）对{d["response"]}的影响，'
+        f'将 $n={n}$ 次完整重复作为{bname}（$N={N}$，每区组含 ${a*b*c}$ 次运行）：\n\n'
+        f'$$y_{{ijkl}}=\\mu+\\tau_i+\\beta_j+\\gamma_k+(\\tau\\beta)_{{ij}}+(\\tau\\gamma)_{{ik}}+(\\beta\\gamma)_{{jk}}+(\\tau\\beta\\gamma)_{{ijk}}+\\delta_l+\\epsilon_{{ijkl}},$$\n\n'
+        f'固定效应满足和为零约束，随机区组效应 $\\delta_l\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma_\\delta^2)$ 与 $\\epsilon_{{ijkl}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$ 独立且无区组×处理交互。\n\n'
+        f'**原假设与备择假设**（$\\alpha=0.05$）：对 $A,B,C,AB,AC,BC,ABC$ 分别检验 $H_0$：对应效应为零，对 $H_1$：至少一个非零。\n\n'
+        f'**平方和与检验统计量（代入本题数据计算）**：总和 $y_{{\\cdots\\cdot}}={f(G)}$，$C={f(C)}$，区组总和 $y_{{\\cdots l}}=({", ".join(f(v) for v in blk_sums)})$，\n\n'
+        f'$$SS_{{\\text{{区组}}}}=\\frac{{1}}{{{a*b*c}}}\\sum_{{l=1}}^{n} y_{{\\cdots l}}^2-C={f(res["ssblk"])},\\qquad MS_{{\\text{{区组}}}}=\\frac{{{f(res["ssblk"])}}}{{{dfblk}}}={f(msblk)},$$\n'
+        f'$$SS_E={f(res["sse"])},\\qquad MS_E=\\frac{{{f(res["sse"])}}}{{{dfe}}}={f(mse)},\\qquad F_Q=\\frac{{MS_Q}}{{MS_E}}\\sim F_{{df_Q,{dfe}}}.$$'
+    )
+
+
+def desc_2f_summary(a, b, n, dfe, mse, blocked=False, A_name='因子 $A$', B_name='因子 $B$', resp='响应值'):
+    N = a * b * n
+    if blocked:
+        return (
+            f'**模型与模型假设（区组化两因子设计）**：{A_name}（$a={a}$）与 {B_name}（$b={b}$）对{resp}的影响，以 $n={n}$ 次完整重复为区组（$N={N}$）：'
+            f'$y_{{ijk}}=\\mu+\\tau_i+\\beta_j+(\\tau\\beta)_{{ij}}+\\delta_k+\\epsilon_{{ijk}}$，固定效应和为零，$\\epsilon_{{ijk}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$，无区组×处理交互。\n\n'
+            f'**原假设与备择假设**（$\\alpha=0.05$）：$H_0^{{(A)}}:{_eq0("\\tau", a)}$、$H_0^{{(B)}}:{_eq0("\\beta", b)}$、$H_0^{{(AB)}}:(\\tau\\beta)_{{ij}}=0$，备择均为至少一个非零；'
+            f'检验统计量 $F_Q=MS_Q/MS_E\\sim F_{{df_Q,{dfe}}}$（其中 $MS_E={f(mse)}$）。'
+        )
+    return (
+        f'**模型与模型假设（两因子完全随机设计）**：{A_name}（$a={a}$）与 {B_name}（$b={b}$）对{resp}的影响，每格重复 $n={n}$ 次（$N={N}$）：'
+        f'$y_{{ijk}}=\\mu+\\tau_i+\\beta_j+(\\tau\\beta)_{{ij}}+\\epsilon_{{ijk}}$，固定效应和为零，$\\epsilon_{{ijk}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$ 独立同方差。\n\n'
+        f'**原假设与备择假设**（$\\alpha=0.05$）：$H_0^{{(A)}}:{_eq0("\\tau", a)}$、$H_0^{{(B)}}:{_eq0("\\beta", b)}$、$H_0^{{(AB)}}:(\\tau\\beta)_{{ij}}=0$，备择均为至少一个非零；'
+        f'检验统计量 $F_Q=MS_Q/MS_E\\sim F_{{df_Q,{dfe}}}$（其中 $MS_E={f(mse)}$）。'
+    )
+
+
 def compute_2f(k, transform=None, blocked=False, additive=False):
     d = DATA_2F[k]
     y = np.array(d['y'], dtype=float)
@@ -793,7 +918,7 @@ add_page(
     part(
         'a',
         'Model 行 F 统计量的假设与解释',
-        MODEL_2F
+        desc_2f_summary(3, 2, 2, 6, 320.0 / 6.0, resp='生物医学试验响应')
         + '\n\n由 $MS_A=SS_A/df_A$ 得 $df_A=776.00/388.00=2$；误差自由度 $df_E=11-5=6$（核对 $320.00/6=53.3333$）。补全后的方差分析表如下：\n\n'
         + a4_table
         + '\n\n“Model”行的原假设与备择假设为：\n'
@@ -848,7 +973,7 @@ add_page(
     part(
         'a',
         '补全方差分析表',
-        MODEL_2F
+        desc_2f_summary(2, 3, 3, 12, 1.0)
         + '\n\n由表中关系：$SS_A=df_A\\cdot MS_A=1\\times 50.00=50.00$；$df_B=SS_B/MS_B=80.00/40.00=2$（且与 $df_{AB}=df_A df_B=2$ 及 $1+2+2+12=17$ 一致）；$SS_E=172.00-50.00-80.00-30.00=12.00$，$MS_E=12.00/12=1.00$。完整方差分析表如下：\n\n'
         + anova_table(r5_rows),
     )
@@ -904,7 +1029,7 @@ add_page(
     part(
         'a',
         '补全方差分析表',
-        MODEL_2F
+        desc_2f_summary(2, 3, 3, 12, mse6)
         + f'\n\n由 $df_B=SS_B/MS_B=80.554/40.2771\\approx 2$，得 $df_{{AB}}=17-1-2-12=2=df_A df_B$；$SS_{{AB}}=231.551-0.322-80.554-105.327={f(ssab6)}$，$MS_{{AB}}={f(msab6)}$。由 $MS_E=105.327/12={f(mse6)}$ 计算各 $F$ 统计量及精确 $P$ 值如下：\n\n'
         + anova_table(r6_rows)
         + f'\n\n若使用分布表界限：$P_A={f(stats.f.sf(fa6, 1, 12))}>0.25$，$0.025<P_B={f(stats.f.sf(fb6, 2, 12))}<0.05$，$0.10<P_{{AB}}={f(stats.f.sf(fab6, 2, 12))}<0.25$。',
@@ -962,7 +1087,7 @@ add_page(
     part(
         'a',
         '补全方差分析表',
-        MODEL_2F
+        desc_2f_summary(2, 4, 2, 8, mse7)
         + f'\n\n由 $df_T=15$ 得 $df_B=15-1-3-8=3$（与 $df_{{AB}}=df_A df_B=1\\times 3=3$ 一致）；$SS_A=1\\times 0.0002=0.0002$（四项平方和相加为 $347.6542$，与总和 $347.653$ 的末位差异源于原软件输出四舍五入）；$MS_B=180.378/3=60.126$，$MS_{{AB}}=8.479/3={f(8.479/3)}$，$MS_E=158.797/8={f(mse7)}$。完整表格如下：\n\n'
         + anova_table(r7_rows)
         + f'\n\n分布表界限：$P_A>0.25$，$0.05<P_B={f(stats.f.sf(fb7, 3, 8))}<0.10$，$P_{{AB}}={f(stats.f.sf(fab7, 3, 8))}\\approx 0.932$。',
@@ -997,8 +1122,8 @@ add_page(
     part(
         'a',
         '方差分析与显著性结论',
-        MODEL_2F
-        + '\n\n本题 $a=3$（温度：150、160、170 °C），$b=3$（压力：200、215、230 psig），$n=2$，$df_E=9$。\n\n'
+        desc_2f(8, r8)
+        + '\n\n'
         + anova_table(r8['rows'])
         + f"\n\n在 $\\alpha=0.05$ 下，温度主效应（$F_0={f(r8['rows'][0][4])}$，$P={f(r8['rows'][0][5])}<0.05$）和压力主效应（$F_0={f(r8['rows'][1][4])}$，$P={f(r8['rows'][1][5])}<0.05$）均统计显著；温度×压力交互作用（$F_0={f(r8['rows'][2][4])}$，$P={f(r8['rows'][2][5])}>0.05$）不显著。",
     )
@@ -1045,8 +1170,8 @@ add_page(
     part(
         'a',
         '方差分析与结论',
-        MODEL_2F
-        + '\n\n本题 $a=3$（进给速度），$b=4$（切削深度），$n=3$，$df_E=3\\times 4\\times 2=24$。\n\n'
+        desc_2f(9, r9)
+        + '\n\n'
         + anova_table(r9['rows'])
         + '\n\n'
         + interaction_plot_2f(9, '9', x_axis='B')
@@ -1134,8 +1259,8 @@ add_page(
     part(
         'a',
         '主效应方差分析',
-        MODEL_2F
-        + '\n\n本题 $a=2$（玻璃类型），$b=3$（荧光粉类型），$n=3$，$df_E=12$。\n\n'
+        desc_2f(11, r11)
+        + '\n\n'
         + anova_table(r11['rows'])
         + f"\n\n取 $\\alpha=0.05$，玻璃类型主效应（$F_0={f(r11['rows'][0][4])}$，$P={f(r11['rows'][0][5])}$）和荧光粉类型主效应（$F_0={f(r11['rows'][1][4])}$，$P={f(r11['rows'][1][5])}$）均高度显著，表明两种因子都会显著影响达到目标亮度所需的电流（玻璃类型 2 所需电流显著低于玻璃类型 1，荧光粉类型 1 与 3 所需电流低于类型 2）。",
     )
@@ -1198,8 +1323,8 @@ add_page(
     part(
         'a',
         '方差分析与交互作用检验',
-        MODEL_2F
-        + '\n\n本题 $a=4$（温度：50、75、100、125 °C），$b=4$（铜含量：40%、60%、80%、100%），$n=2$，$df_E=16$。\n\n'
+        desc_2f(12, r12)
+        + '\n\n'
         + anova_table(r12['rows'])
         + f"\n\n取 $\\alpha=0.05$，温度主效应（$F_0={f(r12['rows'][0][4])}$，$P={f(r12['rows'][0][5])}$）与铜含量主效应（$F_0={f(r12['rows'][1][4])}$，$P={f(r12['rows'][1][5])}$）均显著；温度×铜含量交互作用（$F_0={f(r12['rows'][2][4])}$，$P={f(r12['rows'][2][5])}>0.05$）不显著。",
     )
@@ -1248,8 +1373,8 @@ add_page(
     part(
         'a',
         '方差分析与结论',
-        MODEL_2F
-        + '\n\n本题将操作员与机器均视为固定效应（针对这 3 名特定操作员与 4 台特定机器）：$a=3$，$b=4$，$n=2$，$df_E=12$。\n\n'
+        desc_2f(13, r13)
+        + '\n\n（注：本题将 3 名特定操作员与 4 台特定机器均视为固定效应。）\n\n'
         + anova_table(r13['rows'])
         + f"\n\n在 $\\alpha=0.05$ 下，仅操作员主效应显著（$F_0={f(r13['rows'][0][4])}$，$P={f(r13['rows'][0][5])}$；三名操作员边际均值依次为 ${f(r13['mA'][0])}$、${f(r13['mA'][1])}$、${f(r13['mA'][2])}$，操作员 3 的强度明显更高）；机器主效应（$P={f(r13['rows'][1][5])}$）及操作员×机器交互作用（$P={f(r13['rows'][2][5])}$）均不显著。",
     )
@@ -1271,8 +1396,8 @@ add_page(
     '钻床轴向推力的钻速与进给速度试验',
     '一位机械工程师正在研究钻床产生的轴向推力。他认为钻孔转速与材料进给速度是最重要的两个因子，于是选取四种进给速度，以及代表极端操作条件的高、低两种钻速进行因子试验，得到如下结果。取 $\\alpha=0.05$ 分析数据并得出结论。\n\n'
     + raw_2f_table(14),
-    MODEL_2F
-    + '\n\n本题 $a=2$（钻速：125、200），$b=4$（进给速度：0.015、0.030、0.045、0.060），$n=2$，$df_E=8$。\n\n'
+    desc_2f(14, r14)
+    + '\n\n'
     + anova_table(r14['rows'])
     + '\n\n'
     + interaction_plot_2f(14, '14', x_axis='B')
@@ -1358,8 +1483,8 @@ add_page(
     part(
         'a',
         '方差分析与多项式效应分解',
-        MODEL_2F
-        + '\n\n本题玻璃类型 $A$ 为三水平定性因子，温度 $B$ 为三水平等距定量因子（100、125、150），每格重复 $n=3$ 次，$df_E=18$。经典两因子方差分析表及将温度与交互作用正交分解为一次（线性）、二次成分的方差分析表如下：\n\n'
+        desc_2f(15, r15)
+        + '\n\n玻璃类型 $A$ 为三水平定性因子，温度 $B$ 为三水平等距定量因子（100、125、150），经典两因子方差分析表及温度正交多项式分解表如下：\n\n'
         + anova_table(r15['rows'])
         + '\n\n**温度线性与二次正交多项式分解表**：\n\n'
         + anova_table(poly15_rows)
@@ -1756,8 +1881,8 @@ add_page(
     part(
         'a',
         '三因子方差分析与结论',
-        MODEL_3F
-        + '\n\n本题 $a=3$（硬木浓度：2%、4%、8%），$b=2$（蒸煮时间：3.0、4.0 小时），$c=3$（蒸锅压力：400、500、650），$n=2$，$df_E=18$。\n\n'
+        desc_3f(23, r23)
+        + '\n\n'
         + anova_table(r23['rows'])
         + f"\n\n在 $\\alpha=0.05$ 水平下，三个主效应——硬木浓度 $A$（$P={f(r23['rows'][0][5])}$）、蒸煮时间 $B$（$P={f(r23['rows'][1][5])}$）、蒸锅压力 $C$（$P={f(r23['rows'][2][5])}$）——以及硬木浓度×压力交互作用 $AC$（$P={f(r23['rows'][4][5])}$）均显著；$AB$（$P={f(r23['rows'][3][5])}$）与 $BC$（$P={f(r23['rows'][5][5])}$）在 $\\alpha=0.10$ 水平边缘显著，三阶交互作用 $ABC$（$P={f(r23['rows'][6][5])}$）不显著。",
     )
@@ -1801,8 +1926,8 @@ add_page(
     '混纺织物染色评分的循环时间、操作员与温度三因子试验',
     '某织物整理厂的质量控制部门正在研究若干因子对制造男式衬衫所用棉混纺织物染色效果的影响。选取三名操作员、三种循环时间和两种温度，在每组条件下对三小块织物试样染色，将成品与标准样对比并赋予数值评分，结果如下。分析数据并得出结论，评价模型的适合性。\n\n'
     + raw_3f_table(24),
-    MODEL_3F
-    + '\n\n本题 $a=3$（循环时间：40、50、60），$b=3$（操作员：1、2、3），$c=2$（温度：300、350 °C），$n=3$，$df_E=36$。\n\n'
+    desc_3f(24, r24)
+    + '\n\n'
     + anova_table(r24['rows'])
     + f'\n\n![习题 5.24：两种温度下循环时间与操作员的三阶交互作用图](../../images/{fn24_int})\n\n'
     + f"**结论**：取 $\\alpha=0.05$，三个主效应 $A,B,C$ 以及交互作用 $AB$（$P={f(r24['rows'][3][5])}$）、$AC$（$P={f(r24['rows'][4][5])}$）和三阶交互作用 $ABC$（$P={f(r24['rows'][6][5])}$）全部显著，仅 $BC$（$P={f(r24['rows'][5][5])}$）不显著。从分温度交互图可见：循环时间为 50 时整体评分较高且三名操作员表现较接近（如 300 °C、操作员 2、循环时间 50 单元均值达 $37.0$；350 °C、操作员 1、循环时间 50 达 $37.0$）；而在循环时间 40 下操作员差异随温度强烈变化（350 °C 时操作员 2、3 评分显著高于 300 °C，操作员 1 则几乎不变）；循环时间增至 60 时操作员 1 和 3 评分大幅下滑，操作员 2 仍保持高分。\n\n"
@@ -1882,8 +2007,8 @@ add_page(
     '以试验日期为区组的化学过程产率两因子试验',
     '正在研究某化学过程的产率，关注的两个因子是温度和压力，每个因子各选三个水平；但由于条件限制，一天只能进行 9 次运行。试验者在每天各运行该设计的一次完整重复，数据如下表所示。假定天数为区组，分析该数据。\n\n'
     + raw_2f_table(26, show_blocks=True),
-    MODEL_2F_BLOCK
-    + '\n\n本题 $a=3$（温度：低、中、高），$b=3$（压力：250、260、270），区组数 $n=2$（第 1 天、第 2 天），$df_{\\text{区组}}=1$，$df_E=(9-1)(2-1)=8$。\n\n'
+    desc_2f_block(26, r26, block_name='试验天数区组')
+    + '\n\n'
     + anova_table(r26['rows'])
     + f"\n\n**结论与区组效果评价**：取 $\\alpha=0.05$，温度主效应高度显著（$F_0={f(r26['rows'][1][4])}$，$P={f(r26['rows'][1][5])}$；低、中、高温度平均产率依次为 ${f(r26['mA'][0])}$、${f(r26['mA'][1])}$、${f(r26['mA'][2])}$），而压力主效应（$F_0={f(r26['rows'][2][4])}$，$P={f(r26['rows'][2][5])}$，在 $\\alpha=0.10$ 边缘显著）与温度×压力交互作用（$F_0={f(r26['rows'][3][4])}$，$P={f(r26['rows'][3][5])}$）在 $0.05$ 水平下不显著。\n\n"
     f"两天区组均值分别为 ${f(r26['mBlk'][0])}$ 与 ${f(r26['mBlk'][1])}$，区组平方和 $SS_{{\\text{{区组}}}}={f(r26['ssblk'])}$；区组方差分量估计为\n\n"
@@ -1901,8 +2026,8 @@ add_page(
     '将重复视为区组重新分析铜板翘曲试验',
     '考虑习题 [5.12](./exercise-5-12.md) 中的数据，假定各次重复为区组，重新分析数据。\n\n**所用数据（来自习题 [5.12](./exercise-5-12.md)，按单元内顺序归入两个区组）**\n\n'
     + raw_2f_table(12, show_blocks=True),
-    MODEL_2F_BLOCK
-    + '\n\n本题 $a=4$（温度），$b=4$（铜含量），区组数 $n=2$，$df_{\\text{区组}}=1$，$df_E=15\\times 1=15$。\n\n'
+    desc_2f_block(12, r27)
+    + '\n\n'
     + anova_table(r27['rows'])
     + f"\n\n**结论与比较**：区组方差分量估计为 $\\hat\\sigma_\\delta^2=({f(r27['ssblk'])}-{f(r27['mse'])})/16={f(r27['var_block'])}$。引入区组后误差均方从习题 [5.12](./exercise-5-12.md) 的 ${f(r12['mse'])}$ 略微降至 ${f(r27['mse'])}$；温度主效应（$P={f(r27['rows'][1][5])}$）和铜含量主效应（$P={f(r27['rows'][2][5])}$）仍然显著，交互作用（$P={f(r27['rows'][3][5])}$）仍不显著，与未区组化分析结论一致。",
     '对应 `Exercises/ch05.pdf` 的 5.23（原答案因漏收铜板翘曲原题，误将其引用的 5.12 与示波管题混号，但数值正是本题铜板翘曲数据）。',
@@ -1916,8 +2041,8 @@ add_page(
     '将重复视为区组重新分析合成纤维断裂强度试验',
     '考虑习题 [5.13](./exercise-5-13.md) 中的数据，假定各次重复为区组，重新分析数据。\n\n**所用数据（来自习题 [5.13](./exercise-5-13.md)，按单元内顺序归入两个区组）**\n\n'
     + raw_2f_table(13, show_blocks=True),
-    MODEL_2F_BLOCK
-    + '\n\n本题 $a=3$（操作员），$b=4$（机器），区组数 $n=2$，$df_{\\text{区组}}=1$，$df_E=11\\times 1=11$。\n\n'
+    desc_2f_block(13, r28)
+    + '\n\n'
     + anova_table(r28['rows'])
     + f"\n\n**结论与比较**：区组平方和仅 $SS_{{\\text{{区组}}}}={f(r28['ssblk'])}$，小于误差均方 $MS_E={f(r28['mse'])}$，因此无约束矩估计 $\\hat\\sigma_\\delta^2=({f(r28['ssblk'])}-{f(r28['mse'])})/12={f(r28['var_block'])}<0$，截断估计取 **$0$**；由于损失了 1 个误差自由度，$MS_E$ 反由习题 [5.13](./exercise-5-13.md) 的 ${f(r13['mse'])}$ 微升至 ${f(r28['mse'])}$。仅操作员主效应显著（$P={f(r28['rows'][1][5])}$），机器与交互作用均不显著，结论与 5.13 完全一致（另见续题 [5.41](./exercise-5-41.md)）。",
     '对应 `Exercises/ch05.pdf` 的 5.24S。',
@@ -1938,8 +2063,8 @@ add_page(
     part(
         'a',
         '原始尺度方差分析',
-        MODEL_2F
-        + '\n\n本题 $a=3$（频率：10、1、0.1 Hz），$b=3$（环境：空气、H₂O、盐水 H₂O），$n=4$，$df_E=27$。\n\n'
+        desc_2f(29, r29)
+        + '\n\n'
         + anova_table(r29['rows'])
         + '\n\n原始尺度下，加载频率主效应、环境主效应及频率×环境交互作用均极显著（$P<10^{-14}$）：在空气环境中三种频率下裂纹扩展速率都很低（约 $2.3\\sim 2.5$），而在水与盐水环境中，当频率降至 $0.1\\text{ Hz}$ 时裂纹扩展速率急剧飙升至 $10$ 左右。',
     )
@@ -2042,8 +2167,8 @@ add_page(
     part(
         'a',
         '方差分析',
-        MODEL_2F
-        + '\n\n本题 $a=2$（掺杂水平：$1\\times 10^{20}$、$2\\times 10^{20}$ ions），$b=3$（退火温度：900、950、1000 °C），$n=2$，$df_E=6$。\n\n'
+        desc_2f(30, r30)
+        + '\n\n'
         + anova_table(r30['rows'])
         + f"\n\n在 $\\alpha=0.05$ 下，多晶硅掺杂主效应（$F_0={f(r30['rows'][0][4])}$，$P={f(r30['rows'][0][5])}$）和退火温度主效应（$F_0={f(r30['rows'][1][4])}$，$P={f(r30['rows'][1][5])}$）均显著；两自由度的 $AB$ 交互作用（$F_0={f(r30['rows'][2][4])}$，$P={f(r30['rows'][2][5])}$）在 $0.05$ 水平略高于阈值，在 $0.10$ 水平边缘显著。",
     )
@@ -2102,8 +2227,8 @@ add_page(
     part(
         'a',
         '方差分析与结论',
-        MODEL_2F
-        + '\n\n本题 $a=2$（品牌 A、B），$b=3$（三种设备），$n=2$，$df_E=6$。\n\n'
+        desc_2f(31, r31)
+        + '\n\n'
         + anova_table(r31['rows'])
         + f"\n\n在 $\\alpha=0.05$ 水平下，电池品牌主效应（$F_0={f(r31['rows'][0][4])}$，$P={f(r31['rows'][0][5])}$）和设备类型主效应（$F_0={f(r31['rows'][1][4])}$，$P={f(r31['rows'][1][5])}$）均显著，而品牌×设备交互作用（$F_0={f(r31['rows'][2][4])}$，$P={f(r31['rows'][2][5])}$）不显著。",
     )
@@ -2136,8 +2261,8 @@ add_page(
     part(
         'a',
         '方差分析与结论',
-        MODEL_2F
-        + '\n\n本题 $a=2$（旧球杆、新球杆），$b=3$（三个球场），$n=3$，$df_E=12$。\n\n'
+        desc_2f(32, r32)
+        + '\n\n'
         + anova_table(r32['rows'])
         + f"\n\n**结论**：在 $\\alpha=0.05$ 水平下，球场主效应显著（$F_0={f(r32['rows'][1][4])}$，$P={f(r32['rows'][1][5])}<0.05$，Karsten 球场难度最高，平均 ${f(r32['mB'][1])}$ 杆），球杆×球场交互作用极不显著（$F_0={f(r32['rows'][2][4])}$，$P={f(r32['rows'][2][5])}$）；而球杆主效应 $F_0={f(r32['rows'][0][4])}$、$P={f(r32['rows'][0][5])}>0.05$（旧球杆平均 ${f(r32['mA'][0])}$ 杆，新球杆平均 ${f(r32['mA'][1])}$ 杆，平均仅少 ${f(r32['mA'][0] - r32['mA'][1])}$ 杆）。因此在 $\\alpha=0.05$ 水平下，尚无充分统计证据表明新球杆显著改善了成绩（仅在 $\\alpha=0.10$ 水平呈微弱边缘迹象；若需检出约 $1.5$ 杆的小幅提升，当前每组合 3 轮的样本量功效偏低）。",
     )
@@ -2196,8 +2321,8 @@ add_page(
     part(
         'a',
         '原始尺度方差分析',
-        MODEL_3F
-        + '\n\n本题为 $2^3$ 因子设计，重复 $n=2$ 次，$df_E=8$。\n\n'
+        desc_3f(33, r33)
+        + '\n\n'
         + anova_table(r33['rows'])
         + f"\n\n在原始评分尺度与 $\\alpha=0.05$ 下，配方主效应 $A$（$F_0={f(r33['rows'][0][4])}$，$P={f(r33['rows'][0][5])}$）、洗涤次数主效应 $B$（$F_0={f(r33['rows'][1][4])}$，$P={f(r33['rows'][1][5])}$）均高度显著，配方×洗涤次数交互作用 $AB$（$F_0={f(r33['rows'][3][4])}$，$P={f(r33['rows'][3][5])}$）刚过 $0.05$ 阈值；而助洗剂主效应 $C$ 及所有含 $C$ 的交互项均不显著（$P=0.4609$）。需进一步结合第（b）问残差诊断核查方差齐性。",
     )
@@ -2230,8 +2355,8 @@ add_page(
     part(
         'a',
         '方差分析',
-        MODEL_2F
-        + '\n\n本题 $a=3$（锚钉类型 A、B、C），$b=2$（泡沫密度：低、高），$n=2$，$df_E=6$。\n\n'
+        desc_2f(34, r34)
+        + '\n\n'
         + anova_table(r34['rows']),
     )
     + '\n\n'
@@ -2265,8 +2390,8 @@ add_page(
     part(
         'a',
         '方差分析',
-        MODEL_2F
-        + '\n\n本题 $a=3$（按键尺寸：小、中、大），$b=2$（键盘手感：偏软、清脆），$n=3$，$df_E=12$。\n\n'
+        desc_2f(35, r35)
+        + '\n\n'
         + anova_table(r35['rows']),
     )
     + '\n\n'
@@ -2359,8 +2484,8 @@ add_page(
     part(
         'a',
         '粉末密度响应的方差分析与效应解释',
-        MODEL_3F
-        + '\n\n本题为 $2^3$ 因子设计，$n=2$，$df_E=8$。令编码变量 $x_1=(A-16)/14$，$x_2=(B-125)/25$，$x_3=(C-24)/16$，正交编码下各回归系数估计为 $\\hat\\beta_0=\\bar y$，其余系数等于对应效应之半，标准误均为 $\\sqrt{MS_E/16}$。\n\n'
+        desc_3f(36, r36_d, transform_note='银粉密度')
+        + '\n\n令编码变量 $x_1=(A-16)/14$，$x_2=(B-125)/25$，$x_3=(C-24)/16$，正交编码下各回归系数估计为 $\\hat\\beta_0=\\bar y$，其余系数等于对应效应之半，标准误均为 $\\sqrt{MS_E/16}$。\n\n'
         + anova_table(r36_d['rows'])
         + f"\n\n在 $\\alpha=0.05$ 下，铵浓度主效应 $A$（$\\hat\\beta_1={f(b36_dens[1])}$，$P={f(r36_d['rows'][0][5])}$）、搅拌速率主效应 $B$（$\\hat\\beta_2={f(b36_dens[2])}$，$P={f(r36_d['rows'][1][5])}$）以及 $AB$ 交互作用（$\\hat\\beta_{{12}}={f(b36_dens[4])}$，$P={f(r36_d['rows'][3][5])}$）显著，温度 $C$ 及含 $C$ 的交互项不显著。增大铵浓度会提高粉末密度，增大搅拌速率会显著降低粉末密度，且低铵浓度（2%）下提高搅拌速率使密度下降得更为剧烈。",
     )
@@ -2486,8 +2611,8 @@ add_page(
     part(
         'a',
         '方差分析、回归参数估计与结论',
-        MODEL_2F
-        + '\n\n本题为 $2^2$ 因子设计，$n=2$，$df_E=4$。令编码变量 $x_1=A-14\\in\\{-1,+1\\}$，$x_2=B-12\\in\\{-1,+1\\}$。\n\n'
+        desc_2f(38, r38)
+        + '\n\n令编码变量 $x_1=A-14\\in\\{-1,+1\\}$，$x_2=B-12\\in\\{-1,+1\\}$。\n\n'
         + anova_table(r38['rows'])
         + '\n\n'
         + tab(
@@ -2533,14 +2658,14 @@ for ex_num, parent, kind, n_blk, pdf_ref, title_str in BLOCK_REANALYSES:
         r_blk = compute_2f(parent, blocked=True)
         r_crd = compute_2f(parent, blocked=False)
         data_tbl = raw_2f_table(parent, show_blocks=True)
-        model_hdr = MODEL_2F_BLOCK
+        model_hdr = desc_2f_block(parent, r_blk)
         denom_n = r_blk['a'] * r_blk['b']
         denom_sym = 'ab'
     else:
         r_blk = compute_3f(parent, blocked=True)
         r_crd = compute_3f(parent, blocked=False)
         data_tbl = raw_3f_table(parent, show_blocks=True)
-        model_hdr = MODEL_3F_BLOCK
+        model_hdr = desc_3f_block(parent, r_blk)
         denom_n = r_blk['a'] * r_blk['b'] * r_blk['c']
         denom_sym = 'abc'
 
@@ -2627,7 +2752,7 @@ ans46 = '\n\n'.join([
     part('b', '因子 A 的自由度', r'由 $df_B=SS_B/MS_B=96.333/96.3333=1$ 及 $df_{AB}=df_A df_B=2$（且 $df_A+1+2+6=11$），得 $df_A=2$。'),
     part('c', '因子 B 的自由度', r'$df_B=1$。'),
     part('d', '误差均方', f'$MS_E=SS_E/df_E=10.000/6={f(mse46)}$（注：原表误差行 $F$ 栏的问号应留空，误差行无 $F$ 统计量）。'),
-    part('e', '交互作用 P 值的上界', MODEL_2F + '\n\n补全后的完整方差分析表如下：\n\n' + anova_table(r46_rows) + f'\n\n交互作用 $F_{{AB}}=3.65$，服从 $F_{{2,6}}$。查表知 $F_{{0.90;2,6}}=3.4633 < 3.65 < F_{{0.95;2,6}}=5.1433$，精确 $P={f(p_ab46)}$，因此其常用分布表上界为 **$0.10$**。'),
+    part('e', '交互作用 P 值的上界', desc_2f_summary(3, 2, 2, 6, mse46, resp='晶状体抛光响应') + '\n\n补全后的完整方差分析表如下：\n\n' + anova_table(r46_rows) + f'\n\n交互作用 $F_{{AB}}=3.65$，服从 $F_{{2,6}}$。查表知 $F_{{0.90;2,6}}=3.4633 < 3.65 < F_{{0.95;2,6}}=5.1433$，精确 $P={f(p_ab46)}$，因此其常用分布表上界为 **$0.10$**。'),
     part('f', '因子 A 的水平数', r'$a=df_A+1=2+1=3$ 个水平。'),
     part('g', '因子 B 的水平数', r'$b=df_B+1=1+1=2$ 个水平。'),
     part('h', '重复次数', r'共有 $ab=3\times 2=6$ 个处理组合，总观测数 $N=11+1=12$，故重复次数为 $n=12/6=2$。'),
@@ -2654,7 +2779,7 @@ add_page(
     47,
     '人工晶状体抛光试验改按随机完全区组设计的方差分析重建',
     '重新考虑习题 [5.46](./exercise-5-46.md) 中的人工晶状体抛光试验。假设该试验实际上是按随机完全区组设计进行的，区组平方和为 $4.00$。根据这一新信息重建方差分析表，并说明区组化对原试验结论有什么影响。',
-    MODEL_2F_BLOCK
+    desc_2f_summary(3, 2, 2, 5, 1.2, blocked=True, resp='晶状体抛光响应')
     + '\n\n**自由度与误差平方和重建**：由习题 [5.46](./exercise-5-46.md) 知 $a=3,b=2,n=2$，故两个完整重复对应 $n=2$ 个区组，区组自由度为 $df_{\\text{区组}}=n-1=1$。从原完全随机设计的纯误差平方和（$SS_E^{\\text{CRD}}=10.000$，$df_E^{\\text{CRD}}=6$）中分离出区组变异后：\n\n'
     r'$$SS_E=10.000-4.000=6.000,\qquad df_E=(ab-1)(n-1)=5\times 1=5,\qquad MS_E=\frac{6.000}{5}=1.200.$$'
     '\n\n重建后的方差分析表如下：\n\n'
@@ -2702,7 +2827,7 @@ ans48 = '\n\n'.join([
     part('c', '误差均方', f'$MS_E=SS_E/df_E=150.00/18={f(mse48)}$。'),
     part('d', '因子 A 的均方', r'$MS_A=SS_A/df_A=350.00/2=175$。'),
     part('e', '重复次数', r'$a=3,b=3\implies ab=9$ 个处理组合；由 $df_E=ab(n-1)=9(n-1)=18$ 得重复次数 $n=3$（总自由度 $df_T=27-1=26$）。'),
-    part('f', '主效应与交互作用结论', MODEL_2F + '\n\n补全后的方差分析表如下：\n\n' + anova_table(r48_rows) + f'\n\n在 $\\alpha=0.05$（乃至 $\\alpha=0.01$）水平下，$AB$ 交互作用（$F_0=6$，$P={f(stats.f.sf(6.0, 4, 18))}$）以及主效应 $A$（$F_0=21$，$P={f(stats.f.sf(21.0, 2, 18))}$）和 $B$（$F_0=18$，$P={f(stats.f.sf(18.0, 2, 18))}$）全部显著。'),
+    part('f', '主效应与交互作用结论', desc_2f_summary(3, 3, 3, 18, mse48) + '\n\n补全后的方差分析表如下：\n\n' + anova_table(r48_rows) + f'\n\n在 $\\alpha=0.05$（乃至 $\\alpha=0.01$）水平下，$AB$ 交互作用（$F_0=6$，$P={f(stats.f.sf(6.0, 4, 18))}$）以及主效应 $A$（$F_0=21$，$P={f(stats.f.sf(21.0, 2, 18))}$）和 $B$（$F_0=18$，$P={f(stats.f.sf(18.0, 2, 18))}$）全部显著。'),
     part('g', '响应变量标准差估计', f'估计量公式为 $\\hat\\sigma=\\sqrt{{MS_E}}=\\sqrt{{150/18}}={f(np.sqrt(mse48))}$。'),
     part('h', '若按区组运行时的区组自由度', r'以 $n=3$ 次重复作为 $3$ 个完整区组时，区组自由度为 $df_{\text{区组}}=n-1=2$。'),
 ])
@@ -2722,7 +2847,7 @@ add_page(
     49,
     'Laura 的两因子试验改按随机完全区组设计重建方差分析表',
     '续习题 [5.48](./exercise-5-48.md)。假设 Laura 实际上是按随机完全区组设计进行了习题 5.48 中的试验，且区组平方和为 $60.00$。在这一新假定下重建方差分析表。',
-    MODEL_2F_BLOCK
+    desc_2f_summary(3, 3, 3, 16, 5.625, blocked=True)
     + '\n\n由习题 [5.48](./exercise-5-48.md) 知 $a=3,b=3,n=3$，故 $df_{\\text{区组}}=n-1=2$；误差平方和更新为 $SS_E=150.00-60.00=90.00$，误差自由度更新为 $df_E=(9-1)(3-1)=16$，误差均方 $MS_E=90.00/16=5.625$。重建后的方差分析表如下：\n\n'
     + anova_table(r49_rows)
     + f'\n\n**结论**：分离出区组效应后，误差均方由 $8.3333$ 降至 $5.625$（区组方差分量估计 $\\hat\\sigma_\\delta^2=(30-5.625)/9={f((30.0-5.625)/9.0)}$；若对区组作形式 $F$ 比，$F=5.3333,P={f(stats.f.sf(30.0/mse49, 2, 16))}$，说明区组间差异明显），主效应 $A,B$ 与交互作用 $AB$ 的显著性进一步增强（$P<0.001$）。',
@@ -2766,7 +2891,7 @@ ans50 = '\n\n'.join([
     part('a', '区组平方和', r'由 $a=3,b=2,n=2$ 知每区组含 $ab=6$ 个观测，重复（区组）总和为 $y_{\cdot\cdot 1}=19,y_{\cdot\cdot 2}=23$，$y_{\cdots}=42$，故' + f'\n\n$$SS_{{\\text{{区组}}}}=\\frac{{19^2+23^2}}{{6}}-\\frac{{42^2}}{{12}}=\\frac{{890}}{{6}}-147=\\frac{{4}}{{3}}\\approx {f(ssblk50)}.$$'),
     part('b', '区组自由度', r'$df_{\text{区组}}=n-1=2-1=1$。'),
     part('c', '区组化后的误差平方和', f'$SS_E=SS_E^{{\\text{{CRD}}}}-SS_{{\\text{{区组}}}}=12.0000-{f(ssblk50)}=\\frac{{32}}{{3}}\\approx {f(sse50)}$（误差自由度 $df_E=6-1=5$，$MS_E={f(mse50)}$）。'),
-    part('d', '交互作用在 1% 水平下的显著性判断', MODEL_2F_BLOCK + '\n\n重建后的完整区组方差分析表如下：\n\n' + anova_table(r50_rows) + f'\n\n**否（No）**。区组化后交互作用检验统计量 $F_{{AB}}=(16/3)/(32/15)=2.50$，自由度为 $(2,5)$，对应 $P={f(pab50)}>0.01$（且 $F_{{0.99;2,5}}=13.2739$），在 $1\\%$（甚至 $10\\%$）水平下均不显著。'),
+    part('d', '交互作用在 1% 水平下的显著性判断', desc_2f_summary(3, 2, 2, 5, mse50, blocked=True) + '\n\n重建后的完整区组方差分析表如下：\n\n' + anova_table(r50_rows) + f'\n\n**否（No）**。区组化后交互作用检验统计量 $F_{{AB}}=(16/3)/(32/15)=2.50$，自由度为 $(2,5)$，对应 $P={f(pab50)}>0.01$（且 $F_{{0.99;2,5}}=13.2739$），在 $1\\%$（甚至 $10\\%$）水平下均不显著。'),
 ])
 add_page(50, '由边际与重复总和重建区组化两因子方差分析表', q50, ans50, '参考答案文件 `Exercises/ch05.pdf` 漏收本题；由编者按第 9 版题给总和精确推导计算。')
 
@@ -2806,7 +2931,7 @@ ans51 = '\n\n'.join([
     part('b', '随机完全区组设计的区组自由度', r'三次完整重复对应 $n=3$ 个区组，故 $df_{\text{区组}}=n-1=2$。'),
     part('c', '区组平方和', r'由 $a=2,b=3$ 知每区组含 $ab=6$ 个观测，总和 $y_{\cdots}=10+12+14=36$，故' + f'\n\n$$SS_{{\\text{{区组}}}}=\\frac{{10^2+12^2+14^2}}{{6}}-\\frac{{36^2}}{{18}}=\\frac{{440}}{{6}}-72=\\frac{{4}}{{3}}\\approx {f(ssblk51)}.$$'),
     part('d', '随机完全区组设计的误差平方和', f'$SS_E^{{\\text{{RCBD}}}}=12.00-{f(ssblk51)}=\\frac{{32}}{{3}}\\approx {f(sse51)}$，误差自由度为 $df_E=(6-1)(3-1)=10$。'),
-    part('e', '随机完全区组设计的误差标准差估计', MODEL_2F_BLOCK + '\n\n重建后的区组方差分析表如下：\n\n' + anova_table(r51_rows) + f'\n\n误差均方 $MS_E=(32/3)/10=16/15\\approx {f(mse51)}$，因此误差标准差点估计为 $\\hat\\sigma=\\sqrt{{MS_E}}=\\sqrt{{16/15}}\\approx {f(np.sqrt(mse51))}$。'),
+    part('e', '随机完全区组设计的误差标准差估计', desc_2f_summary(2, 3, 3, 10, mse51, blocked=True) + '\n\n重建后的区组方差分析表如下：\n\n' + anova_table(r51_rows) + f'\n\n误差均方 $MS_E=(32/3)/10=16/15\\approx {f(mse51)}$，因此误差标准差点估计为 $\\hat\\sigma=\\sqrt{{MS_E}}=\\sqrt{{16/15}}\\approx {f(np.sqrt(mse51))}$。'),
 ])
 add_page(51, '由三次重复总和计算区组平方和并更新两因子方差分析', q51, ans51, '对应 `Exercises/ch05.pdf` 第 68 页的第二个 5.46。', related=['5.5'])
 
@@ -2855,10 +2980,10 @@ r52_crd_rows = [
     ['总计（Total）', 11, 185.0, None, None, None],
 ]
 ans52 = '\n\n'.join([
-    part('a', '区组设计下的误差标准差估计判断', MODEL_2F_BLOCK + '\n\n补全后的随机完全区组方差分析表如下（$df_E=11-1-2-2-1=5$，$SS_E=185.00-170.00=15.00$，$MS_E=15.00/5=3.00$）：\n\n' + anova_table(r52_rcbd_rows) + f'\n\n**正确（True）**。由 $\\hat\\sigma=\\sqrt{{MS_E}}=\\sqrt{{3.00}}={f(np.sqrt(mse52_rcbd))}\\approx 1.73$（严格而言，无组内重复的随机区组模型用处理×区组交互均方估计试验误差方差 $\\sigma^2$，题干沿用教材习惯称之为误差标准差估计）。'),
+    part('a', '区组设计下的误差标准差估计判断', desc_2f_summary(2, 3, 2, 5, mse52_rcbd, blocked=True) + '\n\n补全后的随机完全区组方差分析表如下（$df_E=11-1-2-2-1=5$，$SS_E=185.00-170.00=15.00$，$MS_E=15.00/5=3.00$）：\n\n' + anova_table(r52_rcbd_rows) + f'\n\n**正确（True）**。由 $\\hat\\sigma=\\sqrt{{MS_E}}=\\sqrt{{3.00}}={f(np.sqrt(mse52_rcbd))}\\approx 1.73$（严格而言，无组内重复的随机区组模型用处理×区组交互均方估计试验误差方差 $\\sigma^2$，题干沿用教材习惯称之为误差标准差估计）。'),
     part('b', '改按完全随机设计（CRD）后的误差自由度', r'取消区组项后，原区组的 $1$ 个自由度并入误差，故 $df_E^{\text{CRD}}=5+1=6$（对应 $a=2,b=3,n=2$ 时 $ab(n-1)=6\times 1=6$）。'),
     part('c', '完全随机设计（CRD）中的误差均方与勘误', f'取消区组后，原区组平方和 $SS_{{\\text{{区组}}}}=10.00$ 并入误差平方和：\n\n$$SS_E^{{\\text{{CRD}}}}=15.00+10.00=25.00,\\qquad MS_E^{{\\text{{CRD}}}}=\\frac{{25.00}}{{6}}=\\frac{{25}}{{6}}\\approx {f(mse52_crd)}.$$\n\n注：`Exercises/ch05.pdf` 的 5.52（c）误写成 `3.5`（系将分子误算为 $21$ 所致），正确值为 **$25/6\\approx 4.16667$**。'),
-    part('d', '完全随机设计下交互作用显著性判断与勘误', MODEL_2F + '\n\n完全随机化设计（CRD）下的完整方差分析表如下：\n\n' + anova_table(r52_crd_rows) + f'\n\n**错误（False）**。在完全随机设计下，$F_{{AB}}=MS_{{AB}}/MS_E^{{\\text{{CRD}}}}=15.00/(25/6)=3.60$，自由度为 $(2,6)$，而临界值 $F_{{0.95;2,6}}=5.1433$，对应 $P={f(pab52_crd)}>0.05$（实际上即便在原区组设计下 $F_{{AB}}=5.00 < F_{{0.95;2,5}}=5.7861$，$P=0.06417>0.05$；甚至若代入参考答案误算的 $MS_E=3.5$，也有 $F_{{AB}}=4.2857<5.1433$），因此在 $\\alpha=0.05$ 水平下交互作用**不显著**。`Exercises/ch05.pdf` 的 5.52（d）误判为 True，此处已更正。'),
+    part('d', '完全随机设计下交互作用显著性判断与勘误', desc_2f_summary(2, 3, 2, 6, mse52_crd, blocked=False) + '\n\n完全随机化设计（CRD）下的完整方差分析表如下：\n\n' + anova_table(r52_crd_rows) + f'\n\n**错误（False）**。在完全随机设计下，$F_{{AB}}=MS_{{AB}}/MS_E^{{\\text{{CRD}}}}=15.00/(25/6)=3.60$，自由度为 $(2,6)$，而临界值 $F_{{0.95;2,6}}=5.1433$，对应 $P={f(pab52_crd)}>0.05$（实际上即便在原区组设计下 $F_{{AB}}=5.00 < F_{{0.95;2,5}}=5.7861$，$P=0.06417>0.05$；甚至若代入参考答案误算的 $MS_E=3.5$，也有 $F_{{AB}}=4.2857<5.1433$），因此在 $\\alpha=0.05$ 水平下交互作用**不显著**。`Exercises/ch05.pdf` 的 5.52（d）误判为 True，此处已更正。'),
 ])
 add_page(52, '从区组化两因子方差分析表回推完全随机设计结果', q52, ans52, '对应 `Exercises/ch05.pdf` 的 5.52；更正（c）中 CRD 误差均方（应为 $25/6\\approx 4.16667$ 而非 $3.5$）及（d）中交互作用显著性误判。')
 
@@ -2926,7 +3051,11 @@ description: 第9版习题5.{n}的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{{dropdown}} 查看参考答案与解析
+
 {a}
+
+::::
 
 ---
 

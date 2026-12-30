@@ -29,27 +29,27 @@ description: 第9版习题5.8的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）方差分析与显著性结论
 
-**模型与模型假设**：设行因子 $A$ 有 $a$ 个水平、列因子 $B$ 有 $b$ 个水平，每个处理组合重复 $n$ 次，采用两因子固定效应方差分析模型：
+**模型与模型假设**：研究行因子 $A$（温度（°C），$a=3$ 个水平）与列因子 $B$（压力（psig），$b=3$ 个水平）对产率的影响，每格重复 $n=2$ 次（$N=18$），采用两因子固定效应模型：
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,3,\quad j=1,\ldots,3,\quad k=1,\ldots,2,$$
 
-其中 $\tau_i$、$\beta_j$ 分别为因子 $A$、$B$ 的主效应，$(\tau\beta)_{ij}$ 为两因子交互作用效应，满足可识别约束 $\sum_{i=1}^a\tau_i=0$，$\sum_{j=1}^b\beta_j=0$，$\sum_{i=1}^a(\tau\beta)_{ij}=\sum_{j=1}^b(\tau\beta)_{ij}=0$。假定全部 $abn$ 次试验按完全随机化顺序实施，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 相互独立、服从正态分布且方差齐同。
+满足和为零约束，全部 $18$ 次运行完全随机化，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态且方差齐同。
 
-**原假设与备择假设**：
-- 因子 $A$ 主效应：$H_0^{(A)}:\tau_1=\cdots=\tau_a=0$，备择假设 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- 因子 $B$ 主效应：$H_0^{(B)}:\beta_1=\cdots=\beta_b=0$，备择假设 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $AB$ 交互作用：$H_0^{(AB)}$：对一切 $(i,j)$ 有 $(\tau\beta)_{ij}=0$，备择假设 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
+**原假设与备择假设**（$\alpha=0.05$）：
+- 温度（°C）主效应：$H_0^{(A)}:\tau_1=\tau_2=\tau_3=0$ 对 $H_1^{(A)}$：至少一个 $\tau_i\ne 0$；
+- 压力（psig）主效应：$H_0^{(B)}:\beta_1=\beta_2=\beta_3=0$ 对 $H_1^{(B)}$：至少一个 $\beta_j\ne 0$；
+- 温度（°C）×压力（psig） 交互作用：$H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少一个 $(\tau\beta)_{ij}\ne 0$；
 
-**平方和与检验统计量公式**：令 $C=y_{\cdots}^2/(abn)$，
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots}=1627.4$，校正项 $C=1627.4^2/18=147135$，
 
-$$SS_T=\sum_{i=1}^a\sum_{j=1}^b\sum_{k=1}^n y_{ijk}^2-C,\qquad SS_A=\frac{1}{bn}\sum_{i=1}^a y_{i\cdot\cdot}^2-C,\qquad SS_B=\frac{1}{an}\sum_{j=1}^b y_{\cdot j\cdot}^2-C,$$
-$$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}.$$
-
-相应均方为 $MS_A=SS_A/(a-1)$，$MS_B=SS_B/(b-1)$，$MS_{AB}=SS_{AB}/[(a-1)(b-1)]$，$MS_E=SS_E/[ab(n-1)]$；各效应检验统计量分别为 $F_A=MS_A/MS_E$、$F_B=MS_B/MS_E$、$F_{AB}=MS_{AB}/MS_E$，在各自原假设下分别服从自由度为 $(a-1,df_E)$、$(b-1,df_E)$、$((a-1)(b-1),df_E)$ 的 $F$ 分布（其中 $df_E=ab(n-1)$）。除另有说明外，显著性水平取 $\alpha=0.05$。
-
-本题 $a=3$（温度：150、160、170 °C），$b=3$（压力：200、215、230 psig），$n=2$，$df_E=9$。
+$$SS_T=\sum y_{ijk}^2-C=147136-147135=1.29778,\qquad SS_A=0.301111,\qquad SS_B=0.767778,$$
+$$SS_{AB}=0.0688889,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}=1.29778-0.301111-0.767778-0.0688889=0.16,$$
+$$MS_A=\frac{0.301111}{2}=0.150556,\quad MS_B=\frac{0.767778}{2}=0.383889,\quad MS_{AB}=\frac{0.0688889}{4}=0.0172222,\quad MS_E=\frac{0.16}{9}=0.0177778,$$
+$$F_A=\frac{0.150556}{0.0177778}=8.46875\sim F_{2,9},\quad F_B=\frac{0.383889}{0.0177778}=21.5937\sim F_{2,9},\quad F_{AB}=\frac{0.0172222}{0.0177778}=0.96875\sim F_{4,9}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -85,6 +85,8 @@ $$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad S
 | 压力边际均值 | 90.3667 | 90.6833 | 90.1833 | 90.4111 |
 
 各温度下产率均在 **215 psig** 达到峰值，且在各压力下 **170 °C** 产率最高；因此建议在 **温度 170 °C、压力 215 psig** 条件下运行（样本单元均值为 $90.85$）。由于两个因子均为三水平定量因子，其二阶响应曲面拟合详见关联题 [5.16](./exercise-5-16.md)，多重比较见 [5.17](./exercise-5-17.md)。
+
+::::
 
 ---
 

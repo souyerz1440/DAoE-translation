@@ -17,11 +17,15 @@ description: 第9版习题4.55的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 由区组消元的正规方程，$C=(\lambda a/k)(I-J/a)$，$\hat\tau=C^+Q$，且 $\operatorname{Var}(Q)=\sigma^2C$，所以
 
 $$\operatorname{Cov}(\hat\tau)=\sigma^2C^+=\frac{k\sigma^2}{\lambda a}(I-J/a).$$
 
 对角元为 $k(a-1)\sigma^2/(\lambda a^2)$；非对角元为 $-k\sigma^2/(\lambda a^2)$。因此 $\operatorname{Var}(\hat\tau_i-\hat\tau_j)=2k\sigma^2/(\lambda a)$，各处理效应估计并非相互独立。
+
+::::
 
 ---
 

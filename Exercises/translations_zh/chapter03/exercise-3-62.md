@@ -42,23 +42,25 @@ description: 第9版习题3.62的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）为何采用随机效应及其检验
 
 织布机从大量机器中随机抽取，目标是总体机间方差，不只是这 5 台的固定均值。
 
-**模型与模型假设（随机效应）**：$y_{ij}=\mu+u_i+\epsilon_{ij}$，$u_i\overset{\mathrm{iid}}\sim N(0,\sigma_\tau^2)$，$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$；随机效应与误差相互独立，抽取的水平代表目标水平总体。不同组独立，同组观测的边际协方差为 $\sigma_\tau^2$，不能把同组观测的边际独立性当作假设。
+**模型与模型假设（随机效应）**：研究随机抽取的 织布机 对织布机产量的影响（$a=5$ 个水平，每组重复 $n=5$ 次，总样本量 $N=25$），采用单因子随机效应模型 $y_{ij}=\mu+u_i+\epsilon_{ij}$（$i=1,\ldots,5$，$j=1,\ldots,5$），其中 $u_i\overset{\mathrm{iid}}\sim N(0,\sigma_\tau^2)$、$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 相互独立，不同组观测独立、同组协方差为 $\sigma_\tau^2$。
 
-**原假设和备择假设**：$H_0:\sigma_\tau^2=0$；$H_1:\sigma_\tau^2>0$。
+**原假设和备择假设**：$H_0:\sigma_\tau^2=0$（不同织布机间无真实变异）；$H_1:\sigma_\tau^2>0$（不同织布机间存在显著变异）。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=13.936$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^5 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=5(14.08-13.936)^2 + 5(13.92-13.936)^2 + 5(14.06-13.936)^2 + 5(13.8-13.936)^2 + 5(13.82-13.936)^2=0.3416,$$
+$$SS_E=\sum_{i=1}^5\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^5(n_i-1)s_i^2=4\times 0.007 + 4\times 0.007 + 4\times 0.013 + 4\times 0.025 + 4\times 0.022=0.296,$$
+$$SS_T=SS_A+SS_E=0.3416+0.296=0.6376,$$
+$$MS_A=\frac{SS_A}{4}=\frac{0.3416}{4}=0.0854,\qquad MS_E=\frac{SS_E}{20}=\frac{0.296}{20}=0.0148,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{0.0854}{0.0148}=5.77027\overset{H_0}{\sim}F_{4,20},\qquad P=P(F_{4,20}\ge 5.77027)=0.00295615.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**方差分量估计量**：$\hat\sigma^2=MS_E$，$\hat\sigma_\tau^2=(MS_A-MS_E)/n_0$，其中 $n_0=[N-\sum_i n_i^2/N]/(a-1)$，平衡时 $n_0=n$。表中组样本均值仅作描述，不是随机效应的 BLUP；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**方差分量点估计**：$n_0=5$，$\hat\sigma^2=MS_E=0.0148$，$\hat\sigma_\tau^2=\frac{MS_A-MS_E}{n_0}=\frac{0.0854-0.0148}{5}=0.01412$。表中组样本均值仅作描述，不是随机效应的 BLUP。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -109,6 +111,8 @@ $$CI_{0.95}(\rho)=(0.113751, 0.906355)$$
 $CI_{0.95}(\sigma^2)=[(N-a)MS_E/\chi^2_{0.975,N-a},(N-a)MS_E/\chi^2_{0.025,N-a}]$，结果为 $(0.00866267,0.030863)$。
 
 上述 REML 比较明确采用渐近 Wald 构造，不能当作软件的轮廓似然区间。
+
+::::
 
 ---
 

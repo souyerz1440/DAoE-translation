@@ -26,6 +26,8 @@ description: 第9版习题3.59的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **Kruskal–Wallis 检验**：$H_0$ 为各组寿命分布相同，$H_1$ 为至少一组不同。将所有观测合并排序，同值赋平均秩；组秩和为 $R_i$，
 
 $$H=\frac{12\sum_i R_i^2/n_i\,/\,[N(N+1)]-3(N+1)}{C},\quad C=1-\frac{\sum_k(t_k^3-t_k)}{N^3-N}.$$
@@ -34,19 +36,19 @@ $t_k$ 是第 k 个同秩组的个数。修正后 **$H=6.21770$**，用 $\chi^2_3
 
 **用于比较的普通 ANOVA**：
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究绝缘液类型对绝缘液失效时间（小时）的影响（$a=4$ 个水平，每组重复 $n=6$ 次，总样本量 $N=24$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,4$，$j=1,\ldots,6$），可识别约束 $\sum_{i=1}^4\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4$（各绝缘液类型的总体均值相等）；$H_1$：至少两种绝缘液类型的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=19.0917$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^4 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=6(18.65-19.0917)^2 + 6(17.95-19.0917)^2 + 6(20.95-19.0917)^2 + 6(18.8167-19.0917)^2=30.165,$$
+$$SS_E=\sum_{i=1}^4\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^4(n_i-1)s_i^2=5\times 3.811 + 5\times 3.439 + 5\times 3.531 + 5\times 2.41767=65.9933,$$
+$$SS_T=SS_A+SS_E=30.165+65.9933=96.1583,$$
+$$MS_A=\frac{SS_A}{3}=\frac{30.165}{3}=10.055,\qquad MS_E=\frac{SS_E}{20}=\frac{65.9933}{20}=3.29967,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{10.055}{3.29967}=3.04728\overset{H_0}{\sim}F_{3,20},\qquad P=P(F_{3,20}\ge 3.04728)=0.0524632.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=3.29967$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -62,6 +64,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 | 4 | 6 | 18.8167 | 1.55488 |
 
 普通 ANOVA 的 $P\approx0.0525$ 也未显著，结论相容。秩检验比较分布，只有分布形状相近等条件下才可解释为位置差异，不能无条件称作均值检验。
+
+::::
 
 ---
 

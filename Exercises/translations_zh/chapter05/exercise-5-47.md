@@ -17,26 +17,11 @@ description: 第9版习题5.47的中文题目、数据与答案解析
 
 ## 答案与解析
 
-**模型与模型假设**：将每次完整重复作为一个区组（共 $n$ 个区组，每个区组内按随机顺序运行全部 $ab$ 个处理组合），采用随机完全区组中的两因子效应模型：
+::::{dropdown} 查看参考答案与解析
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+**模型与模型假设（区组化两因子设计）**：因子 $A$（$a=3$）与 因子 $B$（$b=2$）对晶状体抛光响应的影响，以 $n=2$ 次完整重复为区组（$N=12$）：$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk}$，固定效应和为零，$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，无区组×处理交互。
 
-其中固定效应满足 $\sum_i\tau_i=0$，$\sum_j\beta_j=0$，$\sum_i(\tau\beta)_{ij}=\sum_j(\tau\beta)_{ij}=0$；$\delta_k$ 为第 $k$ 个区组的效应（估计区组方差分量时设 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 并与误差独立），$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，且假定区组与各处理效应之间无交互作用。
-
-**原假设与备择假设**：
-- $H_0^{(A)}:\tau_1=\cdots=\tau_a=0$ 对 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- $H_0^{(B)}:\beta_1=\cdots=\beta_b=0$ 对 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
-
-**平方和、检验统计量与方差分量估计公式**：令 $C=y_{\cdots}^2/(abn)$，主效应及交互作用平方和 $SS_A,SS_B,SS_{AB}$ 与未区组化时相同，区组与误差平方和为
-
-$$SS_{\text{区组}}=\frac{1}{ab}\sum_{k=1}^n y_{\cdot\cdot k}^2-C,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB},$$
-
-其中 $df_{\text{区组}}=n-1$，$df_E=(ab-1)(n-1)$。各因子及交互作用的检验统计量为 $F_Q=MS_Q/MS_E$（$Q\in\{A,B,AB\}$）。由于 $E(MS_E)=\sigma^2$、$E(MS_{\text{区组}})=\sigma^2+ab\sigma_\delta^2$，区组方差分量的矩估计（ANOVA 估计）为
-
-$$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
-
-（若 $MS_{\text{区组}}<MS_E$，无约束矩估计为负，在非负参数空间内截断为 $0$）。
+**原假设与备择假设**（$\alpha=0.05$）：$H_0^{(A)}:\tau_1=\tau_2=\tau_3=0$、$H_0^{(B)}:\beta_1=\beta_2=0$、$H_0^{(AB)}:(\tau\beta)_{ij}=0$，备择均为至少一个非零；检验统计量 $F_Q=MS_Q/MS_E\sim F_{df_Q,5}$（其中 $MS_E=1.2$）。
 
 **自由度与误差平方和重建**：由习题 [5.46](./exercise-5-46.md) 知 $a=3,b=2,n=2$，故两个完整重复对应 $n=2$ 个区组，区组自由度为 $df_{\text{区组}}=n-1=1$。从原完全随机设计的纯误差平方和（$SS_E^{\text{CRD}}=10.000$，$df_E^{\text{CRD}}=6$）中分离出区组变异后：
 
@@ -56,6 +41,8 @@ $$SS_E=10.000-4.000=6.000,\qquad df_E=(ab-1)(n-1)=5\times 1=5,\qquad MS_E=\frac{
 **区组化的影响与参考答案勘误**：
 1. 区组化使误差均方从 $1.6667$ 降低至 **$1.200$**（降幅 $28\%$，区组方差分量估计 $\hat\sigma_\delta^2=(4.000-1.200)/6=0.466667$），提高了检验灵敏度。在 $\alpha=0.05$ 水平下，定性结论保持不变：因子 $B$ 依然极显著（$F_0=80.2778$，$P=0.000288756$），因子 $A$ 依然不显著（$P=0.933796$），$AB$ 交互作用的 $F_0$ 由 $3.65$ 升至 $5.06944$、$P$ 值由 $0.0918$ 降至 $0.0626888$（仍略高于 $0.05$，因 $F_{0.95;2,5}=5.7861$）。
 2. **勘误说明**：`Exercises/ch05.pdf` 的 5.42 在插入 `Block（DF=1, SS=4.000）` 行时，忘记从误差项中扣除区组自由度与区组平方和（仍保留 `Error: DF=6, SS=10.000`），导致全表自由度之和变成 $12\ne 11$、平方和之和变成 $122.667\ne 118.667$，且未更新任何 $F$ 比。上表已予严格更正。
+
+::::
 
 ---
 

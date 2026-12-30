@@ -83,6 +83,16 @@ article .myst-footnote-backlinks a {
   font-family: ui-sans-serif, system-ui, sans-serif;
 }
 
+article details {
+  margin-top: 1.25rem;
+  border-radius: 0.5rem;
+}
+
+article details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
 @media (max-width: 640px) {
   article {
     line-height: 1.75;

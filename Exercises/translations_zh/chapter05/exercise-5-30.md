@@ -30,27 +30,27 @@ description: 第9版习题5.30的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）方差分析
 
-**模型与模型假设**：设行因子 $A$ 有 $a$ 个水平、列因子 $B$ 有 $b$ 个水平，每个处理组合重复 $n$ 次，采用两因子固定效应方差分析模型：
+**模型与模型假设**：研究行因子 $A$（多晶硅掺杂水平（ions），$a=2$ 个水平）与列因子 $B$（退火温度（°C），$b=3$ 个水平）对基极电流的影响，每格重复 $n=2$ 次（$N=12$），采用两因子固定效应模型：
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,2,\quad j=1,\ldots,3,\quad k=1,\ldots,2,$$
 
-其中 $\tau_i$、$\beta_j$ 分别为因子 $A$、$B$ 的主效应，$(\tau\beta)_{ij}$ 为两因子交互作用效应，满足可识别约束 $\sum_{i=1}^a\tau_i=0$，$\sum_{j=1}^b\beta_j=0$，$\sum_{i=1}^a(\tau\beta)_{ij}=\sum_{j=1}^b(\tau\beta)_{ij}=0$。假定全部 $abn$ 次试验按完全随机化顺序实施，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 相互独立、服从正态分布且方差齐同。
+满足和为零约束，全部 $12$ 次运行完全随机化，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态且方差齐同。
 
-**原假设与备择假设**：
-- 因子 $A$ 主效应：$H_0^{(A)}:\tau_1=\cdots=\tau_a=0$，备择假设 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- 因子 $B$ 主效应：$H_0^{(B)}:\beta_1=\cdots=\beta_b=0$，备择假设 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $AB$ 交互作用：$H_0^{(AB)}$：对一切 $(i,j)$ 有 $(\tau\beta)_{ij}=0$，备择假设 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
+**原假设与备择假设**（$\alpha=0.05$）：
+- 多晶硅掺杂水平（ions）主效应：$H_0^{(A)}:\tau_1=\tau_2=0$ 对 $H_1^{(A)}$：至少一个 $\tau_i\ne 0$；
+- 退火温度（°C）主效应：$H_0^{(B)}:\beta_1=\beta_2=\beta_3=0$ 对 $H_1^{(B)}$：至少一个 $\beta_j\ne 0$；
+- 多晶硅掺杂水平（ions）×退火温度（°C） 交互作用：$H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少一个 $(\tau\beta)_{ij}\ne 0$；
 
-**平方和与检验统计量公式**：令 $C=y_{\cdots}^2/(abn)$，
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots}=98.45$，校正项 $C=98.45^2/12=807.7$，
 
-$$SS_T=\sum_{i=1}^a\sum_{j=1}^b\sum_{k=1}^n y_{ijk}^2-C,\qquad SS_A=\frac{1}{bn}\sum_{i=1}^a y_{i\cdot\cdot}^2-C,\qquad SS_B=\frac{1}{an}\sum_{j=1}^b y_{\cdot j\cdot}^2-C,$$
-$$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}.$$
-
-相应均方为 $MS_A=SS_A/(a-1)$，$MS_B=SS_B/(b-1)$，$MS_{AB}=SS_{AB}/[(a-1)(b-1)]$，$MS_E=SS_E/[ab(n-1)]$；各效应检验统计量分别为 $F_A=MS_A/MS_E$、$F_B=MS_B/MS_E$、$F_{AB}=MS_{AB}/MS_E$，在各自原假设下分别服从自由度为 $(a-1,df_E)$、$(b-1,df_E)$、$((a-1)(b-1),df_E)$ 的 $F$ 分布（其中 $df_E=ab(n-1)$）。除另有说明外，显著性水平取 $\alpha=0.05$。
-
-本题 $a=2$（掺杂水平：$1\times 10^{20}$、$2\times 10^{20}$ ions），$b=3$（退火温度：900、950、1000 °C），$n=2$，$df_E=6$。
+$$SS_T=\sum y_{ijk}^2-C=920.83-807.7=113.13,\qquad SS_A=0.980408,\qquad SS_B=111.188,$$
+$$SS_{AB}=0.575817,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}=113.13-0.980408-111.188-0.575817=0.38555,$$
+$$MS_A=\frac{0.980408}{1}=0.980408,\quad MS_B=\frac{111.188}{2}=55.594,\quad MS_{AB}=\frac{0.575817}{2}=0.287908,\quad MS_E=\frac{0.38555}{6}=0.0642583,$$
+$$F_A=\frac{0.980408}{0.0642583}=15.2573\sim F_{1,6},\quad F_B=\frac{55.594}{0.0642583}=865.163\sim F_{2,6},\quad F_{AB}=\frac{0.287908}{0.0642583}=4.48048\sim F_{2,6}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -114,6 +114,8 @@ $$\hat y = -977.5375 -10.64167d +2.02835x_2 -0.001040x_2^2 +0.01060d\cdot x_2$$
 （若直接代入原始离子数 $x_1=10^{20}d$，只需将 $d$ 与 $d\cdot x_2$ 的系数再乘以 $10^{-20}$，即 $\hat\beta_1=-1.06417e-19$，$\hat\beta_{12}=1.06000e-22$）。
 
 ![习题 5.30：基极电流响应曲面等高线图与三维图](../../images/ch5-30-rsm.png)
+
+::::
 
 ---
 

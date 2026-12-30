@@ -31,21 +31,23 @@ description: 第9版习题3.33的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）原始粒子数的 ANOVA
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究硅片清洗方法对硅片表面粒子数的影响（$a=3$ 个水平，每组重复 $n=5$ 次，总样本量 $N=15$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,3$，$j=1,\ldots,5$），可识别约束 $\sum_{i=1}^3\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3$（各硅片清洗方法的总体均值相等）；$H_1$：至少两种硅片清洗方法的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=41.5333$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^3 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=5(13.4-41.5333)^2 + 5(38.2-41.5333)^2 + 5(73-41.5333)^2=8963.73,$$
+$$SS_E=\sum_{i=1}^3\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^3(n_i-1)s_i^2=4\times 155.3 + 4\times 212.2 + 4\times 1331.5=6796,$$
+$$SS_T=SS_A+SS_E=8963.73+6796=15759.7,$$
+$$MS_A=\frac{SS_A}{2}=\frac{8963.73}{2}=4481.87,\qquad MS_E=\frac{SS_E}{12}=\frac{6796}{12}=566.333,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{4481.87}{566.333}=7.91383\overset{H_0}{\sim}F_{2,12},\qquad P=P(F_{2,12}\ge 7.91383)=0.00643024.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=566.333$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -77,21 +79,19 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 
 取 $z_{ij}=\sqrt{y_{ij}}$，对变换响应建立独立同方差正态误差模型。
 
-本次分析的响应为 $z_{ij}=\sqrt{y_{ij}}$；以下模型与平方和中的 $y$ 均代表该变换后的响应。
+**模型与模型假设（固定效应）**：研究硅片清洗方法对平方根变换响应 $z_{ij}=\sqrt{y_{ij}}$（原响应：硅片表面粒子数）的影响（$a=3$ 个水平，每组重复 $n=5$ 次，总样本量 $N=15$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,3$，$j=1,\ldots,5$），可识别约束 $\sum_{i=1}^3\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3$（各硅片清洗方法的总体均值相等）；$H_1$：至少两种硅片清洗方法的总体均值不同。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=5.88862$，代入得
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+$$SS_A=\sum_{i=1}^3 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=5(3.26252-5.88862)^2 + 5(6.09817-5.88862)^2 + 5(8.30516-5.88862)^2=63.8997,$$
+$$SS_E=\sum_{i=1}^3\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^3(n_i-1)s_i^2=4\times 3.44493 + 4\times 1.26541 + 4\times 5.03047=38.9632,$$
+$$SS_T=SS_A+SS_E=63.8997+38.9632=102.863,$$
+$$MS_A=\frac{SS_A}{2}=\frac{63.8997}{2}=31.9499,\qquad MS_E=\frac{SS_E}{12}=\frac{38.9632}{12}=3.24693,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{31.9499}{3.24693}=9.84001\overset{H_0}{\sim}F_{2,12},\qquad P=P(F_{2,12}\ge 9.84001)=0.00295376.$$
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
-
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=3.24693$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -114,6 +114,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 **时序资料的限制**：原题只提供分组观测，没有实际运行时间和随机运行次序。左下图按原表组内记录顺序排列，虚线表示组界，**不是实际残差时序图**；组界附近的变化不能解释为时间效应。若要完成真正的时序诊断，须取得原始运行顺序后按该顺序重画。当前不能仅凭此图断言误差在时间上独立。单样本或配对差的拟合值为常数时，残差 vs 拟合值图也不能检验复杂均值结构。
 
 处理差异仍存在，方法 1 的粒子数较低。变换可减轻均值—方差关联，但不自动保证正态性或独立性；也可用考虑过度离散的计数模型复核。
+
+::::
 
 ---
 

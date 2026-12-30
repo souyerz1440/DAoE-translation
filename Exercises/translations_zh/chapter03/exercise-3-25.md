@@ -40,21 +40,23 @@ description: 第9版习题3.25的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）喷孔大小的 ANOVA
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究淋浴喷孔直径对氡释放率（%）的影响（$a=6$ 个水平，每组重复 $n=4$ 次，总样本量 $N=24$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,6$，$j=1,\ldots,4$），可识别约束 $\sum_{i=1}^6\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4=\mu_5=\mu_6$（各淋浴喷孔直径的总体均值相等）；$H_1$：至少两种淋浴喷孔直径的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=72.375$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^6 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=4(82.75-72.375)^2 + 4(77-72.375)^2 + 4(75-72.375)^2 + 4(71.75-72.375)^2 + 4(65-72.375)^2 + 4(62.75-72.375)^2=1133.38,$$
+$$SS_E=\sum_{i=1}^6\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^6(n_i-1)s_i^2=3\times 4.25 + 3\times 5.33333 + 3\times 3.33333 + 3\times 10.9167 + 3\times 12.6667 + 3\times 7.58333=132.25,$$
+$$SS_T=SS_A+SS_E=1133.38+132.25=1265.62,$$
+$$MS_A=\frac{SS_A}{5}=\frac{1133.38}{5}=226.675,\qquad MS_E=\frac{SS_E}{18}=\frac{132.25}{18}=7.34722,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{226.675}{7.34722}=30.8518\overset{H_0}{\sim}F_{5,18},\qquad P=P(F_{5,18}\ge 30.8518)=3.15951e-08.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=7.34722$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -102,6 +104,8 @@ $P=P(F_{5,18}\ge30.8518)=3.15951e-08$。
 ![习题 3.25：散点图和处理均值区间图](../../images/ch3-25-means.png)
 
 样本均值随喷孔增大而下降；该图展示趋势，但没有自动证明任意两个相邻孔径之间都显著不同。
+
+::::
 
 ---
 

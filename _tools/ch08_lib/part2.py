@@ -4,7 +4,7 @@ import numpy as np
 from scipy import stats
 
 from .math_engine import (
-    RESULTS, MODEL_2KP, f, tab, part, anova_table,
+    RESULTS, MODEL_2KP, desc_2kp, f, tab, part, anova_table,
     defining_relation, design_resolution, roman_res, format_defining_relation,
     alias_chains, build_regular_design, tc_label, term_column,
     compute_alias_matrix, lenth_stats, orthogonal_effects, fit_factorial_ols,
@@ -211,7 +211,7 @@ def build_part2(add_page):
         part('b', '平均粘附重量分析',
              '基于 8 个单元均值计算各别名链效应如下（并附全部 24 次重复观测的完整 7 对比方差分析，纯误差 $df_E=16, MS_E=20130.9$）：\n\n'
              + _effects_table(effs21_m, amap21) + '\n\n' + fig21_m + '\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit21_full, '三次重复 $2_{\\mathrm{IV}}^{4-1}$ 设计', '碳阳极平均粘附重量') + '\n\n'
              '全部 7 个自由度对比对纯误差的方差分析表：\n\n'
              + anova_table(fit21_full['rows']) + '\n\n'
              '简化模型（仅保留显著效应 $A$ 与 $D$，其余 5 个不显著对比并入残差，$df_E=21$）：\n\n'
@@ -287,7 +287,7 @@ def build_part2(add_page):
         part('c', '平均翘曲度分析',
              '以 $10^{-4}\\,\\mathrm{in./in.}$ 为单位，全部 15 个对比效应估计如下：\n\n'
              + _effects_table(effs22_m, amap22) + '\n\n' + fig22_m + '\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit22_m, '四次重复 $2_{\\mathrm{IV}}^{6-2}$ 设计', '陶瓷基板平均翘曲度') + '\n\n'
              '选入突出主效应 $A,C,E,F$ 及较大二阶交互作用链 $AC+BE+DF, AD+CF, AE+BC$（合并其余 8 个小效应与纯误差，$df_E=56$）作方差分析：\n\n'
              + anova_table(fit22_m['rows']) + '\n\n'
              f'模型 $R^2={f(fit22_m["r2"])}$，$MS_E={f(fit22_m["mse"])}$。主效应 **$C$（层压压力，$+50.31$）、$F$（烧结露点，$-59.22$）、$A$（层压温度，$+23.81$）与 $E$（烧结周期，$-24.75$）**，'
@@ -372,7 +372,7 @@ def build_part2(add_page):
         part('b', '平均光刻胶厚度分析',
              '全部 6 个主效应与 15 个两因子交互作用的估计值如下：\n\n'
              + _effects_table(effs23_avg) + '\n\n' + fig23_eff + '\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit23_avg, '$2_{\\mathrm{VI}}^{6-1}$ 一半分式', '平均光刻胶厚度') + '\n\n'
              '由半正态概率图清晰识别出最显著的因子为 **$D$（终转速，$+215.23$）、$E$（加速度，$-174.19$）、$B$（光刻胶批次，$+67.02$）** 及交互作用 **$DE$（$+41.94$）**（其次 $F$ 效应 $-25.73$ 相对小得多）。对模型 $B,D,E,DE$ 进行方差分析：\n\n'
              + anova_table(fit23_avg['rows']) + '\n\n'
              f'编码模型：\n\n{format_coded_eq(fit23_avg)}\n\n（$R^2={f(fit23_avg["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit23_avg["r2_adj"])}$，$MS_E={f(fit23_avg["mse"])}$）。'
@@ -464,7 +464,7 @@ def build_part2(add_page):
              + tab(['代表项', '二阶以内别名链'], [[rep, ch] for rep, ch, _ in chains24])),
         part('b', '平均排名（$\\bar y$）分析',
              _effects_table(effs24_m, amap24) + '\n\n' + fig24_m + '\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit24_m, '$2_{\\mathrm{IV}}^{8-4}$ 十六分之一分式', '葡萄酒品评平均排名') + '\n\n'
              '从效应正态概率图可见，主效应 **$D$（酵母/浸皮，$-5.50$，贡献率 $45.36\\%$）** 极其显著地脱离直线，其次为交互作用链 **$AE+BF+CH+DG$（$+3.70$，贡献率 $20.53\\%$）**；'
              '若对模型 $D,E,F,H,AE$（$df_E=10$）作方差分析：\n\n'
              + anova_table(fit24_m['rows']) + '\n\n'
@@ -535,7 +535,7 @@ def build_part2(add_page):
                    [[e1['term'], ''.join(ch for ch in names25 if ch not in e1['term']), f(e1['effect']), f(e2['effect'])]
                     for e1, e2 in zip(effs25, effs25_f)])
              + '\n\n' + fig25_eff + '\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit25, '$2_{\\mathrm{V}}^{5-1}$ 一半分式，$I=ABCDE$', '响应 $y$') + '\n\n'
              '选入半正态图中较突出的效应 $A,B,D,E,AB,AD,AE,BC,BE,CD,DE$（$df_E=4$）作方差分析：\n\n'
              + anova_table(fit25['rows']) + '\n\n'
              '在主分式中，$D,E,A,DE,AD,AE,AB,BE$ 极为显著，同时 **$BC$（$+1.98$）和 $CD$（$+2.12$）** 也显得相当大且显著（$P<0.05$）。'),
@@ -580,7 +580,7 @@ def build_part2(add_page):
     a26 = '\n\n'.join([
         part('a', '效应估计与方差分析',
              _effects_table(effs26, amap26) + '\n\n' + fig26_eff + '\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit26, '$2_{\\mathrm{IV}}^{4-1}$ 一半分式，$I=ABCD$', '表面活性素产量') + '\n\n'
              '半正态图显示三个最突出效应为 **$AB+CD$（$+11.0$）、$C$（$+7.0$）和 $D$（$+7.5$）**。'
              '注意：由于 $C$ 与 $D$ 主效应最大，按效应遗传原则，$AB+CD=+11.0$ 很可能实际来自 **$CD$ 交互作用**（而非 $AB$）！'
              '无论纳入 $A,B,C,D,AB$（按参考答案层次性，误差由 $AC+BD, AD+BC$ 组成，$df_E=2$）还是更简洁的投影模型 $C,D,CD$（此时 $df_E=4$），方差分析均清晰指出 $C,D$ 及 $AB+CD$ 高度显著：\n\n'
@@ -625,7 +625,7 @@ def build_part2(add_page):
     )
     a27 = '\n\n'.join([
         part('a', '双响应（Pb 与 pH）效应估计、方差分析与残差诊断',
-             MODEL_2KP + '\n\n'
+             desc_2kp(fit27_pb, '两次重复 $2_{\\mathrm{IV}}^{4-1}$ 设计，$I=ABCD$', '最终铅浓度 $\\mathrm{Pb}$') + '\n\n'
              '**响应一：最终铅浓度 $\\mathrm{Pb}$**（纯误差 $df_E=8, MS_E=0.001056$）：\n\n'
              + _effects_table(effs27_pb, amap27) + '\n\n' + anova_table(fit27_pb['rows']) + '\n\n'
              '全部 7 个对比（$A,B,C,D,AB+CD,AC+BD,AD+BC$）在 $\\alpha=0.01$ 下均极显著（$P<0.0001$），其中 $C$（初始 Pb 浓度，$+1.1475$）、$D$（磷灰石类型，$-0.465$）及 $AC+BD$（$-0.5625$）、$AB+CD$（$-0.440$）、$AD+BC$（$-0.415$）效应极大。\n\n'
@@ -696,7 +696,7 @@ def build_part2(add_page):
              '检验表 P8.7 可知前 16 次试验满足 **$E=ABCD$**（$I=ABCDE$，分辨度 $\\mathrm{V}$ 主分式，所有主效应与二阶交互作用互不混杂）。\n\n'
              '**1. 色谱分辨度（Resolution）**：\n\n'
              + _effects_table(effs28_res) + '\n\n' + fig28_er + '\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit28_res, '带 3 个中心点的 $2_{\\mathrm{V}}^{5-1}$ 设计，$I=ABCDE$', '色谱分辨度（Resolution）') + '\n\n'
              '选入最大效应 $A$（压力，$+0.369$）、$D$（动态时间，$+0.187$）、$E$（试剂量，$-0.130$）及 $AD$（含 1 个中心点弯曲项，$df_E=11$）：\n\n'
              + anova_table(fit28_res['rows']) + '\n\n'
              '压力 $A$（$P=0.00018$）与动态萃取时间 $D$（$P=0.0149$）显著提高分辨度，试剂量 $E$ 呈负向边缘影响（$P=0.068$）；**弯曲项极显著（$P=0.0044$）**！\n\n'
@@ -785,7 +785,7 @@ def build_part2(add_page):
              '忽略三阶及以上交互作用，所有 8 个主效应均**清晰无二阶别名**；28 个两因子交互作用中，有 13 个清晰可估，其余 15 个分为 6 条别名链（见下表二阶以内别名结构）：\n\n'
              + tab(['代表项', '二阶以内别名链'], [[rep, ch] for rep, ch, _ in chains29 if len(rep) <= 2])),
         part('c', 'PVM 与 NPU 响应分析',
-             MODEL_2KP + '\n\n'
+             desc_2kp(fit29_pvm, '$2_{\\mathrm{IV}}^{8-3}$ 八分之一分式', '体积匹配比（PVM）') + '\n\n'
              '**1. 体积匹配比（PVM）**：最大效应依次为 $D$（温度，$+0.11875$）、$F$（清洗间隔，$+0.0475$）、$AD+BG$（$-0.02375$）、$BD+AG$（$+0.02125$）等。\n\n'
              + fig29_ep + '\n\n' + anova_table(fit29_pvm['rows']) + '\n\n'
              f'编码方程：\n\n{format_coded_eq(fit29_pvm, r"\widehat{\mathrm{PVM}}")}\n\n（$R^2={f(fit29_pvm["r2"])}$，$MS_E={f(fit29_pvm["mse"])}$）。'
@@ -900,7 +900,7 @@ def build_part2(add_page):
                      f'{np.mean([y30[u] for u in range(20) if tuple(int(v) for v in X30_sgr[u]) == (s, g, r)]):.3f}']
                     for s in [-1, 1] for g in [-1, 1] for r in [-1, 1]])
              + f'\n\n可见全部 8 个角点均被覆盖（重复次数介于 ${min(proj_counts.values())}\\sim {max(proj_counts.values())}$ 次，平均 2.5 次），确为带部分重复的完整 $2^3$ 全因子设计。\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit30_sgr, '20 次 Plackett–Burman 投影为 $(S,G,R)$ 完整 $2^3$ 设计', '反应速率') + '\n\n'
              '拟合包含 $S,G,R,SG,SR,GR,SGR$ 的完整 $2^3$ 回归模型（Type III 偏平方和，$df_E=12$）：\n\n'
              + anova_table(fit30_sgr['rows']) + '\n\n'
              f'结果彻底证实：**$S$（$P={f(fit30_sgr["p"][1])}$）、$G$（$P={f(fit30_sgr["p"][2])}$）与 $SG$ 交互作用（$P={f(fit30_sgr["p"][4])}$）全部极显著**，'

@@ -26,27 +26,27 @@ description: 第9版习题5.32的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）方差分析与结论
 
-**模型与模型假设**：设行因子 $A$ 有 $a$ 个水平、列因子 $B$ 有 $b$ 个水平，每个处理组合重复 $n$ 次，采用两因子固定效应方差分析模型：
+**模型与模型假设**：研究行因子 $A$（球杆，$a=2$ 个水平）与列因子 $B$（球场，$b=3$ 个水平）对杆数成绩的影响，每格重复 $n=3$ 次（$N=18$），采用两因子固定效应模型：
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,2,\quad j=1,\ldots,3,\quad k=1,\ldots,3,$$
 
-其中 $\tau_i$、$\beta_j$ 分别为因子 $A$、$B$ 的主效应，$(\tau\beta)_{ij}$ 为两因子交互作用效应，满足可识别约束 $\sum_{i=1}^a\tau_i=0$，$\sum_{j=1}^b\beta_j=0$，$\sum_{i=1}^a(\tau\beta)_{ij}=\sum_{j=1}^b(\tau\beta)_{ij}=0$。假定全部 $abn$ 次试验按完全随机化顺序实施，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 相互独立、服从正态分布且方差齐同。
+满足和为零约束，全部 $18$ 次运行完全随机化，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态且方差齐同。
 
-**原假设与备择假设**：
-- 因子 $A$ 主效应：$H_0^{(A)}:\tau_1=\cdots=\tau_a=0$，备择假设 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- 因子 $B$ 主效应：$H_0^{(B)}:\beta_1=\cdots=\beta_b=0$，备择假设 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $AB$ 交互作用：$H_0^{(AB)}$：对一切 $(i,j)$ 有 $(\tau\beta)_{ij}=0$，备择假设 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
+**原假设与备择假设**（$\alpha=0.05$）：
+- 球杆主效应：$H_0^{(A)}:\tau_1=\tau_2=0$ 对 $H_1^{(A)}$：至少一个 $\tau_i\ne 0$；
+- 球场主效应：$H_0^{(B)}:\beta_1=\beta_2=\beta_3=0$ 对 $H_1^{(B)}$：至少一个 $\beta_j\ne 0$；
+- 球杆×球场 交互作用：$H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少一个 $(\tau\beta)_{ij}\ne 0$；
 
-**平方和与检验统计量公式**：令 $C=y_{\cdots}^2/(abn)$，
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots}=1589$，校正项 $C=1589^2/18=140273$，
 
-$$SS_T=\sum_{i=1}^a\sum_{j=1}^b\sum_{k=1}^n y_{ijk}^2-C,\qquad SS_A=\frac{1}{bn}\sum_{i=1}^a y_{i\cdot\cdot}^2-C,\qquad SS_B=\frac{1}{an}\sum_{j=1}^b y_{\cdot j\cdot}^2-C,$$
-$$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}.$$
-
-相应均方为 $MS_A=SS_A/(a-1)$，$MS_B=SS_B/(b-1)$，$MS_{AB}=SS_{AB}/[(a-1)(b-1)]$，$MS_E=SS_E/[ab(n-1)]$；各效应检验统计量分别为 $F_A=MS_A/MS_E$、$F_B=MS_B/MS_E$、$F_{AB}=MS_{AB}/MS_E$，在各自原假设下分别服从自由度为 $(a-1,df_E)$、$(b-1,df_E)$、$((a-1)(b-1),df_E)$ 的 $F$ 分布（其中 $df_E=ab(n-1)$）。除另有说明外，显著性水平取 $\alpha=0.05$。
-
-本题 $a=2$（旧球杆、新球杆），$b=3$（三个球场），$n=3$，$df_E=12$。
+$$SS_T=\sum y_{ijk}^2-C=140363-140273=89.6111,\qquad SS_A=9.38889,\qquad SS_B=44.4444,$$
+$$SS_{AB}=0.444444,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}=89.6111-9.38889-44.4444-0.444444=35.3333,$$
+$$MS_A=\frac{9.38889}{1}=9.38889,\quad MS_B=\frac{44.4444}{2}=22.2222,\quad MS_{AB}=\frac{0.444444}{2}=0.222222,\quad MS_E=\frac{35.3333}{12}=2.94444,$$
+$$F_A=\frac{9.38889}{2.94444}=3.18868\sim F_{1,12},\quad F_B=\frac{22.2222}{2.94444}=7.54717\sim F_{2,12},\quad F_{AB}=\frac{0.222222}{2.94444}=0.0754717\sim F_{2,12}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -69,6 +69,8 @@ $$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad S
 ![习题 5.32：残差对各因子水平散点图](../../images/ch5-32-factor-residuals.png)
 
 残差正态 Q–Q 图与拟合值散点图、各因子散点图均无明显异常，正态性与同方差假定基本满足。
+
+::::
 
 ---
 

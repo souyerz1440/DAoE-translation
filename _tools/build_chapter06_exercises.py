@@ -354,6 +354,66 @@ $$SS_{\text{纯二次}} = \frac{n_F n_C (\bar y_F - \bar y_C)^2}{n_F + n_C},\qqu
 
 （若因子点亦有重复则合并纯误差）；约简模型残差 $SS_E=SS_{\text{失拟}}+SS_{PE}$，$F_{\text{弯曲}}=SS_{\text{纯二次}}/MS_E$。'''
 
+
+def desc_2k(res, factors, resp, mode=None):
+    k = res['k']; n_rep = res['n_rep']; nF = res['nF']; nC = res['nC']; N_tot = res['N_tot']
+    sel = res['active_terms']; mse = res['mse']; dfe = res['df_resid']
+    if mode is None:
+        mode = 'center' if nC > 0 else ('rep' if n_rep > 1 else 'unrep')
+    # Build concrete model equation
+    if len(sel) <= 8:
+        terms_eq = ' + '.join(f'\\beta_{{{t}}}' + ''.join(f'x_{{{ord(ch)-64}}}' for ch in t) for t in sel)
+    else:
+        terms_eq = ' + '.join(f'\\beta_{{{t}}}' + ''.join(f'x_{{{ord(ch)-64}}}' for ch in t) for t in sel[:4]) + ' + \\cdots + ' + f'\\beta_{{{sel[-1]}}}' + ''.join(f'x_{{{ord(ch)-64}}}' for ch in sel[-1])
+    curv_eq = f' + \\sum_{{j=1}}^{k} \\beta_{{jj}}x_j^2' if nC > 0 else ''
+    if mode == 'center':
+        hdr = (f'**模型与模型假设（$2^{k}$ 因子设计 + {nC} 个中心点）**：研究 {factors} 对{resp}的影响'
+               f'（因子点 $n_F={nF}$，中心点 $n_C={nC}$，总试验次数 $N={N_tot}$），采用含纯二次项的编码模型（$x_j\\in\\{{-1,0,+1\\}}$）：\n\n'
+               f'$$y = \\beta_0 + {terms_eq}{curv_eq} + \\epsilon,\\qquad \\epsilon\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2).$$\n\n'
+               f'假定试验完全随机化实施，误差独立、正态且方差齐同。')
+        hyp = (f'**原假设与备择假设**（$\\alpha=0.05$）：对模型中各项 $Q\\in\\{{{", ".join(sel)}\\}}$ 检验 $H_0^{{(Q)}}:\\beta_Q=0$ 对 $H_1^{{(Q)}}:\\beta_Q\\ne 0$；'
+               f'对纯二次弯曲检验 $H_0^{{(\\text{{弯曲}})}}:\\sum_{{j=1}}^{k}\\beta_{{jj}}=0$ 对 $H_1^{{(\\text{{弯曲}})}}:\\sum_{{j=1}}^{k}\\beta_{{jj}}\\ne 0$。')
+    elif mode == 'unrep':
+        n_pool = len(res['all_terms']) - len(sel)
+        hdr = (f'**模型与模型假设（单次重复 $2^{k}$ 因子设计）**：研究 {factors} 对{resp}的影响（$N=2^{k}={nF}$），'
+               f'依据效应稀疏原理保留 {len(sel)} 个活跃项，将其余 {n_pool} 个非活跃效应合并估计误差（$df_E={dfe}$）：\n\n'
+               f'$$y = \\beta_0 + {terms_eq} + \\epsilon,\\qquad \\epsilon\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2).$$\n\n'
+               f'假定试验完全随机化实施，随机误差独立、正态且方差齐同。')
+        hyp = f'**原假设与备择假设**（$\\alpha=0.05$）：对保留项 $Q\\in\\{{{", ".join(sel)}\\}}$ 分别检验 $H_0^{{(Q)}}:\\beta_Q=0$ 对 $H_1^{{(Q)}}:\\beta_Q\\ne 0$。'
+    else:
+        hdr = (f'**模型与模型假设（{n_rep} 次重复 $2^{k}$ 因子设计）**：研究 {factors} 对{resp}的影响（每组合重复 $n={n_rep}$ 次，$N={n_rep}\\times 2^{k}={N_tot}$），采用编码模型（$x_j\\in\\{{-1,+1\\}}$）：\n\n'
+               f'$$y = \\beta_0 + {terms_eq} + \\epsilon,\\qquad \\epsilon\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2).$$\n\n'
+               f'其中各回归系数 $\\beta_Q=\\text{{效应}}_Q/2$，假定全部 ${N_tot}$ 次试验完全随机化，随机误差独立、正态且方差齐同。')
+        hyp = f'**原假设与备择假设**（$\\alpha=0.05$）：对模型中各项 $Q\\in\\{{{", ".join(sel)}\\}}$ 检验 $H_0^{{(Q)}}:\\beta_Q=0$ 对 $H_1^{{(Q)}}:\\beta_Q\\ne 0$。'
+
+    # Concrete substituted calculation
+    top_terms = sorted(sel, key=lambda t: res['ss_map'][t], reverse=True)[:3]
+    ss_examples = '，'.join(
+        f'$SS_{{{t}}}=\\frac{{{nF}}}{{4}}({f(res["effects"][t])})^2={f(res["ss_map"][t])}$'
+        for t in top_terms
+    )
+    calc_lines = [f'**平方和与检验统计量（代入本题数据计算）**：总平方和 $SS_T={f(res["ss_total"])}$，主要效应平方和如 {ss_examples}，模型平方和 $SS_{{\\text{{模型}}}}={f(res["ss_model"])}$。']
+    if nC > 0:
+        curv_f = res['ss_curv'] / mse if (dfe > 0 and np.isfinite(mse)) else np.nan
+        calc_lines.append(
+            f'$$\\bar y_F={f(res["yF_mean"])},\\quad \\bar y_C={f(res["yC_mean"])},\\quad '
+            f'SS_{{\\text{{纯二次}}}}=\\frac{{{nF}\\times {nC}({f(res["yF_mean"])}-{f(res["yC_mean"])})^2}}{{{nF}+{nC}}}={f(res["ss_curv"])},\\quad '
+            f'F_{{\\text{{弯曲}}}}=\\frac{{{f(res["ss_curv"])}}}{{{f(mse)}}}={f(curv_f)}\\sim F_{{1,{dfe}}}.$$'
+        )
+    if res['df_lof'] > 0 and res['df_pe'] > 0:
+        err_part = f'SS_E=SS_{{\\text{{失拟}}}}+SS_{{PE}}={f(res["ss_lof"])}+{f(res["ss_pe"])}={f(res["ss_resid"])}'
+    else:
+        err_part = f'SS_E={f(res["ss_resid"])}'
+    f_examples = '，'.join(
+        f'$F_{{{t}}}=\\frac{{{f(res["ss_map"][t])}}}{{{f(mse)}}}={f(res["ss_map"][t]/mse)}$'
+        for t in top_terms
+    )
+    calc_lines.append(
+        f'$${err_part},\\qquad MS_E=\\frac{{{f(res["ss_resid"])}}}{{{dfe}}}={f(mse)},$$\n\n'
+        f'各效应检验统计量 $F_Q=MS_Q/MS_E\\overset{{H_0}}{{\\sim}}F_{{1,{dfe}}}$，例如 {f_examples}（完整 ANOVA 表见下）。'
+    )
+    return hdr + '\n\n' + hyp + '\n\n' + '\n\n'.join(calc_lines)
+
 RESID_NOTE_NO_ORDER = '注：题干未给出真实随机化运行次序，残差时序图按数据表记录顺序替代绘制。'
 RESID_NOTE_WITH_ORDER = '注：题干已给出真实随机化运行次序，残差时序图严格按真实运行顺序绘制。'
 
@@ -769,7 +829,7 @@ ans5 = '\n\n'.join([
          + '\n\n![习题 6.5 效应正态概率图](../../images/ch6-5-eff.png)\n\n'
          '从数值和效应正态概率图均可明显看出，**主效应 $B$（$+11.3333$）、主效应 $C$（$+6.8333$）以及 $AC$ 交互作用（$-8.8333$）**最为突出，三者合计贡献了模型平方和的绝大部分；而 $A,AB,BC,ABC$ 的效应均较小。'),
     part('b', '方差分析验证',
-         MODEL_2K_REP + '\n\n完整 $2^3$ 模型的方差分析表如下：\n\n'
+         desc_2k(res5_full, '切削速度（$A$）、刀具几何形状（$B$）与切削角（$C$）', '机床刀具寿命（小时）') + '\n\n完整 $2^3$ 模型的方差分析表如下：\n\n'
          + anova_table(res5_full['anova_rows'])
          + f'\n\n在 $\\alpha=0.05$ 下，$B$（$F_0={f(res5_full["ss_map"]["B"]/res5_full["mse"])}, P={fp(stats.f.sf(res5_full["ss_map"]["B"]/res5_full["mse"],1,16))}$）、'
          f'$C$（$F_0={f(res5_full["ss_map"]["C"]/res5_full["mse"])}, P={fp(stats.f.sf(res5_full["ss_map"]["C"]/res5_full["mse"],1,16))}$）和 '
@@ -883,7 +943,7 @@ q9 = (
 )
 ans9 = '\n\n'.join([
     part('a', '效应估计与方差分析',
-         MODEL_2K_REP + '\n\n效应估计与完整方差分析表如下：\n\n'
+         desc_2k(res9, '钻头尺寸（$A$）与切削速度（$B$）', '电路板铣削振动量') + '\n\n效应估计与完整方差分析表如下：\n\n'
          + effects_table(res9, include_ci=True) + '\n\n'
          + anova_table(res9['anova_rows'])
          + f'\n\n在 $\\alpha=0.05$ 水平下，钻头尺寸 $A$（效应 $+16.625, P<0.0001$）、切削速度 $B$（效应 $+7.55, P=0.0002$）以及交互作用 $AB$（效应 $+8.725, P<0.0001$）均高度显著。拟合回归模型为 ${reg_eq_coded(res9)}$。'),
@@ -921,9 +981,7 @@ ans10 = '\n\n'.join([
          + '\n\n![习题 6.10 效应正态概率图](../../images/ch6-10-eff.png)\n\n'
          '效应 **$B$（$+12.75$）、$C$（$+9.75$）与 $AC$（$-13.75$）** 明显偏大（$ABC=-6.75$ 次之）。'),
     part('b', '含纯二次弯曲检验的方差分析',
-         MODEL_2K_CENTER + f'\n\n本例 $n_F=8, \\bar y_F={f(res10_full["yF_mean"])}$，$n_C=4, \\bar y_C={f(res10_full["yC_mean"])}$，'
-         f'中心点纯误差 $SS_{{PE}}={f(res10_full["ss_pe"])}$，$df_{{PE}}=3$，$MS_{{PE}}={f(res10_full["ss_pe"]/3)}$；纯二次弯曲平方和为\n\n'
-         f'$$SS_{{\\text{{纯二次}}}} = \\frac{{8\\times 4\\times({f(res10_full["yF_mean"])}-{f(res10_full["yC_mean"])})^2}}{{8+4}} = {f(res10_full["ss_curv"])}.$$\n\n'
+         desc_2k(res10_full, '切削速度（$A$）、刀具几何形状（$B$）与切削角（$C$）', '刀具寿命（小时）') + f'\n\n中心点纯误差 $SS_{{PE}}={f(res10_full["ss_pe"])}$，$df_{{PE}}=3$，$MS_{{PE}}={f(res10_full["ss_pe"]/3)}$。'
          '完整模型（以中心点纯误差 $MS_{PE}$ 为分母）的方差分析表如下：\n\n'
          + anova_table(res10_full['anova_rows'])
          + '\n\n约简模型（保留 $A,B,C,AC$，合并其余交互作用与纯误差）的方差分析表如下：\n\n'
@@ -988,7 +1046,7 @@ q11 = (
 ans11 = '\n\n'.join([
     part('a', '因子效应估计', effects_table(res11_full)),
     part('b', '方差分析表与显著因子判别',
-         MODEL_2K_REP + '\n\n完整 $2^4$ 因子方差分析表如下：\n\n'
+         desc_2k(res11_full, '四因子 $A,B,C,D$', '化学过程产率') + '\n\n完整 $2^4$ 因子方差分析表如下：\n\n'
          + anova_table(res11_full['anova_rows'])
          + f'\n\n在 $\\alpha=0.05$ 水平下（$MS_E={f(res11_full["mse"])}, df_E=16$），显著项共有 8 个：**$A$、$C$、$D$、$AB$、$AD$、$ABC$、$ABD$ 和 $ABCD$**（其中 $A, D, AB, ABC, ABD$ 的 $P<0.001$ 最为突出；$C$ 的 $P=0.0044$，$AD$ 的 $P=0.0155$，$ABCD$ 的 $P=0.0082$）。若不计四阶交互作用，主要贡献来自 $A, C, D, AB, ABC, ABD$。'),
     part('c', '产率编码回归预测模型',
@@ -1036,7 +1094,7 @@ q12 = (
     )
 )
 ans12 = (
-    MODEL_2K_REP + '\n\n**效应估计与方差分析表**：\n\n'
+    desc_2k(res12, '培养基（$A$）与培养时间（$B$）', '病毒生长量') + '\n\n**效应估计与方差分析表**：\n\n'
     + effects_table(res12, include_ci=True) + '\n\n'
     + anova_table(res12['anova_rows'])
     + f'\n\n**结论**：在 $\\alpha=0.05$ 下，培养时间 $B$（$F_0=115.51, P<0.0001$）以及培养基与时间的交互作用 $AB$（$F_0=18.02, P=0.0004$）高度显著，而培养基主效应 $A$ 单独不显著（$P=0.1906$）。\n\n'
@@ -1075,7 +1133,7 @@ q13 = (
     )
 )
 ans13 = (
-    MODEL_2K_REP + '\n\n**效应估计与方差分析表**：\n\n'
+    desc_2k(res13, '饮料瓶类型（$A$）与工人（$B$）', '配送时间') + '\n\n**效应估计与方差分析表**：\n\n'
     + effects_table(res13, include_ci=True) + '\n\n'
     + anova_table(res13['anova_rows'])
     + f'\n\n**结论**：在 $\\alpha=0.05$ 水平下，瓶子类型 $A$（效应 ${f(res13["effects"]["A"])}, P={fp(stats.f.sf(res13["ss_map"]["A"]/res13["mse"],1,12))}$）与工人 $B$（效应 ${f(res13["effects"]["B"])}, P={fp(stats.f.sf(res13["ss_map"]["B"]/res13["mse"],1,12))}$）两个主效应均显著，而交互作用 $AB$ 不显著（$P={fp(stats.f.sf(res13["ss_map"]["AB"]/res13["mse"],1,12))}$）。采用塑料瓶显著缩短配送时间（平均减少约 $0.80$ 单位），且工人 1 平均耗时少于工人 2。\n\n'
@@ -1136,7 +1194,7 @@ q14 = (
 ans14 = '\n\n'.join([
     part('a', '因子效应估计', effects_table(res14, include_ci=True)),
     part('b', '方差分析',
-         MODEL_2K_REP + '\n\n完整 $2^2$ 方差分析表如下：\n\n'
+         desc_2k(res14, '砷流量（$A$）与沉积时间（$B$）', '外延层厚度（μm）') + '\n\n完整 $2^2$ 方差分析表如下：\n\n'
          + anova_table(res14['anova_rows'])
          + f'\n\n在 $\\alpha=0.05$ 水平下，模型整体（$P={fp(stats.f.sf((res14["ss_model"]/3)/res14["mse"],3,12))}$）及所有单因子项均不显著，仅有沉积时间 $B$ 呈边缘显著（$F_0=4.31, P=0.0602$）。但如下文残差分析所示，这一结果实际上被一个严重异常值所掩盖！'),
     part('c', '外延层厚度回归方程',
@@ -1313,7 +1371,7 @@ q20 = (
 )
 ans20 = '\n\n'.join([
     part('a', '效应估计与方差分析',
-         MODEL_2K_REP + '\n\n全部 7 个效应及完整方差分析表如下：\n\n'
+         desc_2k(res20_full, '碳化度（$A$）、工作压力（$B$）与生产线速度（$C$）', '饮料灌装高度偏差') + '\n\n全部 7 个效应及完整方差分析表如下：\n\n'
          + effects_table(res20_full) + '\n\n'
          + anova_table(res20_full['anova_rows'])
          + f'\n\n在 $\\alpha=0.05$ 水平下，三个主效应 **$A$（碳酸化，效应 $+3.00, P<0.0001$）、$B$（压力，效应 $+2.25, P=0.0004$）、$C$（线速，效应 $+1.75, P=0.0020$）** 高度显著，而交互作用 **$AB$**（效应 $+0.75, F_0=3.60, P=0.0943$）呈边缘显著；其余交互项 $AC,BC,ABC$ 均不显著。'),
@@ -1380,7 +1438,7 @@ q21 = (
 )
 ans21 = '\n\n'.join([
     part('a', '效应估计与方差分析',
-         MODEL_2K_REP + '\n\n全部 15 个因子效应与完整 $2^4$ 方差分析表如下：\n\n'
+         desc_2k(res21_full, '推杆长度（$A$）、推杆类型（$B$）、路线类型（$C$）与坡度（$D$）', '距球洞中心距离（in）') + '\n\n全部 15 个因子效应与完整 $2^4$ 方差分析表如下：\n\n'
          + effects_table(res21_full) + '\n\n'
          + anova_table(res21_full['anova_rows'])
          + f'\n\n在 $\\alpha=0.05$ 水平下（$MS_E={f(res21_full["mse"])}, df_E=96$），**推杆长度 $A$**（效应 $+6.607, F_0=15.05, P=0.0002$）和**推杆类型 $B$**（效应 $-4.268, F_0=6.28, P=0.0139$）两个主效应显著；$CD$ 交互作用（$P=0.0725$）与 $BD$ 交互作用（$P=0.0882$）略呈边缘显著，其余项均不显著。\n'
@@ -1433,7 +1491,7 @@ q22 = (
 )
 ans22 = '\n\n'.join([
     part('a', '效应估计与方差分析',
-         MODEL_2K_REP + '\n\n全部 7 个效应与完整 $2^3$ 方差分析表如下：\n\n'
+         desc_2k(res22_full, '信封类型（$A$）、邮票类型（$B$）与报价类型（$C$）', '客户响应率') + '\n\n全部 7 个效应与完整 $2^3$ 方差分析表如下：\n\n'
          + effects_table(res22_full) + '\n\n'
          + anova_table(res22_full['anova_rows'])
          + '\n\n在 $\\alpha=0.05$ 水平下，除主效应 $A$（$P=0.0977$）与 $B$（$P=0.2248$）单独不显著外，**主效应 $C$（报价）以及全部四个交互作用 $AB, AC, BC, ABC$ 均显著**（其中 $AC$ 和 $BC$ 的 $P<0.001$ 尤为强烈）。'),
@@ -1459,7 +1517,7 @@ q23 = (
     '考虑例 6.2 中单次重复的 $2^4$ 过滤速率试验（处理组合 $(1)$ 至 $abcd$ 依次为 $45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96$）。假设我们主观假定所有三因子和四因子交互作用均可忽略，据此分析数据并与例 6.2 的结果比较。你认为即使对于较高阶交互作用，武断假定其可忽略是否是好做法？'
 )
 ans23 = (
-    MODEL_2K_UNREP + '\n\n将 4 个三因子交互作用（$ABC,ABD,ACD,BCD$）与 1 个四因子交互作用（$ABCD$）合并作为误差项（共 $df_E=5$），算得 $SS_E=127.8125$，$MS_E=25.5625$。包含全部主效应和二阶交互作用的方差分析表如下：\n\n'
+    desc_2k(res23_pool, '温度（$A$）、压力（$B$）、甲醛浓度（$C$）与搅拌速率（$D$）', '过滤速率（gal/h）') + '\n\n将 4 个三因子交互作用（$ABC,ABD,ACD,BCD$）与 1 个四因子交互作用（$ABCD$）合并作为误差项（$df_E=5$）。包含全部主效应和二阶交互作用的方差分析表如下：\n\n'
     + anova_table(res23_pool['anova_rows'])
     + f'\n\n**与例 6.2 结果比较**：\n'
     f'- 在本例中，合并三、四阶交互作用后在 $\\alpha=0.05$ 下检出的显著效应恰好仍是 **$A, C, D, AC, AD$**（$P$ 值均 $\\le 0.0113$），与例 6.2 用正态概率图得到的结论一致；不过由于仅剩 $df_E=5$ 且误差均方 $MS_E=25.5625$ 略大于例 6.2 约简模型（$df_E=10, MS_E={f(res23_ex62["mse"])}$），各检验的 $F$ 值有所下降、检验功效降低。\n\n'
@@ -1526,7 +1584,7 @@ ans24 = '\n\n'.join([
          '![习题 6.24 效应正态概率图](../../images/ch6-24-eff.png)\n\n'
          f'由正态概率图清晰可见，仅有四个效应显著偏离参考直线：**$B=+33.9375$、$A=+11.1375$（精确值 $11.125$）、$C=+9.6875$ 和 $AB=+7.9375$**（Lenth $PSE={f(res24_full["lenth"]["pse"])}, SME={f(res24_full["lenth"]["sme"])}$，恰好这四个效应远大于 $SME$）；涉及 $D$ 和 $E$ 的全部效应均接近零。'),
     part('b', '方差分析确认',
-         MODEL_2K_UNREP + '\n\n合并其余 27 个非活跃效应作为残差（$df_E=27$），约简模型方差分析表如下：\n\n'
+         desc_2k(res24_red, '光圈设置（$A$）、曝光时间（$B$）、显影时间（$C$）、掩模尺寸（$D$）与刻蚀时间（$E$）', '半导体晶圆产率') + '\n\n合并其余 27 个非活跃效应作为残差（$df_E=27$），约简模型方差分析表如下：\n\n'
          + anova_table(res24_red['anova_rows'])
          + f'\n\n四个效应 $A, B, C, AB$ 的 $P$ 值均 $<0.0001$，$R^2={res24_red["r2"]*100:.2f}\\%$，$MS_E={f(res24_red["mse"])}$，完全证实了（a）的结论。'),
     part('c', '产率回归预测模型',
@@ -1559,9 +1617,7 @@ q25 = (
 )
 ans25 = '\n\n'.join([
     part('a', '含纯二次弯曲检验的重新分析',
-         MODEL_2K_CENTER + f'\n\n本例 $n_F=32, \\bar y_F={f(res25["yF_mean"])}$，$n_C=4, \\bar y_C={f(res25["yC_mean"])}$，'
-         f'中心点纯误差 $SS_{{PE}}={f(res25["ss_pe"])}$，$df_{{PE}}=3$，$MS_{{PE}}={f(res25["ss_pe"]/3)}$；纯二次弯曲平方和为\n\n'
-         f'$$SS_{{\\text{{纯二次}}}} = \\frac{{32\\times 4\\times({f(res25["yF_mean"])}-{f(res25["yC_mean"])})^2}}{{32+4}} = {f(res25["ss_curv"])}.$$\n\n'
+         desc_2k(res25, '光圈设置（$A$）、曝光时间（$B$）、显影时间（$C$）、掩模尺寸（$D$）与刻蚀时间（$E$）', '半导体晶圆产率') + f'\n\n中心点纯误差 $SS_{{PE}}={f(res25["ss_pe"])}$，$df_{{PE}}=3$，$MS_{{PE}}={f(res25["ss_pe"]/3)}$。'
          '约简模型（含 $A,B,C,AB$ 与纯二次弯曲检验）的方差分析表如下：\n\n'
          + anova_table(res25['anova_rows'])
          + f'\n\n纯二次弯曲统计量 $F_{{\\text{{弯曲}}}} = {f(res25["ss_curv"]/res25["mse"])}$，$P < 0.0001$（即使以中心点纯误差 $MS_{{PE}}={f(res25["ss_pe"]/3)}$ 检验，$F_0={f(res25["ss_curv"]/(res25["ss_pe"]/3))}, P<0.0001$），**存在极强的纯二次弯曲**！且中心点平均产率（$72.0$）显著高于全部因子点均值（$30.53$）甚至高于最优角点（$62.25$），表明真实产率响应曲面在试验区域内部呈上凸（极大值）形态，一阶加交互模型不再充分。'),
@@ -1613,7 +1669,7 @@ ans26 = '\n\n'.join([
          effects_table(res26_full) + '\n\n![习题 6.26 效应正态概率图](../../images/ch6-26-eff.png)\n\n'
          '由效应表和正态概率图可见，**$A$（$+5.50$）、$AC$（$-4.25$）、$AD$（$+4.25$）、$D$（$+3.00$）和 $C$（$+2.00$）** 偏离零均值参考直线，而涉及浓度 $B$ 的所有效应均很小。'),
     part('b', '方差分析与结论',
-         MODEL_2K_UNREP + '\n\n保留活跃项 $A, C, D, AC, AD$，将其余 10 个非活跃效应合并作为残差（$df_E=10$），方差分析表如下：\n\n'
+         desc_2k(res26_red, '反应时间（$A$）、浓度（$B$）、温度（$C$）与催化剂类型（$D$）', '工艺开发产率') + '\n\n保留活跃项 $A, C, D, AC, AD$，将其余 10 个非活跃效应合并作为残差（$df_E=10$），方差分析表如下：\n\n'
          + anova_table(res26_red['anova_rows'])
          + f'\n\n在 $\\alpha=0.05$ 下，**$A, C, D, AC, AD$ 全部高度显著**（$P\\le 0.0068$），$MS_E={f(res26_red["mse"])}$，$R^2={res26_red["r2"]*100:.2f}\\%$，浓度 $B$ 不显著。'),
     part('c', '产率回归预测模型',
@@ -1687,7 +1743,7 @@ q28 = (
 )
 ans28 = '\n\n'.join([
     part('a', '当作 8 次重复 $2^3$ 设计的分析',
-         MODEL_2K_REP + '\n\n按 $n=8$ 重复（$N=64, df_E=56$）计算的方差分析表如下：\n\n'
+         desc_2k(res28_a, '烤盘材质（$A$）、搅拌方式（$B$）与配方（$C$）', '布朗尼品尝评分') + '\n\n按 $n=8$ 重复（$N=64, df_E=56$）计算的方差分析表如下：\n\n'
          + anova_table(res28_a['anova_rows'])
          + f'\n\n表面上，在 $\\alpha=0.05$ 下因子 **$A$（烤盘材质，$P={fp(stats.f.sf(res28_a["ss_map"]["A"]/res28_a["mse"],1,56))}$）** 和 **$B$（搅拌方式，$P={fp(stats.f.sf(res28_a["ss_map"]["B"]/res28_a["mse"],1,56))}$）** 显著（铝盘和搅拌机评分更高），其余效应不显著。'),
     part('b', '对（a）分析方法正确性的批判',
@@ -1760,7 +1816,7 @@ ans29 = '\n\n'.join([
          effects_table(res29_mw_full) + '\n\n![习题 6.29 分子量效应图](../../images/ch6-29-eff-mw.png)\n\n'
          '效应正态概率图清晰标示出四个活跃项：**时间 $C$（$+197.50$）、温度 $A$（$+118.75$）、交互作用 $AB$（$+118.75$）**（以及按分层原则保留的 $B=+12.50$）。'),
     part('b', '分子量方差分析与弯曲检验',
-         MODEL_2K_CENTER + '\n\n约简模型（保留 $A, B, C, AB$）的方差分析表如下：\n\n'
+         desc_2k(res29_mw_red, '温度（$A$）、催化剂（$B$）、时间（$C$）与浓度（$D$）', '聚合物分子量') + '\n\n约简模型（保留 $A, B, C, AB$）的方差分析表如下：\n\n'
          + anova_table(res29_mw_red['anova_rows'])
          + f'\n\n**结论**：$A$、$C$、$AB$ 高度显著（$P<0.0001$）；纯二次弯曲 $F_0={f(res29_mw_red["ss_curv"]/res29_mw_red["mse"])}, P={fp(stats.f.sf(res29_mw_red["ss_curv"]/res29_mw_red["mse"],1,14))}$，失拟检验 $P={fp(stats.f.sf((res29_mw_red["ss_lof"]/11)/(res29_mw_red["ss_pe"]/3),11,3))}$，**均无显著弯曲或失拟迹象**。'),
     part('c', '分子量回归模型',
@@ -1857,9 +1913,7 @@ q31 = (
     '考虑例 6.2 中单次重复的 $2^4$ 过滤速率试验（处理组合 $(1)$ 至 $abcd$ 依次为 $45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96$）。假设我们在中心点 $(0,0,0,0)$ 处增加了 5 次试验，测得响应值为 $93, 95, 91, 89, 96$。检验该试验中的弯曲，并解释结果。'
 )
 ans31 = (
-    MODEL_2K_CENTER + f'\n\n本例 $n_F=16, \\bar y_F={f(res31["yF_mean"])}$，$n_C=5, \\bar y_C={f(res31["yC_mean"])}$，'
-    f'中心点纯误差 $SS_{{PE}}={f(res31["ss_pe"])}$，$df_{{PE}}=4$，$MS_{{PE}}={f(res31["ss_pe"]/4)}$；纯二次弯曲单自由度平方和为\n\n'
-    f'$$SS_{{\\text{{纯二次}}}} = \\frac{{16\\times 5\\times({f(res31["yF_mean"])}-{f(res31["yC_mean"])})^2}}{{16+5}} = {f(res31["ss_curv"])}.$$\n\n'
+    desc_2k(res31, '温度（$A$）、压力（$B$）、甲醛浓度（$C$）与搅拌速率（$D$）', '过滤速率（gal/h）') + f'\n\n中心点纯误差 $SS_{{PE}}={f(res31["ss_pe"])}$，$df_{{PE}}=4$，$MS_{{PE}}={f(res31["ss_pe"]/4)}$。'
     '约简模型（保留例 6.2 活跃项 $A,C,D,AC,AD$ 并检验纯二次弯曲）的方差分析表如下：\n\n'
     + anova_table(res31['anova_rows'])
     + f'\n\n**结论与解释**：纯二次弯曲检验统计量 $F_{{\\text{{弯曲}}}} = {f(res31["ss_curv"]/res31["mse"])}$（$P < 0.0001$；若仅以中心点纯误差 $MS_{{PE}}={f(res31["ss_pe"]/4)}$ 检验，则 $F_0={f(res31["ss_curv"]/(res31["ss_pe"]/4))}, P<0.0001$），**强烈拒绝 $H_0:\\sum_{{j=1}}^4 \\beta_{{jj}}=0$**，表明响应曲面存在极显著的纯二次弯曲！中心点均值 $92.8$ 远高于因子点均值 $70.0625$，说明真实过滤速率曲面在设计中心附近高度隆起，需补充轴向点构成中心复合设计（CCD）以拟合二阶响应曲面模型。'
@@ -1914,7 +1968,7 @@ ans32 = '\n\n'.join([
          effects_table(res32_raw_full) + '\n\n![习题 6.32 原始尺度效应图](../../images/ch6-32-eff-raw.png)\n\n'
          '正态概率图清晰标出四个活跃效应：**$B, AB, C, A$**（其中 $B$ 和 $AB$ 最突出），冷却器 $D$ 及其所有交互作用可忽略。'),
     part('b', '原始尺度方差分析与残差诊断',
-         MODEL_2K_UNREP + '\n\n约简模型（$A,B,C,AB$）方差分析表如下：\n\n'
+         desc_2k(res32_raw_red, '进给速度（$A$）、切削深度（$B$）、刀具角度（$C$）与冷却液（$D$）', '表面粗糙度') + '\n\n约简模型（$A,B,C,AB$）方差分析表如下：\n\n'
          + anova_table(res32_raw_red['anova_rows'])
          + '\n\n![习题 6.32 原始尺度残差诊断图](../../images/ch6-32-diag-raw.png)\n\n'
          + RESID_NOTE_NO_ORDER + ' 尽管 $R^2=97.66\\%$ 很高，但残差 vs 拟合值图呈现清晰的**弯曲/漏斗结构**（低拟合值与高拟合值处残差偏正、中间偏负，且高拟合值处残差跨度明显更宽），提示存在一定模型不充分与方差不齐，值得尝试响应变换。'),
@@ -1968,7 +2022,7 @@ ans33 = '\n\n'.join([
          effects_table(res33_raw_full) + '\n\n![习题 6.33 原始尺度效应图](../../images/ch6-33-eff-raw.png)\n\n'
          '正态概率图显示 **$A$（$+6.32125$）、$B$（$-3.00375$）和 $AB$（$-2.13875$）** 为显著效应。'),
     part('b', '原始尺度方差分析与残差诊断',
-         MODEL_2K_UNREP + '\n\n约简模型（$A,B,AB$）方差分析表如下：\n\n'
+         desc_2k(res33_raw_red, '四因子 $A,B,C,D$', '硅片电阻率') + '\n\n约简模型（$A,B,AB$）方差分析表如下：\n\n'
          + anova_table(res33_raw_red['anova_rows'])
          + '\n\n![习题 6.33 原始尺度残差诊断图](../../images/ch6-33-diag-raw.png)\n\n'
          + RESID_NOTE_NO_ORDER + ' 残差 vs 拟合值图呈现出**非常典型的向外扩张漏斗形**（拟合值在 $1.1$ 附近时残差几乎为零，拟合值达 $10.4$ 时残差跨度超过 $\\pm 1.3$），表明方差随均值显著增大，违背方差齐性假定。'),
@@ -1995,7 +2049,7 @@ q34 = (
     '续习题 6.33。假设试验者在习题 6.33 的 16 次试验之外还增加了 4 个中心点，中心点处测得的电阻率分别为 $8.15, 7.63, 8.95, 6.48$。将中心点纳入分析，你现在能得出什么结论？'
 )
 ans34 = (
-    MODEL_2K_CENTER + '\n\n分别在原始尺度 $y$ 与对数尺度 $\\ln(y)$ 下进行含中心点的方差分析与纯二次弯曲检验：\n\n'
+    desc_2k(res34_raw, '四因子 $A,B,C,D$', '硅片电阻率（原始尺度 $y$）') + '\n\n分别在原始尺度 $y$ 与对数尺度 $\\ln(y)$ 下进行含中心点的方差分析与纯二次弯曲检验：\n\n'
     f'**1. 原始尺度 $y$**：$\\bar y_F={f(res34_raw["yF_mean"])}, \\bar y_C={f(res34_raw["yC_mean"])}$，$SS_{{\\text{{纯二次}}}}={f(res34_raw["ss_curv"])}$：\n\n'
     + anova_table(res34_raw['anova_rows'])
     + f'\n\n**2. 对数尺度 $\\ln(y)$**：$\\overline{{\\ln y}}_F={f(res34_ln["yF_mean"])}, \\overline{{\\ln y}}_C={f(res34_ln["yC_mean"])}$，$SS_{{\\text{{纯二次}}}}={f(res34_ln["ss_curv"])}$：\n\n'
@@ -2071,7 +2125,7 @@ ans35 = '\n\n'.join([
     part('a', '效应识别与约简模型方差分析',
          '![习题 6.35 效应正态概率图](../../images/ch6-35-eff.png)\n\n'
          '由正态概率图及 Lenth 检验可见，主效应 **$D$（$+6.915$）、$E$（$+4.950$）、$A$（$+3.800$）、$B$（$+1.471$）**，二阶交互作用 **$AB$（$+2.809$）、$AD$（$+2.976$）、$BE$（$+3.214$）、$DE$（$+2.598$）、$AE$（$+1.116$）** 以及三阶交互作用 **$ABE$（$+1.630$）** 较为突出（其中主效应 $C=-0.1075$ 及所有涉及 $C$ 的交互作用均极小）。\n\n'
-         + MODEL_2K_UNREP + '\n\n保留上述 10 个活跃项的约简方差分析表如下：\n\n'
+         + desc_2k(res35_red, '五因子 $A,B,C,D,E$', '响应 $y$') + '\n\n保留上述 10 个活跃项的约简方差分析表如下：\n\n'
          + anova_table(res35_red['anova_rows'])
          + f'\n\n全部 10 项在 $\\alpha=0.05$ 下均显著（$P\\le 0.0156$），$MS_E={f(res35_red["mse"])}$，$R^2={res35_red["r2"]*100:.2f}\\%$。'),
     part('b', '残差诊断分析',
@@ -2119,7 +2173,7 @@ q36 = (
 ans36 = '\n\n'.join([
     part('a', '效应识别与方差分析',
          effects_table(res36_full) + '\n\n![习题 6.36 效应正态概率图](../../images/ch6-36-eff.png)\n\n'
-         + MODEL_2K_UNREP + '\n\n由正态概率图识别出显著项 $C, D, AB, CD, A, BC$（及边缘项 $AD$，并按分层原则保留主效应 $B$）。保留 $A,B,C,D,AB,AD,BC,CD$ 的约简方差分析表如下：\n\n'
+         + desc_2k(res36_red, '培养基四因子 $A,B,C,D$', '表面活性素产量') + '\n\n由正态概率图识别出显著项 $C, D, AB, CD, A, BC$（及边缘项 $AD$，并按分层原则保留主效应 $B$）。保留 $A,B,C,D,AB,AD,BC,CD$ 的约简方差分析表如下：\n\n'
          + anova_table(res36_red['anova_rows'])
          + f'\n\n在 $\\alpha=0.05$ 下，**$A, C, D, AB, BC, CD$ 高度显著**（$P\\le 0.0176$），$AD$ 呈边缘显著（$P={fp(stats.f.sf(res36_red["ss_map"]["AD"]/res36_red["mse"],1,7))}$），$B$ 主效应为零但因参与强交互 $AB$ 和 $BC$ 而按分层原则保留。'),
     part('b', '残差诊断分析',
@@ -2141,9 +2195,7 @@ q37 = (
     '续习题 6.36。习题 6.36 的试验实际上还包括 6 个中心点，中心点处的响应值为 $35, 35, 35, 36, 36, 34$。响应函数中是否存在弯曲迹象？是否需要开展补充试验？你建议下一步做什么？'
 )
 ans37 = (
-    MODEL_2K_CENTER + f'\n\n本例 $n_F=16, \\bar y_F={f(res37["yF_mean"])}$，$n_C=6, \\bar y_C={f(res37["yC_mean"])}$，'
-    f'中心点纯误差 $SS_{{PE}}={f(res37["ss_pe"])}$，$df_{{PE}}=5$，$MS_{{PE}}={f(res37["ss_pe"]/5)}$；纯二次弯曲单自由度平方和为\n\n'
-    f'$$SS_{{\\text{{纯二次}}}} = \\frac{{16\\times 6\\times({f(res37["yF_mean"])}-{f(res37["yC_mean"])})^2}}{{16+6}} = {f(res37["ss_curv"])}.$$\n\n'
+    desc_2k(res37, '培养基四因子 $A,B,C,D$', '表面活性素产量') + f'\n\n中心点纯误差 $SS_{{PE}}={f(res37["ss_pe"])}$，$df_{{PE}}=5$，$MS_{{PE}}={f(res37["ss_pe"]/5)}$。'
     '含中心点纯二次弯曲检验的约简方差分析表如下：\n\n'
     + anova_table(res37['anova_rows'])
     + f'\n\n**结论与建议**：\n'
@@ -2207,7 +2259,7 @@ q38 = (
 )
 ans38 = '\n\n'.join([
     part('a', '鱼骨磷灰石 Pb 响应方差分析',
-         MODEL_2K_REP + '\n\n' + anova_table(r38_fpb['anova_rows'])
+         desc_2k(r38_fpb, '磷灰石用量（$A$）、初始 pH（$B$）与初始铅浓度（$C$）', '鱼骨磷灰石残余铅浓度 Pb（mM）') + '\n\n' + anova_table(r38_fpb['anova_rows'])
          + '\n\n**结论**：在 $\\alpha=0.05$ 下，**全部 7 个项（$A,B,C,AB,AC,BC,ABC$）均高度显著**（$P\\le 0.0006$），其中初始铅浓度 $C$ 贡献最大（$SS_C=10.9727$），其次为 $BC, B, A, AC$。高初始铅浓度时鱼骨磷灰石未能完全去除铅（残余浓度达 $1.04\\sim 2.18\\text{ mM}$）。'),
     part('b', '鱼骨磷灰石 Pb 响应残差诊断',
          '![习题 6.38 鱼骨 Pb 残差图](../../images/ch6-38-diag-fpb.png)\n\n'
@@ -2607,7 +2659,11 @@ description: 第9版习题6.{n}的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{{dropdown}} 查看参考答案与解析
+
 {a}
+
+::::
 
 ---
 

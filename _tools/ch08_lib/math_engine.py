@@ -366,6 +366,57 @@ $$SS_Q = \frac{(\text{Contrast}_Q)^2}{N} = \frac{N}{4}\,\hat\ell_Q^2,\qquad MS_Q
 （非正交或含区组/折叠增广设计中各项采用 Type III 偏平方和）。除另有说明外，显著性水平取 $\alpha=0.05$。'''
 
 
+def desc_2kp(fit, design_desc='', response='响应值'):
+    """Build a concrete, data-substituted 5-element ANOVA narrative from fit_factorial_ols output."""
+    N = int(fit['dfm'] + fit['dfe'] + 1)
+    dfe = int(fit['dfe']); dfm = int(fit['dfm'])
+    sse = float(fit['sse']); mse = float(fit['mse']); sst = float(fit['sst']); ssm = float(fit['ssm'])
+    terms = [nm for nm in fit['names'][1:]]
+    fac_terms = [nm for nm in terms if nm not in ('区组', '弯曲（中心点）')]
+    has_blk = '区组' in terms
+    has_curv = '弯曲（中心点）' in terms
+
+    # Build concrete model equation
+    eq_parts = []
+    if has_blk:
+        eq_parts.append(r'\delta_{\text{区组}} x_{\text{区组}}')
+    for t in fac_terms[:8]:
+        vstr = ''.join(f'x_{{{ch}}}' for ch in t) if len(t) <= 3 else f'x_{{{t}}}'
+        eq_parts.append(f'\\beta_{{{t}}} {vstr}')
+    if len(fac_terms) > 8:
+        eq_parts.append(r'\cdots')
+    if has_curv:
+        eq_parts.append(r'\beta_{\text{弯曲}} I_{\text{中心}}')
+    eq_str = ' + '.join(eq_parts) if eq_parts else r'\sum \beta_Q x_Q'
+
+    d_hdr = f'（{design_desc}，$N={N}$）' if design_desc else f'（$N={N}$）'
+    hdr = (
+        f'**模型与模型假定**{d_hdr}：针对{response}，拟合包含 {", ".join(terms)} 的编码回归模型：\n\n'
+        f'$$y = \\beta_0 + {eq_str} + \\epsilon,\\qquad \\epsilon\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2),$$\n\n'
+        f'其中编码变量 $x_j\\in\\{{-1,+1\\}}$，假定试验随机化实施，误差独立、正态且方差齐同，未入选高阶交互作用（或重复纯误差）合并估计误差方差 $\\sigma^2$（$df_E={dfe}$）。'
+    )
+    hyp = (
+        f'**原假设与备择假设**（$\\alpha=0.05$）：对模型中各项 $Q\\in\\{{{", ".join(fac_terms)}\\}}$，'
+        f'检验 $H_0^{{(Q)}}:\\beta_Q=0$ 对 $H_1^{{(Q)}}:\\beta_Q\\ne 0$；'
+        f'对整体模型检验 $H_0$：全部模型系数为零，对 $H_1$：至少一个系数非零。'
+    )
+    # Extract term rows from fit['rows']
+    term_rows = [r for r in fit['rows'] if r[0] not in ('模型（Model）', '残差（误差）', '总计') and r[4] is not None]
+    top_rows = sorted(term_rows, key=lambda r: r[2], reverse=True)[:3]
+    ss_ex = '，'.join(f'$SS_{{{r[0]}}}={f(r[2])}$' for r in top_rows)
+    f_ex = '，'.join(f'$F_{{{r[0]}}}=\\frac{{{f(r[3])}}}{{{f(mse)}}}={f(r[4])}$' for r in top_rows)
+    msm = ssm / dfm if dfm > 0 else 0.0
+    f_mod = msm / mse if (dfe > 0 and mse > 0) else 0.0
+    calc = (
+        f'**平方和与检验统计量（代入本题数据计算）**：总平方和 $SS_T={f(sst)}$，模型平方和 $SS_{{\\text{{模型}}}}={f(ssm)}$（$df={dfm}$，$MS_{{\\text{{模型}}}}={f(msm)}$），'
+        f'各单自由度效应平方和 $SS_Q$ 如 {ss_ex}，\n\n'
+        f'$$SS_E=SS_T-SS_{{\\text{{模型}}}}={f(sst)}-{f(ssm)}={f(sse)},\\qquad MS_E=\\frac{{{f(sse)}}}{{{dfe}}}={f(mse)},$$\n\n'
+        f'整体检验 $F_{{\\text{{模型}}}}=\\frac{{{f(msm)}}}{{{f(mse)}}}={f(f_mod)}\\sim F_{{{dfm},{dfe}}}$；'
+        f'各单项检验统计量 $F_Q=MS_Q/MS_E\\sim F_{{1,{dfe}}}$，如 {f_ex}（完整 ANOVA 表见下）。'
+    )
+    return hdr + '\n\n' + hyp + '\n\n' + calc
+
+
 # ---------------------------------------------------------------------------
 # Plotting Engine
 # ---------------------------------------------------------------------------

@@ -40,21 +40,23 @@ description: 第9版习题3.26的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）电路响应时间的总体检验
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究电路设计类型对自动阀门响应时间（ms）的影响（$a=3$ 个水平，每组重复 $n=5$ 次，总样本量 $N=15$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,3$，$j=1,\ldots,5$），可识别约束 $\sum_{i=1}^3\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3$（各电路设计类型的总体均值相等）；$H_1$：至少两种电路设计类型的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=13.8$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^3 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=5(10.8-13.8)^2 + 5(22.2-13.8)^2 + 5(8.4-13.8)^2=543.6,$$
+$$SS_E=\sum_{i=1}^3\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^3(n_i-1)s_i^2=4\times 7.7 + 4\times 23.7 + 4\times 19.3=202.8,$$
+$$SS_T=SS_A+SS_E=543.6+202.8=746.4,$$
+$$MS_A=\frac{SS_A}{2}=\frac{543.6}{2}=271.8,\qquad MS_E=\frac{SS_E}{12}=\frac{202.8}{12}=16.9,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{271.8}{16.9}=16.0828\overset{H_0}{\sim}F_{2,12},\qquad P=P(F_{2,12}\ge 16.0828)=0.000402326.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=16.9$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -72,7 +74,7 @@ $P=0.000402326<0.01$，拒绝三均值相等。
 
 ### （b）Tukey 两两比较
 
-**估计量与区间公式**：$\widehat{\mu_i-\mu_j}=\bar y_i-\bar y_j$，$SE_{ij}=\sqrt{MS_E(1/n_i+1/n_j)}$。 Tukey–Kramer 同时区间为 $(\bar y_i-\bar y_j)\pm q_{1-\alpha,a,N-a}SE_{ij}/\sqrt2$；区间不含零则相应均值对显著，控制全部两两比较的家族错误率。
+**估计量与 Tukey HSD 计算**：$MS_E=16.9$，$df_E=12$，$q_{0.99,3,12}=5.04593$，$SE=\sqrt{MS_E(\frac{1}{5}+\frac{1}{5})}=\sqrt{16.9\times\frac{2}{5}}=2.6$，临界半宽 $\mathrm{HSD}=\frac{5.04593}{\sqrt{2}}\times2.6=9.27684$；同时区间为 $(\bar y_i-\bar y_j)\pm 9.27684$。
 
 | 均值对 | 均值差 | 99% 区间 | 显著 |
 | --- | --- | --- | --- |
@@ -109,6 +111,8 @@ $P=0.000402326<0.01$，拒绝三均值相等。
 **时序资料的限制**：原题只提供分组观测，没有实际运行时间和随机运行次序。左下图按原表组内记录顺序排列，虚线表示组界，**不是实际残差时序图**；组界附近的变化不能解释为时间效应。若要完成真正的时序诊断，须取得原始运行顺序后按该顺序重画。当前不能仅凭此图断言误差在时间上独立。单样本或配对差的拟合值为常数时，残差 vs 拟合值图也不能检验复杂均值结构。
 
 未见严重偏态或强烈异方差，样本量每组 5 个仍较少；缺少实际运行顺序，时间独立性尚不能由图验证。
+
+::::
 
 ---
 

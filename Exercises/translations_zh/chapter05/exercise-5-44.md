@@ -28,26 +28,21 @@ description: 第9版习题5.44的中文题目、数据与答案解析
 
 ## 答案与解析
 
-**模型与模型假设**：将每次完整重复作为一个区组（共 $n$ 个区组，每个区组内按随机顺序运行全部 $ab$ 个处理组合），采用随机完全区组中的两因子效应模型：
+::::{dropdown} 查看参考答案与解析
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+**模型与模型假设（区组化两因子设计）**：研究 锚钉类型（$a=3$）与 泡沫密度（$b=2$）对拔出力的影响，将 $n=2$ 次完整重复作为重复区组（$N=12$，每区组含全部 $6$ 个处理组合并区组内随机化）：
 
-其中固定效应满足 $\sum_i\tau_i=0$，$\sum_j\beta_j=0$，$\sum_i(\tau\beta)_{ij}=\sum_j(\tau\beta)_{ij}=0$；$\delta_k$ 为第 $k$ 个区组的效应（估计区组方差分量时设 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 并与误差独立），$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，且假定区组与各处理效应之间无交互作用。
+$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,3,\quad j=1,\ldots,2,\quad k=1,\ldots,2,$$
 
-**原假设与备择假设**：
-- $H_0^{(A)}:\tau_1=\cdots=\tau_a=0$ 对 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- $H_0^{(B)}:\beta_1=\cdots=\beta_b=0$ 对 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
+固定效应满足和为零约束，区组效应 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 与 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立且无区组×处理交互。
 
-**平方和、检验统计量与方差分量估计公式**：令 $C=y_{\cdots}^2/(abn)$，主效应及交互作用平方和 $SS_A,SS_B,SS_{AB}$ 与未区组化时相同，区组与误差平方和为
+**原假设与备择假设**（$\alpha=0.05$）：$H_0^{(A)}:\tau_1=\tau_2=\tau_3=0$、$H_0^{(B)}:\beta_1=\beta_2=0$、$H_0^{(AB)}:(\tau\beta)_{ij}=0$，各备择假设为至少一个对应参数非零。
 
-$$SS_{\text{区组}}=\frac{1}{ab}\sum_{k=1}^n y_{\cdot\cdot k}^2-C,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB},$$
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots}=2659$，$C=589190$，区组总和 $y_{\cdot\cdot k}=(1312, 1347)$，
 
-其中 $df_{\text{区组}}=n-1$，$df_E=(ab-1)(n-1)$。各因子及交互作用的检验统计量为 $F_Q=MS_Q/MS_E$（$Q\in\{A,B,AB\}$）。由于 $E(MS_E)=\sigma^2$、$E(MS_{\text{区组}})=\sigma^2+ab\sigma_\delta^2$，区组方差分量的矩估计（ANOVA 估计）为
-
-$$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
-
-（若 $MS_{\text{区组}}<MS_E$，无约束矩估计为负，在非负参数空间内截断为 $0$）。
+$$SS_{\text{区组}}=\frac{1}{6}\sum_{k=1}^2 y_{\cdot\cdot k}^2-C=102.083,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB}=103.417,$$
+$$MS_{\text{区组}}=\frac{102.083}{1}=102.083,\quad MS_E=\frac{103.417}{5}=20.6833,$$
+$$F_A=\frac{495.083}{20.6833}=23.9363\sim F_{2,5},\quad F_B=\frac{7450.08}{20.6833}=360.197\sim F_{1,5},\quad F_{AB}=\frac{12.5833}{20.6833}=0.60838\sim F_{2,5}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -63,6 +58,8 @@ $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
 $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}=\frac{102.083-20.6833}{6}=13.5667.$$
 
 **区组化效果评价**：引入区组后，误差均方从习题 [5.34](./exercise-5-34.md) 的 $34.25$ 显著降至 $20.6833$（降低约 $39.6107\%$），区组方差分量估计为 $13.5667$，说明区组间存在一定系统差异，区组化提高了检验灵敏度（结论仍为 $A,B$ 显著、$AB$ 不显著）。注：`Exercises/ch05.pdf` 的 5.39 首句误残留了 5.34 题的“from 28.72 to 23.12”文字，第二句才给出本题实际的 $34.25\to 20.68$。
+
+::::
 
 ---
 

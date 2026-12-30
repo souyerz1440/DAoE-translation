@@ -25,21 +25,23 @@ description: 第9版习题3.49的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **先导试验的模型、假设与误差方差估计依据**
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究电路设计类型对自动阀门响应时间（ms）的影响（$a=3$ 个水平，每组重复 $n=5$ 次，总样本量 $N=15$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,3$，$j=1,\ldots,5$），可识别约束 $\sum_{i=1}^3\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3$（各电路设计类型的总体均值相等）；$H_1$：至少两种电路设计类型的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=13.8$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^3 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=5(10.8-13.8)^2 + 5(22.2-13.8)^2 + 5(8.4-13.8)^2=543.6,$$
+$$SS_E=\sum_{i=1}^3\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^3(n_i-1)s_i^2=4\times 7.7 + 4\times 23.7 + 4\times 19.3=202.8,$$
+$$SS_T=SS_A+SS_E=543.6+202.8=746.4,$$
+$$MS_A=\frac{SS_A}{2}=\frac{543.6}{2}=271.8,\qquad MS_E=\frac{SS_E}{12}=\frac{202.8}{12}=16.9,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{271.8}{16.9}=16.0828\overset{H_0}{\sim}F_{2,12},\qquad P=P(F_{2,12}\ge 16.0828)=0.000402326.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=16.9$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -56,6 +58,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 取 $\alpha=0.05$、先导方差 $\sigma^2\approx MS_E=16.9$。仅给最大差 $D$ 时，保守配置使其余均值位于最大和最小均值的中点，因而 $\sum_i(\mu_i-\bar\mu)^2=D^2/2$，非中心参数为 $\lambda=nD^2/(2\sigma^2)$。
 
 以自由度 $(a-1,a(n-1))$ 的非中心 $F$ 分布搜索，得每电路至少 **6 次**，共 18 次。规划方差可来自历史过程、预试验或类似装置，且应做方差较大时的敏感性分析。最大均值差不能直接当成各组效应标准差输入软件。
+
+::::
 
 ---
 

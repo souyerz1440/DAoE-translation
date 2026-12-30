@@ -136,32 +136,156 @@ $$F_0=\frac{[SSE_R-SSE_F]/[\operatorname{rank}X_F-\operatorname{rank}X_R]}{SSE_F
 
 参数用最小二乘估计，检验 $H_0$：所有可估计的处理差为零；备择为至少一个不为零。误差仍须独立、正态、同方差。表中先列区组因子的顺序平方和，最后列调整后的处理平方和，使各项相加等于总平方和；它们不能全部当作偏平方和。
 '''
+CTX_CH4={
+    8:('化学剂','布卷','布料抗拉强度'),
+    9:('洗涤液','试验日','细菌生长量'),
+    12:('压头','试片','Rockwell C 硬度读数（减 40）'),
+    13:('直邮宣传册设计','地区','回应数'),
+    14:('润滑油','发动机','制动比油耗'),
+    15:('喷嘴设计','出口速度','形状因子'),
+    16:('软件成本估计算法','项目','成本估计百分误差'),
+    17:('白血病治疗方案','受试者','基因表达响应'),
+    18:('比率控制算法','时间段','平均槽电压'),
+    180:('比率控制算法','时间段','槽噪声（电压标准差）'),
+    19:('搅拌速度','熔炉','晶粒尺寸'),
+    26:('物体距离','受试者','眼睛聚焦时间'),
+    27:('配料（A～E）','原料批次','试验日期','化学反应时间'),
+    28:('装配方法（A～D）','装配次序','操作员','装配时间'),
+    40:('静置时间（A～E）','原料批次','酸浓度','催化剂浓度（α～ε）','化学过程产率'),
+    41:('装配方法（A～D）','装配次序','操作员','工作场所（α～δ）','装配时间'),
+    45:('汽油添加剂','汽车','行驶里程'),
+    47:('硬木浓度','试验日期','纸张强度'),
+    48:('催化剂类型','原料批次','反应时间'),
+}
+
+def _zero_eq(sym, m):
+    return '='.join(f'{sym}_{i}' for i in range(1, m + 1)) + '=0'
+
+def _rcbd_summary_block(a, b, ssa, ssb, sse, sst, msa, msb, mse, F0, p0, tr_name='处理', blk_name='区组', resp_name='响应值'):
+    dfa, dfb, dfe = a - 1, b - 1, (a - 1) * (b - 1)
+    return (f'**模型与假设**：研究 {a} 个{tr_name}水平与 {b} 个{blk_name}对{resp_name}的影响（$N={a*b}$），'
+            f'采用随机完全区组模型 $y_{{ij}}=\\mu+\\tau_i+\\beta_j+\\epsilon_{{ij}}$（$i=1,\\ldots,{a}$，$j=1,\\ldots,{b}$），'
+            f'$\\sum_{{i=1}}^{a}\\tau_i=\\sum_{{j=1}}^{b}\\beta_j=0$，$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$，处理与区组效应可加、无交互作用。\n\n'
+            f'**原假设与备择假设**：$H_0:{_zero_eq("\\tau", a)}$（各{tr_name}效应相等）；$H_1$：至少一个 $\\tau_i\\ne 0$。\n\n'
+            f'**平方和与检验统计量（代入本题数据计算）**：\n\n'
+            f'$$SS_T={f(sst)},\\quad SS_A={f(ssa)},\\quad SS_B={f(ssb)},\\quad SS_E=SS_T-SS_A-SS_B={f(sst)}-{f(ssa)}-{f(ssb)}={f(sse)},$$\n'
+            f'$$MS_A=\\frac{{{f(ssa)}}}{{{dfa}}}={f(msa)},\\quad MS_B=\\frac{{{f(ssb)}}}{{{dfb}}}={f(msb)},\\quad MS_E=\\frac{{{f(sse)}}}{{{dfe}}}={f(mse)},$$\n'
+            f'$$F_0=\\frac{{MS_A}}{{MS_E}}=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(F0)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}},\\qquad P={f(p0)}.$$')
+
 def anova(r):
     return tab(['来源','自由度','平方和','均方','$F$','$P$ 值'],[[row[0],int(row[1])]+['—' if v is None else f(v) for v in row[2:]] for row in r['rows']])
+
 def report(k,**kwargs):
     r=compute(k,**kwargs); RESULT[str(k)+str(kwargs)]=dict(sse=r['sse'],df=int(r['df']),mse=r['mse'])
-    prefix=LS if k in LATIN else RCBD
-    if k in GREEK and kwargs.get('greek',True):
-        context={40:r'本题 $p=5$；$\theta_i$ 为原料批次效应，$\Psi_l$ 为酸浓度效应，$\tau_j$ 为静置时间效应，$\omega_k$ 为催化剂浓度效应。误差自由度为 $(5-1)(5-3)=8$。',41:r'本题 $p=4$；$\theta_i$ 为装配次序效应，$\Psi_l$ 为操作员效应，$\tau_j$ 为装配方法效应，$\omega_k$ 为工作场所效应。误差自由度为 $(4-1)(4-3)=3$。'}
-        prefix=GLS+'\n'+context[k]+'\n'
-    if kwargs.get('oneway'):
-        prefix=r'''**模型与假设**：$y_{ij}=\mu+\tau_i+\epsilon_{ij}$，误差独立且服从 $N(0,\sigma^2)$。$H_0$：各处理均值相等；备择为至少一个不同。
-
-$$SS_A=\sum_i n_i(\bar y_i-\bar y)^2,\quad SS_E=\sum_{ij}(y_{ij}-\bar y_i)^2,\quad SS_T=SS_A+SS_E,\quad F_0=\frac{SS_A/(a-1)}{SS_E/(N-a)}.$$
-'''
-    if kwargs.get('missing') or kwargs.get('dropcol') is not None or k in [45,47,48]:prefix+='\n'+GENERAL
-    if k in [45,47,48]:
-        prefix=r'''**模型与假设**：对实际安排的处理—区组单元拟合 $y_{ij}=\mu+\tau_i+\beta_j+\epsilon_{ij}$，效应和为零，误差独立同分布为 $N(0,\sigma^2)$，处理与区组效应可加。$H_0$：各处理总体均值相等；备择为至少一个不同。取 $\alpha=0.05$。
-
-设总运行数为 $N_0=ar=bk$，处理数为 $a$，区组数为 $b$，每个区组运行 $k$ 个处理，各处理重复 $r$ 次，每对不同处理同区组出现 $\lambda$ 次。令 $C_0=G^2/N_0$，
-
-$$Q_i=T_i-\frac1k\sum_jn_{ij}B_j,\quad SS_T=\sum y_{ij}^2-C_0,\quad SS_B=\frac1k\sum_jB_j^2-C_0,$$
-$$SS_{A\mid B}=\frac{k\sum_iQ_i^2}{\lambda a},\quad SS_E=SS_T-SS_B-SS_{A\mid B},\quad F_0=\frac{SS_{A\mid B}/(a-1)}{SS_E/(N_0-a-b+1)}.$$
-
-表中区组平方和未调整处理，用于加法分解，不据此检验区组效应。处理平方和已调整区组。
-'''+GENERAL
+    y=r['y']; N_obs=len(y); G=float(y.sum()); sum_y2=float(np.sum(y**2)); C0=G*G/N_obs
+    sst=float(np.sum((y-y.mean())**2)); sse=r['sse']; dfe=int(r['df']); mse=r['mse']
     treatment=next(row for row in r['rows'] if row[0].startswith('处理'))
-    conclusion=f"$F_0={f(treatment[4])}$，$P={f(treatment[5])}$，"+('拒绝处理均值相等的原假设，有处理差异的证据。' if treatment[5]<.05 else '不拒绝处理均值相等的原假设；尚无充分证据认定处理均值不同。')
+    ssa, dfa, msa, F0, p0 = treatment[2], int(treatment[1]), treatment[3], treatment[4], treatment[5]
+    is_nonorth = bool(kwargs.get('missing')) or kwargs.get('dropcol') is not None
+    tr_transform = kwargs.get('transform')
+
+    if kwargs.get('oneway'):
+        tr_name, _, resp_name = CTX_CH4[k]
+        resp_label = f'自然对数响应 $z_{{ij}}=\\ln y_{{ij}}$（原响应：{resp_name}）' if tr_transform else resp_name
+        a = len(np.unique(r['fac'][0]))
+        ns = [int(np.sum(r['fac'][0]==i)) for i in range(a)]
+        means_g = [float(y[r['fac'][0]==i].mean()) for i in range(a)]
+        ybar = float(y.mean())
+        ssa_terms = ' + '.join(f'{ns[i]}({f(means_g[i])}-{f(ybar)})^2' for i in range(a))
+        prefix=(f'**模型与假设**：研究 {a} 种{tr_name}对{resp_label}的影响（独立组完全随机设计，$N={N_obs}$），'
+                f'采用单因子模型 $y_{{ij}}=\\mu+\\tau_i+\\epsilon_{{ij}}$（$i=1,\\ldots,{a}$），$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$。\n\n'
+                f'**原假设与备择假设**：$H_0:{_zero_eq("\\tau", a)}$（各{tr_name}总体均值相等）；$H_1$：至少一种不同。\n\n'
+                f'**平方和与检验统计量（代入本题数据计算）**：总均值 $\\bar y={f(ybar)}$，\n\n'
+                f'$$SS_A=\\sum_{{i=1}}^{a} n_i(\\bar y_i-\\bar y)^2={ssa_terms}={f(ssa)},\\qquad SS_E={f(sse)},\\qquad SS_T={f(sst)},$$\n'
+                f'$$MS_A=\\frac{{{f(ssa)}}}{{{dfa}}}={f(msa)},\\qquad MS_E=\\frac{{{f(sse)}}}{{{dfe}}}={f(mse)},\\qquad F_0=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(F0)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}}.$$')
+    elif k in [45,47,48]:
+        tr_name, blk_name, resp_name = CTX_CH4[k]
+        arr=np.array(DATA[k],float); Nmat=np.isfinite(arr).astype(float); a_b, b_b = arr.shape
+        rep_b=int(Nmat.sum(axis=1)[0]); kk_b=int(Nmat.sum(axis=0)[0]); lam_b=int((Nmat@Nmat.T)[0,1])
+        T_vec=np.nansum(arr,axis=1); B_vec=np.nansum(arr,axis=0); Q_vec=T_vec-Nmat@B_vec/kk_b
+        ssb_val=next(row[2] for row in r['rows'] if row[0]=='区组')
+        sse_red = fit(y, r['fac'][1:])[0]
+        rk_f = int(np.linalg.matrix_rank(r['X'])); rk_r = int(np.linalg.matrix_rank(matrix(r['fac'][1:], N_obs)))
+        prefix=(f'**模型与假设（BIBD）**：研究 {a_b} 种{tr_name}对{resp_name}的影响，以 {b_b} 个{blk_name}为不完全区组'
+                f'（$a={a_b},b={b_b},r={rep_b},k={kk_b},\\lambda={lam_b},N_0={N_obs}$）。对实际观测单元拟合加性模型 '
+                f'$y_{{ij}}=\\mu+\\tau_i+\\beta_j+\\epsilon_{{ij}}$（$\\sum_{{i=1}}^{{{a_b}}}\\tau_i=\\sum_{{j=1}}^{{{b_b}}}\\beta_j=0$），'
+                f'$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$。\n\n'
+                f'**原假设与备择假设**：$H_0:{_zero_eq("\\tau", a_b)}$（各{tr_name}调整均值相等）；$H_1$：至少一种不同（$\\alpha=0.05$）。\n\n'
+                f'**平方和与检验统计量（代入本题数据计算）**：总和 $G={f(G)}$，校正项 $C_0=G^2/{N_obs}={f(C0)}$，'
+                f'调整处理总和 $Q_i=T_i-\\frac{{1}}{{{kk_b}}}\\sum_j n_{{ij}}B_j$ 依次为 $({", ".join(f(v) for v in Q_vec)})$，\n\n'
+                f'$$SS_T=\\sum y_{{ij}}^2-C_0={f(sum_y2)}-{f(C0)}={f(sst)},\\qquad SS_B=\\frac{{1}}{{{kk_b}}}\\sum_{{j=1}}^{{{b_b}}} B_j^2-C_0={f(ssb_val)},$$\n'
+                f'$$SS_{{A\\mid B}}=\\frac{{{kk_b}\\sum_{{i=1}}^{{{a_b}}} Q_i^2}}{{{lam_b}\\times {a_b}}}=SSE_R-SSE_F={f(sse_red)}-{f(sse)}={f(ssa)},\\qquad SS_E=SS_T-SS_B-SS_{{A\\mid B}}={f(sse)},$$\n'
+                f'$$MS_{{A\\mid B}}=\\frac{{{f(ssa)}}}{{{dfa}}}={f(msa)},\\qquad MS_E=\\frac{{{f(sse)}}}{{{dfe}}}={f(mse)},\\qquad F_0=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(F0)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}}.$$\n\n'
+                f'（全模型设计矩阵秩 $\\operatorname{{rank}}(X_F)={rk_f}$，删去处理的简化模型秩 $\\operatorname{{rank}}(X_R)={rk_r}$；表中区组平方和未调整处理，用于加法分解，处理平方和已调整区组。）')
+    elif k in GREEK and kwargs.get('greek',True):
+        tr_name, row_name, col_name, grk_name, resp_name = CTX_CH4[k]
+        p = len(LATIN[k][1])
+        ss_r = next(row[2] for row in r['rows'] if row[0]=='行')
+        ss_c = next(row[2] for row in r['rows'] if row[0]=='列')
+        ss_g = next(row[2] for row in r['rows'] if row[0]=='希腊字母因子')
+        prefix=(f'**模型与假设（{p}×{p} 希腊—拉丁方）**：依据教材 [§4.3 格拉科–拉丁方设计](../../../Chapter%2004/translations_zh/03_4.3_The_Graeco-Latin_Square_Design_zh.md) 式（4.29），'
+                f'以{row_name}为行（$\\theta_i$）、{col_name}为列（$\\Psi_l$）、{tr_name}为拉丁字母（$\\tau_j$）、{grk_name}为希腊字母（$\\omega_k$），响应为{resp_name}（$p={p},N={p*p}$）：\n\n'
+                f'$$y_{{ijkl}}=\\mu+\\theta_i+\\tau_j+\\omega_k+\\Psi_l+\\varepsilon_{{ijkl}},\\qquad \\sum_{{i=1}}^{p}\\theta_i=\\sum_{{j=1}}^{p}\\tau_j=\\sum_{{k=1}}^{p}\\omega_k=\\sum_{{l=1}}^{p}\\Psi_l=0,$$\n\n'
+                f'假定四因子效应可加、无交互作用，$\\varepsilon_{{ijkl}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$。\n\n'
+                f'**原假设与备择假设**：对{tr_name}检验 $H_0^{{(L)}}:{_zero_eq("\\tau", p)}$ 对 $H_1^{{(L)}}$：至少一个 $\\tau_j\\ne 0$；对{grk_name}检验 $H_0^{{(G)}}:{_zero_eq("\\omega", p)}$ 对 $H_1^{{(G)}}$：至少一个 $\\omega_k\\ne 0$（行、列同理，$\\alpha=0.05$）。\n\n'
+                f'**平方和与检验统计量（代入本题数据计算）**：总和 $G={f(G)}$，校正项 $C_0={f(G)}^2/{p*p}={f(C0)}$，误差自由度 $df_E=({p}-1)({p}-3)={dfe}$，\n\n'
+                f'$$SS_T={f(sum_y2)}-{f(C0)}={f(sst)},\\quad SS_R={f(ss_r)},\\quad SS_C={f(ss_c)},\\quad SS_L={f(ssa)},\\quad SS_G={f(ss_g)},$$\n'
+                f'$$SS_E={f(sst)}-{f(ss_r)}-{f(ss_c)}-{f(ssa)}-{f(ss_g)}={f(sse)},\\qquad MS_E=\\frac{{{f(sse)}}}{{{dfe}}}={f(mse)},$$\n'
+                f'$$F_L=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(F0)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}}.$$')
+    elif k in LATIN:
+        tr_name, row_name, col_name, resp_name = CTX_CH4[k][0], CTX_CH4[k][1], CTX_CH4[k][2], CTX_CH4[k][-1]
+        p = len(LATIN[k][1])
+        if is_nonorth:
+            sse_red = fit(y, r['fac'][1:])[0]
+            rk_f = int(np.linalg.matrix_rank(r['X'])); rk_r = int(np.linalg.matrix_rank(matrix(r['fac'][1:], N_obs)))
+            prefix=(f'**模型与假设（含缺失/删列的 {p}×{p} 拉丁方精确分析）**：在保留的 $N={N_obs}$ 个真实观测上拟合加性模型 '
+                    f'$y_{{ij}}=\\mu+\\tau_{{L(i,j)}}+\\rho_i+\\kappa_j+\\epsilon_{{ij}}$（行={row_name}，列={col_name}，处理={tr_name}，响应={resp_name}），'
+                    f'$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$。\n\n'
+                    f'**原假设与备择假设**：$H_0:{_zero_eq("\\tau", p)}$（所有可估计的{tr_name}效应差为零）；$H_1$：至少一个非零（$\\alpha=0.05$）。\n\n'
+                    f'**一般回归精确检验（代入本题数据计算）**：全模型秩 $\\operatorname{{rank}}(X_F)={rk_f}$、残差平方和 $SSE_F={f(sse)}$；'
+                    f'删去处理后的简化模型秩 $\\operatorname{{rank}}(X_R)={rk_r}$、残差平方和 $SSE_R={f(sse_red)}$，故\n\n'
+                    f'$$SS_{{A\\mid R,C}}=SSE_R-SSE_F={f(sse_red)}-{f(sse)}={f(ssa)},\\qquad MS_{{A\\mid R,C}}=\\frac{{{f(ssa)}}}{{{dfa}}}={f(msa)},$$\n'
+                    f'$$MS_E=\\frac{{SSE_F}}{{{N_obs}-{rk_f}}}=\\frac{{{f(sse)}}}{{{dfe}}}={f(mse)},\\qquad F_0=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(F0)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}}.$$')
+        else:
+            ss_r = next(row[2] for row in r['rows'] if row[0]=='行')
+            ss_c = next(row[2] for row in r['rows'] if row[0]=='列')
+            prefix=(f'**模型与假设（{p}×{p} 拉丁方）**：研究 {p} 种{tr_name}对{resp_name}的影响，以{row_name}为行（$\\rho_i$）、{col_name}为列（$\\kappa_j$）构成 {p}×{p} 拉丁方（$N={p*p}$）：'
+                    f'$y_{{ij}}=\\mu+\\tau_{{L(i,j)}}+\\rho_i+\\kappa_j+\\epsilon_{{ij}}$，各组效应和为零，无交互作用，$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$。\n\n'
+                    f'**原假设与备择假设**：$H_0:{_zero_eq("\\tau", p)}$（{p} 种{tr_name}平均{resp_name}相等）；$H_1$：至少一种不同（$\\alpha=0.05$）。\n\n'
+                    f'**平方和与检验统计量（代入本题数据计算）**：总和 $G={f(G)}$，校正项 $C={f(G)}^2/{p*p}={f(C0)}$，\n\n'
+                    f'$$SS_T=\\sum y^2-C={f(sum_y2)}-{f(C0)}={f(sst)},\\quad SS_R={f(ss_r)},\\quad SS_C={f(ss_c)},\\quad SS_A={f(ssa)},$$\n'
+                    f'$$SS_E=SS_T-SS_R-SS_C-SS_A={f(sse)},\\quad MS_A=\\frac{{{f(ssa)}}}{{{dfa}}}={f(msa)},\\quad MS_E=\\frac{{{f(sse)}}}{{{dfe}}}={f(mse)},$$\n'
+                    f'$$F_0=\\frac{{MS_A}}{{MS_E}}=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(F0)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}}.$$')
+    else:
+        tr_name, blk_name, resp_name = CTX_CH4[k]
+        arr = np.array(DATA[k], dtype=float); a_r, b_r = arr.shape
+        if is_nonorth:
+            sse_red = fit(y, r['fac'][1:])[0]
+            rk_f = int(np.linalg.matrix_rank(r['X'])); rk_r = int(np.linalg.matrix_rank(matrix(r['fac'][1:], N_obs)))
+            prefix=(f'**模型与假设（含缺失值的 RCBD 精确分析）**：在保留的 $N={N_obs}$ 个真实观测上拟合加性模型 '
+                    f'$y_{{ij}}=\\mu+\\tau_i+\\beta_j+\\epsilon_{{ij}}$（{a_r} 种{tr_name} × {b_r} 个{blk_name}，响应={resp_name}），'
+                    f'$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$。\n\n'
+                    f'**原假设与备择假设**：$H_0:{_zero_eq("\\tau", a_r)}$（各{tr_name}效应相等）；$H_1$：至少一个非零（$\\alpha=0.05$）。\n\n'
+                    f'**一般回归精确检验（代入本题数据计算）**：全模型秩 $\\operatorname{{rank}}(X_F)={rk_f}$、$SSE_F={f(sse)}$；'
+                    f'删去处理的简化模型秩 $\\operatorname{{rank}}(X_R)={rk_r}$、$SSE_R={f(sse_red)}$，故\n\n'
+                    f'$$SS_{{A\\mid B}}=SSE_R-SSE_F={f(sse_red)}-{f(sse)}={f(ssa)},\\qquad MS_{{A\\mid B}}=\\frac{{{f(ssa)}}}{{{dfa}}}={f(msa)},$$\n'
+                    f'$$MS_E=\\frac{{SSE_F}}{{{N_obs}-{rk_f}}}=\\frac{{{f(sse)}}}{{{dfe}}}={f(mse)},\\qquad F_0=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(F0)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}}.$$')
+        else:
+            T_vec = arr.sum(axis=1); B_vec = arr.sum(axis=0)
+            ssb_val = next(row[2] for row in r['rows'] if row[0]=='区组')
+            msb_val = ssb_val / (b_r - 1)
+            prefix=(f'**模型与假设（RCBD）**：研究 {a_r} 种{tr_name}对{resp_name}的影响，以 {b_r} 个{blk_name}为区组（$a={a_r},b={b_r},N={N_obs}$），'
+                    f'采用随机完全区组模型 $y_{{ij}}=\\mu+\\tau_i+\\beta_j+\\epsilon_{{ij}}$（$i=1,\\ldots,{a_r}$，$j=1,\\ldots,{b_r}$），'
+                    f'$\\sum_{{i=1}}^{{{a_r}}}\\tau_i=\\sum_{{j=1}}^{{{b_r}}}\\beta_j=0$，$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$，假定{tr_name}与{blk_name}效应可加、无交互作用，且各{blk_name}内随机分配。\n\n'
+                    f'**原假设与备择假设**：$H_0:{_zero_eq("\\tau", a_r)}$（{a_r} 种{tr_name}平均{resp_name}无差异）；$H_1$：至少有一种{tr_name}效应非零（$\\alpha=0.05$）。\n\n'
+                    f'**平方和与检验统计量（代入本题数据计算）**：总和 $G={f(G)}$，校正项 $C=G^2/{N_obs}={f(C0)}$；'
+                    f'处理总和 $T_i=({", ".join(f(v) for v in T_vec)})$，区组总和 $B_j=({", ".join(f(v) for v in B_vec)})$，\n\n'
+                    f'$$SS_T=\\sum_{{i,j}} y_{{ij}}^2-C={f(sum_y2)}-{f(C0)}={f(sst)},\\qquad SS_A=\\frac{{1}}{{{b_r}}}\\sum_{{i=1}}^{{{a_r}}} T_i^2-C={f(ssa)},\\qquad SS_B=\\frac{{1}}{{{a_r}}}\\sum_{{j=1}}^{{{b_r}}} B_j^2-C={f(ssb_val)},$$\n'
+                    f'$$SS_E=SS_T-SS_A-SS_B={f(sst)}-{f(ssa)}-{f(ssb_val)}={f(sse)},$$\n'
+                    f'$$MS_A=\\frac{{{f(ssa)}}}{{{dfa}}}={f(msa)},\\qquad MS_B=\\frac{{{f(ssb_val)}}}{{{b_r-1}}}={f(msb_val)},\\qquad MS_E=\\frac{{{f(sse)}}}{{{dfe}}}={f(mse)},$$\n'
+                    f'$$F_0=\\frac{{MS_A}}{{MS_E}}=\\frac{{{f(msa)}}}{{{f(mse)}}}={f(F0)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}}.$$')
+
+    conclusion=f"$F_0={f(F0)}$，$P={f(p0)}$，"+('拒绝原假设，有充分证据表明各处理均值存在显著差异。' if p0<.05 else '不拒绝原假设，尚无充分证据认定各处理均值不同。')
     return prefix+'\n\n'+anova(r)+'\n\n'+conclusion,r
 
 def diagnostics(k,r,suffix=''):
@@ -179,9 +303,9 @@ def means(k,r):
     labels=LABELS.get(k,[str(j+1) for j in range(len(levels))])
     return tab(['处理','样本均值'],[[labels[i],f(r['y'][r['fac'][0]==i].mean())] for i in levels])
 def lsd(k,r):
-    a=len(np.unique(r['fac'][0]));b=len(r['y'])/a;L=stats.t.ppf(.975,r['df'])*np.sqrt(2*r['mse']/b)
+    a=len(np.unique(r['fac'][0]));b=int(round(len(r['y'])/a));df=int(r['df']);tcrit=stats.t.ppf(.975,df);se=np.sqrt(2*r['mse']/b);L=tcrit*se
     mu=np.array([r['y'][r['fac'][0]==i].mean() for i in range(a)])
-    return r'估计量为 $\hat\mu_i=\bar y_{i\cdot}$，$\widehat{\mu_i-\mu_j}=\bar y_i-\bar y_j$；'+f'$LSD=t_{{0.975,{int(r["df"])}}}\\sqrt{{2MS_E/b}}={f(L)}$。差值的逐对 95% 区间为估计差 $\\pm LSD$。\n\n'+means(k,r)+'\n\n'+tab(['处理对','均值差','95% 区间','LSD 判定'],[[f'{i+1} − {j+1}',f(mu[i]-mu[j]),f'[{f(mu[i]-mu[j]-L)}, {f(mu[i]-mu[j]+L)}]','显著' if abs(mu[i]-mu[j])>L else '不显著'] for i in range(a) for j in range(i+1,a)])+'\n\nFisher LSD 为逐对比较，不能将其解释为所有区间联合具有 95% 覆盖率。整体检验不显著时，不以保护性 LSD 宣布处理差异。'
+    return f'估计量为 $\\hat\\mu_i=\\bar y_{{i\\cdot}}$，$\\widehat{{\\mu_i-\\mu_j}}=\\bar y_i-\\bar y_j$；代入 $MS_E={f(r["mse"])},b={b},df_E={df},t_{{0.975,{df}}}={f(tcrit)}$，得 $SE=\\sqrt{{2\\times{f(r["mse"])}/{b}}}={f(se)}$，$\\mathrm{{LSD}}={f(tcrit)}\\times{f(se)}={f(L)}$。差值的逐对 95% 区间为 $(\\bar y_i-\\bar y_j)\\pm {f(L)}$。\n\n'+means(k,r)+'\n\n'+tab(['处理对','均值差','95% 区间','LSD 判定'],[[f'{i+1} − {j+1}',f(mu[i]-mu[j]),f'[{f(mu[i]-mu[j]-L)}, {f(mu[i]-mu[j]+L)}]','显著' if abs(mu[i]-mu[j])>L else '不显著'] for i in range(a) for j in range(i+1,a)])+'\n\nFisher LSD 为逐对比较，不能将其解释为所有区间联合具有 95% 覆盖率。整体检验不显著时，不以保护性 LSD 宣布处理差异。'
 def scaled(k,r):
     mu=np.array([r['y'][r['fac'][0]==i].mean() for i in np.unique(r['fac'][0])]);b=len(r['y'])/len(mu);s=np.sqrt(r['mse']/b)
     fig,ax=plt.subplots(figsize=(8,4));grid=np.linspace(stats.t.ppf(.001,r['df']),stats.t.ppf(.999,r['df']),400)
@@ -202,8 +326,8 @@ page(5,'区组化与随机化原则','“能区组化就区组化，不能区组
 q6='随机完全区组试验的 ANOVA 表如下。\n\n'+tab(['来源','自由度','平方和','均方','$F$'],[['处理',4,1010.56,'?',29.84],['区组','?','?',64.765,'?'],['误差',20,169.33,'?','—'],['总计',29,1503.71,'—','—']])+'\n\n**（a）** 填写空白，可给出 P 值界限。\n\n**（b）** 使用了多少个区组？\n\n**（c）** 可以得出什么结论？'
 ssb=1503.71-1010.56-169.33;mse=169.33/20
 r6={'rows':[['处理',4,1010.56,1010.56/4,(1010.56/4)/mse,stats.f.sf((1010.56/4)/mse,4,20)],['区组',5,ssb,ssb/5,(ssb/5)/mse,stats.f.sf((ssb/5)/mse,5,20)],['误差',20,169.33,mse,None,None],['总计',29,1503.71,None,None,None]]}
-page(6,'补全区组试验方差分析表',q6,part('a','补全表格',RCBD+'\n'+anova(r6))+ '\n\n'+part('b','区组数',r'$N=30$，$a=5$，所以 $b=30/5=6$，区组自由度为 5。')+'\n\n'+part('c','结论','处理检验显著，至少两个处理总体均值不同；仅凭汇总表不能确认具体处理对，也不能进行残差诊断。'), '无直接对应题；按第 9 版汇总表重新计算。')
-page(7,'将完全随机设计改按区组分析','对习题 [3.8](../chapter03/exercise-3-8.md) 的单因子完全随机试验，假定实际采用随机完全区组设计，区组平方和为 80.00。修改 ANOVA 表。\n\n原分析：处理自由度 4、平方和 987.71；误差自由度 25、平方和 186.53；总自由度 29、平方和 1174.24。',RCBD+'\n\n'+anova({'rows':[['处理',4,987.71,987.71/4,(987.71/4)/(106.53/20),stats.f.sf((987.71/4)/(106.53/20),4,20)],['区组',5,80,16,None,None],['误差',20,106.53,106.53/20,None,None],['总计',29,1174.24,None,None,None]]})+'\n\n区组数为 6，误差平方和减少 80、自由度减少 5。处理效应显著。原数据未指定各观测的区组归属，不能据此恢复残差图。')
+page(6,'补全区组试验方差分析表',q6,part('a','补全表格',_rcbd_summary_block(5,6,1010.56,ssb,169.33,1503.71,1010.56/4,ssb/5,mse,(1010.56/4)/mse,stats.f.sf((1010.56/4)/mse,4,20))+'\n\n'+anova(r6))+ '\n\n'+part('b','区组数',r'$N=30$，$a=5$，所以 $b=30/5=6$，区组自由度为 5。')+'\n\n'+part('c','结论','处理检验显著，至少两个处理总体均值不同；仅凭汇总表不能确认具体处理对，也不能进行残差诊断。'), '无直接对应题；按第 9 版汇总表重新计算。')
+page(7,'将完全随机设计改按区组分析','对习题 [3.8](../chapter03/exercise-3-8.md) 的单因子完全随机试验，假定实际采用随机完全区组设计，区组平方和为 80.00。修改 ANOVA 表。\n\n原分析：处理自由度 4、平方和 987.71；误差自由度 25、平方和 186.53；总自由度 29、平方和 1174.24。',_rcbd_summary_block(5,6,987.71,80.0,106.53,1174.24,987.71/4,16.0,106.53/20,(987.71/4)/(106.53/20),stats.f.sf((987.71/4)/(106.53/20),4,20))+'\n\n'+anova({'rows':[['处理',4,987.71,987.71/4,(987.71/4)/(106.53/20),stats.f.sf((987.71/4)/(106.53/20),4,20)],['区组',5,80,16,None,None],['误差',20,106.53,106.53/20,None,None],['总计',29,1174.24,None,None,None]]})+'\n\n区组数为 6，误差平方和减少 80、自由度减少 5。处理效应显著。原数据未指定各观测的区组归属，不能据此恢复残差图。')
 
 BACKGROUND={8:'化学家研究 4 种化学剂对某种布料抗拉强度的影响。为控制布卷差异，选取 5 卷布作为区组，每卷均以随机顺序使用全部 4 种化学剂。',9:'比较 3 种洗涤液抑制 5 加仑牛奶容器中细菌生长的效果。每天只能进行 3 次试验，以 4 个试验日为区组，每天测试全部洗涤液。',12:'硬度试验使用 4 种压头和 4 块试片，以试片为区组。数据为 Rockwell C 标度读数减去 40。',13:'公司比较 3 种直邮宣传册。对东北、西北、东南、西南 4 个地区，每种设计各寄出 5000 份，以地区为区组，记录回应数。',14:'比较 3 种润滑油对柴油卡车燃油经济性的影响，响应为发动机运行 15 分钟后的制动比油耗，以 5 台发动机为区组。',15:'《Fire Safety Journal》（第 4 卷，1981 年 8 月）研究喷嘴设计对湍流水射流稳定性和性能的影响。在出口速度 11.73、14.37、16.59、20.43、23.46、28.74 m/s 下测得形状因子，以速度为干扰因子（区组），比较 5 种喷嘴。',16:'《Communications of the ACM》（30 卷 5 期，1987 年）比较 6 种软件开发成本估计算法。对 6 个项目应用全部算法，响应为成本估计的百分误差，以项目为区组。教材第 4 行印作 COCONO-C，这里按通常名称标为 COCOMO-C。',17:'《Nature Genetics》（34 卷，2003 年，85～90 页）研究白血病治疗与基因表达。3 个组各含 10 名受试者：仅 MP、MP＋高剂量甲氨蝶呤（HDMTX）、MP＋低剂量甲氨蝶呤（LDMTX）。表中列出某基因的响应。',18:'第 3.8 节的比率控制算法试验实际按随机区组设计进行，以 6 个时间段为区组，每个时间段测试全部 4 种算法。记录平均槽电压和电压标准差（pot noise）。',19:'铝母合金生产商使用 4 台具有不同运行特性的熔炉，以熔炉为区组，研究 5、10、15、20 rpm 搅拌速度对晶粒尺寸的影响。',26:'工业工程师研究物体距眼睛的距离对聚焦时间的影响。比较 4、6、8、10 ft，以 5 名受试者为区组，每人接受全部距离条件。'}
 TITLES={8:'化学剂与布料抗拉强度',9:'洗涤液与细菌生长',12:'压头与硬度读数',13:'直邮宣传册回应数',14:'润滑油与比油耗',15:'喷嘴设计与形状因子',16:'软件成本估计算法',17:'白血病治疗与基因表达',18:'比率控制算法与槽电压',19:'搅拌速度与晶粒尺寸',26:'距离与眼睛聚焦时间'}
@@ -303,7 +427,8 @@ page(25,'随机区组中两个缺失值','习题 [4.8](./exercise-4-8.md) 中，
 
 for n,k in [(29,9),(30,12),(31,14),(32,16)]:
     a,r=report(k);arr=np.array(DATA[k]);A,B=arr.shape;msb=A*np.sum((arr.mean(axis=0)-arr.mean())**2)/(B-1);v=(msb-r['mse'])/A
-    page(n,'随机区组方差分量估计',f'对习题 [4.{k}](./exercise-4-{k}.md)，假定区组是随机抽取的，估计区组方差分量。\n\n'+raw(k),r'**混合模型**：$y_{ij}=\mu+\tau_i+B_j+\epsilon_{ij}$，$\sum_i\tau_i=0$；$B_j\overset{iid}\sim N(0,\sigma_B^2)$，$\epsilon_{ij}\overset{iid}\sim N(0,\sigma^2)$，二者独立，无处理×区组交互作用。'+ '\n\n'+r'$$E(MS_E)=\sigma^2,\quad E(MS_B)=\sigma^2+a\sigma_B^2,\quad \hat\sigma^2=MS_E,\quad \hat\sigma_B^2=\frac{MS_B-MS_E}{a}.$$'+'\n\n'+f'$MS_B={f(msb)}$，$MS_E={f(r["mse"])}$，$a={A}$，故 $\\hat\\sigma_B^2={f(v)}$。'+ ('若要求非负方差分量，可将负的矩估计截为零；这会改变估计量性质。' if v<0 else '')+'\n\n下表用于展示平方和及计算基础；处理检验为 $H_0:\\tau_i=0$，备择为至少一个非零，采用 RCBD 处理 F 检验。\n\n'+RCBD+'\n\n'+anova(r))
+    tr_name, blk_name, resp_name = CTX_CH4[k]
+    page(n,'随机区组方差分量估计',f'对习题 [4.{k}](./exercise-4-{k}.md)，假定区组是随机抽取的，估计区组方差分量。\n\n'+raw(k),f'**混合模型**：$y_{{ij}}=\\mu+\\tau_i+B_j+\\epsilon_{{ij}}$（$i=1,\\ldots,{A}$ 为{tr_name}，$j=1,\\ldots,{B}$ 为随机抽取的{blk_name}，响应为{resp_name}），$\\sum_{{i=1}}^{A}\\tau_i=0$；$B_j\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma_B^2)$，$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}{{\\sim}}N(0,\\sigma^2)$，二者独立，无处理×区组交互作用。\n\n' + f'$$E(MS_E)=\\sigma^2,\\quad E(MS_B)=\\sigma^2+{A}\\sigma_B^2,\\quad \\hat\\sigma^2=MS_E={f(r["mse"])},\\quad \\hat\\sigma_B^2=\\frac{{MS_B-MS_E}}{{{A}}}=\\frac{{{f(msb)}-{f(r["mse"])}}}{{{A}}}={f(v)}.$$\n\n' + ('若要求非负方差分量，可将负的矩估计截为零；这会改变估计量性质。\n\n' if v<0 else '') + a)
 page(33,'受试者方差分量的可识别性','对习题 [4.17](./exercise-4-17.md)，假定受试者是随机的，估计区组方差分量。\n\n'+raw(17),r'题目存在设计信息缺口：4.17 说明三个治疗组各有 10 名受试者，并未说明同一受试者接受三种治疗，也未说明 10 个匹配组。单纯“受试者随机”不能构成跨治疗区组。若每名受试者仅测一次，其随机效应与测量误差合并，$\sigma_S^2$ 与 $\sigma^2$ 无法分别识别。'+'\n\n'+r'**只有确认每列是一组匹配区组后**，才可用 $y_{ij}=\mu+\tau_i+B_j+\epsilon_{ij}$，假定 $B_j$ 与误差独立、正态，且方差分别为 $\sigma_B^2,\sigma^2$，计算 $\hat\sigma_B^2=(MS_B-MS_E)/3$。'+'\n\n'+f'作为明确附条件的演算，若强行把同列当作区组，$MS_E={f(compute(17)["mse"])}$，矩估计为 '+f((3*np.sum((np.array(DATA[17]).mean(axis=0)-np.array(DATA[17]).mean())**2)/9-compute(17)['mse'])/3)+'。这不是由现有题意可支持的区组方差结论。', '对应参考答案 4.30；补充说明其区组解释所需的配对前提。')
 
 page(35,'拉丁方固定效应的最小二乘估计',r'对 $p\times p$ 拉丁方，行效应 $\alpha_i$、列效应 $\beta_k$ 和处理效应 $\tau_j$ 均固定，求这些模型参数的最小二乘估计。',LS+'\n\n'+r'在 $\sum_i\alpha_i=\sum_k\beta_k=\sum_j\tau_j=0$ 下，因每个处理在各行各列各出现一次，正规方程为'+ '\n\n'+r'$$p^2\hat\mu=G,\quad p\hat\mu+p\hat\alpha_i=R_i,\quad p\hat\mu+p\hat\beta_k=C_k,\quad p\hat\mu+p\hat\tau_j=T_j.$$'+'\n\n'+r'故 $\hat\mu=G/p^2$，$\hat\alpha_i=R_i/p-\hat\mu$，$\hat\beta_k=C_k/p-\hat\mu$，$\hat\tau_j=T_j/p-\hat\mu$。这是点估计公式；题目无数值数据，不虚构 ANOVA 数值。')
@@ -412,7 +537,7 @@ page(57,'区组化的自由度代价','单因子有 5 个水平、3 次重复，
 ms0=37.75/18;F0=(70.88/5)/ms0;p0=stats.f.sf(F0,5,18);ms1=25.75/15;F1=(70.88/5)/ms1
 q58='物理研究生 Laura 完成一项单因子完全随机试验，ANOVA 汇总为：处理均方 14.18、误差平方和 37.75、总平方和 108.63、总自由度 23。\n\n'
 for letter,question in zip('abcdefghijk',['求处理平方和。','求处理自由度。','求误差自由度。','求误差均方。','求检验统计量。','在 0.05 水平，“不拒绝原假设”是否正确？','给出 P 值上界。','给出 P 值下界。','有多少个处理水平？','每个水平重复多少次？','假设实际采用随机完全区组设计，区组平方和为 12，重建 ANOVA 表。区组化使误差估计减少多少？']):q58+=f'**（{letter}）** {question}\n\n'
-answers=[r'$SS_A=108.63-37.75=70.88$。',r'$df_A=SS_A/MS_A\approx70.88/14.18\approx5$，差异来自均方四舍五入。',r'$df_E=23-5=18$。',f'$MS_E=37.75/18={f(ms0)}$。',RCBD.replace('RCBD','RCBD')+'\n\n本部分采用完全随机模型 $y_{ij}=\\mu+\\tau_i+\\epsilon_{ij}$，误差独立正态、同方差。$H_0$ 为各均值相等，备择为至少一个不同；$F=(SS_A/5)/(SS_E/18)$。\n\n'+anova({'rows':[['处理',5,70.88,70.88/5,F0,p0],['误差',18,37.75,ms0,None,None],['总计',23,108.63,None,None,None]]}),f'**不正确**。$P={f(p0)}<0.05$，拒绝原假设。',f'$P={f(p0)}<0.005$。',f'$P={f(p0)}>0.001$。不能将 0.001 当作上界。',r'$a=df_A+1=6$。',r'$N=24$，平衡重复数 $b=24/6=4$。',RCBD+'\n\n'+anova({'rows':[['处理',5,70.88,70.88/5,F1,stats.f.sf(F1,5,15)],['区组',3,12,4,None,None],['误差',15,25.75,ms1,None,None],['总计',23,108.63,None,None,None]]})+'\n\n'+f'区组化后误差自由度为 $18-3=15$，误差均方从 {f(ms0)} 降至 {f(ms1)}，减少 {f(ms0-ms1)}，相对减少 {f(100*(ms0-ms1)/ms0)}%。参考答案误保留 18 个误差自由度，从而高估了误差减少比例。']
+answers=[r'$SS_A=108.63-37.75=70.88$。',r'$df_A=SS_A/MS_A\approx70.88/14.18\approx5$，差异来自均方四舍五入。',r'$df_E=23-5=18$。',f'$MS_E=37.75/18={f(ms0)}$。',RCBD.replace('RCBD','RCBD')+'\n\n本部分采用完全随机模型 $y_{ij}=\\mu+\\tau_i+\\epsilon_{ij}$，误差独立正态、同方差。$H_0$ 为各均值相等，备择为至少一个不同；$F=(SS_A/5)/(SS_E/18)$。\n\n'+anova({'rows':[['处理',5,70.88,70.88/5,F0,p0],['误差',18,37.75,ms0,None,None],['总计',23,108.63,None,None,None]]}),f'**不正确**。$P={f(p0)}<0.05$，拒绝原假设。',f'$P={f(p0)}<0.005$。',f'$P={f(p0)}>0.001$。不能将 0.001 当作上界。',r'$a=df_A+1=6$。',r'$N=24$，平衡重复数 $b=24/6=4$。',_rcbd_summary_block(6,4,70.88,12.0,25.75,108.63,70.88/5,4.0,ms1,F1,stats.f.sf(F1,5,15))+'\n\n'+anova({'rows':[['处理',5,70.88,70.88/5,F1,stats.f.sf(F1,5,15)],['区组',3,12,4,None,None],['误差',15,25.75,ms1,None,None],['总计',23,108.63,None,None,None]]})+'\n\n'+f'区组化后误差自由度为 $18-3=15$，误差均方从 {f(ms0)} 降至 {f(ms1)}，减少 {f(ms0-ms1)}，相对减少 {f(100*(ms0-ms1)/ms0)}%。参考答案误保留 18 个误差自由度，从而高估了误差减少比例。']
 # Remove irrelevant RCBD block from the completely randomized part.
 answers[4]=answers[4].split('本部分采用',1)[1];answers[4]='本部分采用'+answers[4]
 page(58,'Laura 的 ANOVA 表与区组化',q58,'\n\n'.join(part(c,'计算与解释',a) for c,a in zip('abcdefghijk',answers)), '对应参考答案 4.58；更正 P 值界限、区组化后的误差自由度及方差减少比例。')
@@ -449,7 +574,11 @@ description: 第9版习题4.{n}的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{{dropdown}} 查看参考答案与解析
+
 {a}
+
+::::
 
 ---
 

@@ -3,7 +3,7 @@ import numpy as np
 from scipy import stats
 
 from .math_engine import (
-    RESULTS, MODEL_2KP, f, tab, part, anova_table,
+    RESULTS, MODEL_2KP, desc_2kp, f, tab, part, anova_table,
     defining_relation, design_resolution, roman_res, format_defining_relation,
     alias_chains, build_regular_design, tc_label, term_column,
     compute_alias_matrix, format_partial_aliases,
@@ -61,7 +61,7 @@ def build_part1(add_page):
         '从效应表与半正态概率图可见，主效应 $A$（$-12$，贡献率 $64.29\\%$）最大，其次为交互作用别名链 $AB+CD$（$6$，贡献率 $16.07\\%$）与 $AD+BC$（$-5$，贡献率 $11.16\\%$）。'
         '按层次性原则保留 $B,D$，建立暂定模型 $A,B,D,AB,AD$，将其余项（$C$ 与 $AC+BD$，共 2 个自由度）合并作为残差误差估计。\n\n'
         '**3. 方差分析与回归模型**\n\n'
-        + MODEL_2KP + '\n\n'
+        + desc_2kp(fit1, '$2_{\\mathrm{IV}}^{4-1}$ 一半分式，$I=ABCD$', '化学过程产率') + '\n\n'
         + anova_table(fit1['rows']) + '\n\n'
         f'暂定模型的编码回归方程为：\n\n{format_coded_eq(fit1)}\n\n'
         f'模型 $R^2={f(fit1["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit1["r2_adj"])}$，$\\hat\\sigma=\\sqrt{{MS_E}}={f(np.sqrt(fit1["mse"]))}$。'
@@ -102,7 +102,7 @@ def build_part1(add_page):
         '各主效应与二阶交互作用互为别名：$[A]\\to A+BC$，$[B]\\to B+AC$，$[C]\\to C+AB$。两次重复提供 $df_E=4$ 个纯误差自由度。\n\n'
         '**2. 效应估计与方差分析**\n\n'
         + _effects_table(effs2, amap2) + '\n\n'
-        + MODEL_2KP + '\n\n'
+        + desc_2kp(fit2, '两次重复 $2_{\\mathrm{III}}^{3-1}$ 分式，$I=ABC$', '响应值') + '\n\n'
         + anova_table(fit2['rows']) + '\n\n'
         f'编码回归方程为：\n\n{format_coded_eq(fit2)}\n\n'
         f'纯误差均方 $MS_E={f(fit2["mse"])}$（$\\hat\\sigma={f(np.sqrt(fit2["mse"]))}$），$R^2={f(fit2["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit2["r2_adj"])}$。\n\n'
@@ -155,7 +155,7 @@ def build_part1(add_page):
         '四个最大的效应链依次为 $[B]=33.25$、$[A]=11.25$、$[C]=10.75$ 和 $[D]=7.75$；'
         '而 $[E]=2.25$、$[BC]=-1.75$、$[BE]=1.75$ 明显较小，可合并估计误差。\n\n'
         '**3. 方差分析与结论（含别名警示）**\n\n'
-        + MODEL_2KP + '\n\n'
+        + desc_2kp(fit3, '$2_{\\mathrm{III}}^{5-2}$ 四分之一分式', '集成电路产率') + '\n\n'
         + anova_table(fit3['rows']) + '\n\n'
         f'编码回归方程为：\n\n{format_coded_eq(fit3)}\n\n（$R^2={f(fit3["r2"])}$，$MS_E={f(fit3["mse"])}$）。\n\n'
         '表面上 $A,B,C,D$ 均高度显著（$P<0.01$）。然而由于本设计分辨度仅为 $\\mathrm{III}$，且 **$D$ 与 $AB$ 交互作用互为别名**（$[D]\\to D+AB$），'
@@ -215,7 +215,7 @@ def build_part1(add_page):
         f'折叠后立刻真相大白：原先在 $[D]=7.75$ 中混杂的成分被清晰分解为 **$D={f(RESULTS["8.4"]["eff_D"])}$**（几乎为零！）与 **$AB={f(RESULTS["8.4"]["eff_AB"])}$**（高度显著！）。'
         '其余主效应为 $A=11.125, B=33.875, C=10.875$，而 $D=-0.375, E=0.375$ 及所有其他二阶交互作用均接近于零。'
         '以 $A,B,C,AB$ 及区组（标识两批试验）建立合并模型，方差分析表如下：\n\n'
-        + MODEL_2KP + '\n\n' + anova_table(fit4['rows']) + '\n\n'
+        + desc_2kp(fit4, '$2_{\\mathrm{III}}^{5-2}$ 全折叠增广设计', '集成电路产率') + '\n\n' + anova_table(fit4['rows']) + '\n\n'
         f'可见 $A,B,C,AB$ 均极显著（$P<10^{{-7}}$），模型 $R^2={f(fit4["r2"])}$，$MS_E={f(fit4["mse"])}$，与习题 6.24 完整 32 次试验的结论完全吻合。'
     )
     add_page(4, '集成电路 $2_{\\mathrm{III}}^{5-2}$ 设计的全折叠增广与去别名分析', q4, a4,
@@ -305,7 +305,7 @@ def build_part1(add_page):
         '**3. 按两区组全因子设计的合并方差分析**\n\n'
         '主分式与另半分式分别对应区组 1（$ABCD=+1$）与区组 2（$ABCD=-1$），仅四因子交互作用 $ABCD$ 与区组效应混杂，所有主效应与二、三阶交互作用均不受区组影响。'
         '对显著模型 $A,B,C,D,AB$（含区组项）进行方差分析：\n\n'
-        + MODEL_2KP + '\n\n' + anova_table(fit6['rows']) + '\n\n'
+        + desc_2kp(fit6, '两区组 $2^4$ 合并设计', '信用卡营销响应率') + '\n\n' + anova_table(fit6['rows']) + '\n\n'
         f'可见 $A,B,C,D,AB$ 全部高度显著（$P<0.01$），编码模型为\n\n{format_coded_eq(fit6)}\n\n（$R^2={f(fit6["r2"])}$，$MS_E={f(fit6["mse"])}$），与例 6.6 全因子分析结论完全一致。'
     )
     add_page(6, '信用卡营销试验追加另半分式的去别名验证', q6, a6,
@@ -349,7 +349,7 @@ def build_part1(add_page):
         f'合并后的 12 次试验设计包含 8 次主分式（区组 1）与 4 次部分折叠（区组 2）。经线性代数秩检验，包含截距、区组、4 个主效应及全部 6 个二阶交互作用的设计矩阵秩为 **{rank7}**（满秩！），'
         '这意味着在三阶及以上交互作用可忽略的假定下，**所有 4 个主效应以及包括 $AB$、$CD$ 在内的全部 6 个两因子交互作用均可无偏估计**（仅与三/四阶交互作用存在部分别名），成功分离了 $AB$ 交互作用且比全折叠节省 4 次试验。\n\n'
         '**3. 方差分析与回归模型**\n\n'
-        + MODEL_2KP + '\n\n'
+        + desc_2kp(fit7, '主分式+部分折叠 12 次试验设计', '信用卡营销响应率') + '\n\n'
         '对主效应 $A,B,C,D$、目标交互作用 $AB$ 及区组项拟合最小二乘模型（残差自由度 $df_E=5$）：\n\n'
         + anova_table(fit7['rows']) + '\n\n'
         f'编码回归方程为：\n\n{format_coded_eq(fit7)}\n\n（$R^2={f(fit7["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit7["r2_adj"])}$，$MS_E={f(fit7["mse"])}$）。\n\n'
@@ -415,7 +415,7 @@ def build_part1(add_page):
         part('b', '平均自由高度的效应估计与方差分析',
              '对全部 $48$ 个重复观测计算 15 个正交对比效应与平方和：\n\n'
              + _effects_table(effs8_mean, amap8) + '\n\n' + fig8_eff + '\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit8, '三次重复 $2_{\\mathrm{V}}^{5-1}$ 设计', '钢板弹簧平均自由高度') + '\n\n'
              '选用显著主效应 $A,B,D,E$（按层次性及对比可保留 $C$ 或仅 $A,B,D,E,BE$；此处列出 $A,B,C,D,E,BE$ 模型，$C$ 不显著 $P=0.228$）：\n\n'
              + anova_table(fit8['rows']) + '\n\n'
              f'编码回归方程为：\n\n{format_coded_eq(fit8)}\n\n（$R^2={f(fit8["r2"])}$，$MS_E={f(fit8["mse"])}$）。\n\n'
@@ -515,7 +515,7 @@ def build_part1(add_page):
         + _effects_table(effs10) + '\n\n' + fig10_eff + '\n\n'
         '半正态概率图清晰识别出四个显著效应：$B=33.875$、$A=11.125$、$C=10.875$ 与 $AB=8.125$。\n\n'
         '**3. 两种区组方案的方差分析对比**\n\n'
-        + MODEL_2KP + '\n\n'
+        + desc_2kp(fit10_de, '分两区组 $2_{\\mathrm{V}}^{5-1}$ 设计，$\\text{Block}=DE=ABC$', '集成电路产率') + '\n\n'
         '**方案一（推荐：$\\text{Block}=DE=ABC$，保留 $A,B,C,AB$）**：\n\n'
         + anova_table(fit10_de['rows']) + '\n\n'
         f'编码回归方程：\n\n{format_coded_eq(fit10_de)}\n\n（$R^2={f(fit10_de["r2"])}$，$MS_E={f(fit10_de["mse"])}$）。$A,B,C,AB$ 全部极显著（$P<10^{{-7}}$），区组项不显著（$P=0.587$）。\n\n'
@@ -558,7 +558,7 @@ def build_part1(add_page):
         '由于 $2_{\\mathrm{IV}}^{4-1}$ 设计的分辨度为 $\\mathrm{IV}$，删除不显著因子 $B$ 后，8 个试验点恰好投影为因子 $(A,C,D)$ 的一个**完整单次重复 $2^3$ 全因子设计**（8 个顶点全部覆盖一次），'
         '在此投影设计中主效应 $A,C,D$ 与交互作用 $AC,AD,CD$ 互不混杂（原 $B$ 和 $AB+CD$ 对应投影中的 $ACD$ 与 $CD$，共 2 个自由度用于估计误差）。\n\n'
         '**3. 方差分析与回归模型**\n\n'
-        + MODEL_2KP + '\n\n'
+        + desc_2kp(fit11, '$2_{\\mathrm{IV}}^{4-1}$ 主分式投影为 $(A,C,D)$ 全因子设计', '工艺开发产率') + '\n\n'
         + anova_table(fit11['rows']) + '\n\n'
         f'编码回归方程为：\n\n{format_coded_eq(fit11)}\n\n（$R^2={f(fit11["r2"])}$，$MS_E={f(fit11["mse"])}$）。'
         '在 $\\alpha=0.05$ 下，$A,C,D,AC,AD$ 全部显著（$P<0.04$），与习题 6.26 全因子分析结果一致。\n\n'
@@ -594,7 +594,7 @@ def build_part1(add_page):
         '**2. 投影为 $(A,C,D)$ 全因子设计与方差分析**\n\n'
         '与主分式相同，因子 $B$（$0.75$）和 $AB-CD$（$-0.75$）极小，舍去 $B$ 后同样投影为 $(A,C,D)$ 上的完整 $2^3$ 设计。'
         '对模型 $A,C,D,AC,AD$ 进行方差分析：\n\n'
-        + MODEL_2KP + '\n\n' + anova_table(fit12['rows']) + '\n\n'
+        + desc_2kp(fit12, '$2_{\\mathrm{IV}}^{4-1}$ 另半分式投影为 $(A,C,D)$ 全因子设计', '工艺开发产率') + '\n\n' + anova_table(fit12['rows']) + '\n\n'
         f'编码回归方程为：\n\n{format_coded_eq(fit12)}\n\n（$R^2={f(fit12["r2"])}$，$MS_E={f(fit12["mse"])}$）。\n\n'
         '**3. 与主分式（习题 8.11）的比较与结论**\n\n'
         '**不会改变定性解释**。主分式与另半分式同样识别出 $A,C,D,AC,AD$ 为重要效应（且投影后的方向完全一致：$A>0, C>0, D>0, AC<0, AD>0$）；'
@@ -627,7 +627,7 @@ def build_part1(add_page):
     a13 = (
         '**1. 投影结构与方差分析**\n\n'
         '将 $2_{\\mathrm{IV}}^{4-1}$ 投影到两因子子集 $(A,B)$ 上时，原本属于 $C,D,AC+BD,AD+BC$ 的 4 个自由度全部合并进入“纯误差”残差项。'
-        + '\n\n' + MODEL_2KP + '\n\n'
+        + '\n\n' + desc_2kp(fit13, '$2_{\\mathrm{IV}}^{4-1}$ 投影至 $(A,B)$ 子集', '过滤速率') + '\n\n'
         + anova_table(fit13['rows']) + '\n\n'
         f'编码回归方程为：\n\n{format_coded_eq(fit13)}\n\n（$R^2={f(fit13["r2"])}$，$MS_E={f(fit13["mse"])}$，$\\hat\\sigma={f(np.sqrt(fit13["mse"]))}$）。\n\n'
         '**2. 结论与方法论教训**\n\n'

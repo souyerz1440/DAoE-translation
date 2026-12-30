@@ -17,6 +17,8 @@ description: 第9版习题6.8的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **参考分布构造**：在原假设 $H_0: Q=0$ 下，因子效应估计 $\widehat{Q}$ 满足 $\widehat{Q}/\mathrm{se}(\widehat{Q}) \sim t_{16}$。因此用于比较各效应的参考分布是以 $\mathrm{se}(\widehat{Q}) = \sqrt{4MS_E/(n2^k)} = 2.24227$ 为尺度因子、自由度为 $16$ 的缩放 $t$ 分布（95% 临界界限为 $\pm t_{0.025,16}\cdot\mathrm{se}(\widehat{Q}) = \pm 4.7534$）。
 
 ![习题 6.8 缩放 t 分布效应图](../../images/ch6-8-scaled-t.png)
@@ -27,6 +29,8 @@ description: 第9版习题6.8的中文题目、数据与答案解析
 - 该图形展示能够直观、充分地识别重要因子，其结论与习题 6.5（b）的方差分析及习题 6.7 的置信区间**完全一致**。
 
 注：`Exercises/ch06.pdf` 的 6.8 误将缩放因子算作 $\sqrt{MS_E/n}=\sqrt{30.17/3}\approx 3.173$（系误用单元均值标准误替代因子效应标准误），正确的效应尺度因子应为 $\mathrm{se}(\text{Effect})=\sqrt{4MS_E/24}\approx 2.2423$，此处已更正。
+
+::::
 
 ---
 

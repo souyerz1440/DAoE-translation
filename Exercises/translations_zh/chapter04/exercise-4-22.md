@@ -17,6 +17,8 @@ description: 第9版习题4.22的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 固定效应 RCBD 中 $a=3,b=4$，非中心参数 $\Lambda=b\sum_i\tau_i^2/\sigma^2$，自由度为 $(2,6)$。定义 $\Delta=\sqrt{\sum_i\tau_i^2}/\sigma$，则 $\Lambda=4\Delta^2$，
 
 $$\beta(\Delta)=P\{F_{2,6}(4\Delta^2)\le F_{0.95;2,6}\},\qquad \mathrm{Power}=1-\beta.$$
@@ -31,6 +33,8 @@ $$\beta(\Delta)=P\{F_{2,6}(4\Delta^2)\le F_{0.95;2,6}\},\qquad \mathrm{Power}=1-
 | 2 | 0.785535 |
 
 当效应相对误差较小时，功效较低；只有 4 个区组，不能认为它能灵敏检出任意小差异。
+
+::::
 
 ---
 

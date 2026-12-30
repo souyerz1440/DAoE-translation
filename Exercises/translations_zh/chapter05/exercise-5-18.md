@@ -24,6 +24,8 @@ description: 第9版习题5.18的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **统计模型与假设**：设 $i=1,2$ 表示炉内位置，$j=1,2,3$ 表示烧制温度（800、825、850 °C），$k=1,2,3$ 表示重复，假定无交互作用的可加固定效应模型为：
 
 $$y_{ijk}=\mu+\tau_i+\beta_j+\epsilon_{ijk},\qquad \sum_{i=1}^2\tau_i=0,\quad \sum_{j=1}^3\beta_j=0,\quad \epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2).$$
@@ -52,6 +54,8 @@ $$SS_T=\sum_{i,j,k}y_{ijk}^2-C,\quad SS_A=\frac{1}{bn}\sum_{i=1}^a y_{i\cdot\cdo
 ![习题 5.18：残差对各因子水平散点图](../../images/ch5-18-factor-residuals.png)
 
 残差图中除位置 1、850 °C 的第 2 个观测（510，残差约为 $-53.44$）略偏低外，其余各点在正态概率图与拟合值散点图中均无明显异常，模型整体适合。
+
+::::
 
 ---
 

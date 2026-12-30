@@ -17,6 +17,8 @@ description: 第9版习题4.49的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 设处理—区组关联矩阵为 $N$，$T$、$B$ 是处理、区组总和向量。消去区组后的正规方程为 $C\hat\tau=Q$，其中
 
 $$C=rI-\frac1kNN^T,\quad Q=T-\frac1kNB.$$
@@ -26,6 +28,8 @@ BIBD 中 $NN^T=(r-\lambda)I+\lambda J$，并有 $r(k-1)=\lambda(a-1)$，故 $C=(
 $$SS_{A\mid B}=\hat\tau^TQ=\frac{k}{\lambda a}\sum_iQ_i^2.$$
 
 该量等于加入处理后减少的残差平方和，自由度为 $a-1$。
+
+::::
 
 ---
 

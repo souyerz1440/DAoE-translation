@@ -21,6 +21,8 @@ $$y_{ijk}=\mu+\tau_i+\beta_j+\gamma_k+(\tau\beta)_{ij}+(\beta\gamma)_{jk}+\epsil
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **模型与假设**：全部 $abc$ 次运行按完全随机化顺序实施，$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态且同方差；固定效应满足对任一下标求和为零的可识别约束。模型先验假定二阶交互作用 $(\tau\gamma)_{ik}=0$ 以及三阶交互作用 $(\tau\beta\gamma)_{ijk}=0$（对一切 $i,j,k$ 成立）。
 
 **试验误差的构造**：由于只有单次重复（$n=1$），不存在单元内纯误差平方和；但模型未包含 $AC$ 与 $ABC$ 交互项，在 $(\tau\gamma)_{ik}=(\tau\beta\gamma)_{ijk}=0$ 的假定下，$SS_{AC}$ 与 $SS_{ABC}$ 均仅反映随机误差 $\epsilon_{ijk}$。将二者合并作为**试验误差平方和**：
@@ -40,6 +42,8 @@ $$SS_E=SS_{AC}+SS_{ABC}=SS_T-SS_A-SS_B-SS_C-SS_{AB}-SS_{BC},$$
 | 总计 | $abc-1$ | $\sum_{i,j,k}y_{ijk}^2-C$ | — | — | — |
 
 注意：若实际过程中确实存在非零的 $AC$ 或 $ABC$ 交互作用，则 $E(MS_E)>\sigma^2$，会导致对 $A,B,C,AB,BC$ 的 $F$ 检验偏保守（功效下降）。
+
+::::
 
 ---
 

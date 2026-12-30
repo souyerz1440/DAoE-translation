@@ -32,21 +32,23 @@ description: 第9版习题3.29的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）分析员差异的 ANOVA
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究化学分析员对组分测定结果的影响（$a=4$ 个水平，每组重复 $n=3$ 次，总样本量 $N=12$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,4$，$j=1,\ldots,3$），可识别约束 $\sum_{i=1}^4\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4$（各化学分析员的总体均值相等）；$H_1$：至少两种化学分析员的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=84.6483$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^4 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=3(84.47-84.6483)^2 + 3(85.0533-84.6483)^2 + 3(84.7867-84.6483)^2 + 3(84.2833-84.6483)^2=1.04457,$$
+$$SS_E=\sum_{i=1}^4\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^4(n_i-1)s_i^2=2\times 0.2317 + 2\times 0.0226333 + 2\times 0.118933 + 2\times 0.0558333=0.8582,$$
+$$SS_T=SS_A+SS_E=1.04457+0.8582=1.90277,$$
+$$MS_A=\frac{SS_A}{3}=\frac{1.04457}{3}=0.348189,\qquad MS_E=\frac{SS_E}{8}=\frac{0.8582}{8}=0.107275,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{0.348189}{0.107275}=3.24576\overset{H_0}{\sim}F_{3,8},\qquad P=P(F_{3,8}\ge 3.24576)=0.0812898.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=0.107275$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -78,6 +80,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 ### （c）比较新员工的正交对比
 
 可取 $C_1=-\mu_1+3\mu_2-\mu_3-\mu_4$ 比较新员工与三名老员工平均值，再取 $C_2=\mu_1-\mu_3$、$C_3=\mu_1+\mu_3-2\mu_4$ 比较老员工。每组系数和为零、三组系数两两内积为零；等样本量下为完整正交对比组。若需要估计，使用 $\hat C_k=\sum_i c_{ki}\bar y_i$。
+
+::::
 
 ---
 

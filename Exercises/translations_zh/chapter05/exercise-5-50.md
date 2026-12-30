@@ -35,6 +35,8 @@ description: 第9版习题5.50的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）区组平方和
 
 由 $a=3,b=2,n=2$ 知每区组含 $ab=6$ 个观测，重复（区组）总和为 $y_{\cdot\cdot 1}=19,y_{\cdot\cdot 2}=23$，$y_{\cdots}=42$，故
@@ -51,26 +53,9 @@ $SS_E=SS_E^{\text{CRD}}-SS_{\text{区组}}=12.0000-1.33333=\frac{32}{3}\approx 1
 
 ### （d）交互作用在 1% 水平下的显著性判断
 
-**模型与模型假设**：将每次完整重复作为一个区组（共 $n$ 个区组，每个区组内按随机顺序运行全部 $ab$ 个处理组合），采用随机完全区组中的两因子效应模型：
+**模型与模型假设（区组化两因子设计）**：因子 $A$（$a=3$）与 因子 $B$（$b=2$）对响应值的影响，以 $n=2$ 次完整重复为区组（$N=12$）：$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk}$，固定效应和为零，$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，无区组×处理交互。
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
-
-其中固定效应满足 $\sum_i\tau_i=0$，$\sum_j\beta_j=0$，$\sum_i(\tau\beta)_{ij}=\sum_j(\tau\beta)_{ij}=0$；$\delta_k$ 为第 $k$ 个区组的效应（估计区组方差分量时设 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 并与误差独立），$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，且假定区组与各处理效应之间无交互作用。
-
-**原假设与备择假设**：
-- $H_0^{(A)}:\tau_1=\cdots=\tau_a=0$ 对 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- $H_0^{(B)}:\beta_1=\cdots=\beta_b=0$ 对 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
-
-**平方和、检验统计量与方差分量估计公式**：令 $C=y_{\cdots}^2/(abn)$，主效应及交互作用平方和 $SS_A,SS_B,SS_{AB}$ 与未区组化时相同，区组与误差平方和为
-
-$$SS_{\text{区组}}=\frac{1}{ab}\sum_{k=1}^n y_{\cdot\cdot k}^2-C,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB},$$
-
-其中 $df_{\text{区组}}=n-1$，$df_E=(ab-1)(n-1)$。各因子及交互作用的检验统计量为 $F_Q=MS_Q/MS_E$（$Q\in\{A,B,AB\}$）。由于 $E(MS_E)=\sigma^2$、$E(MS_{\text{区组}})=\sigma^2+ab\sigma_\delta^2$，区组方差分量的矩估计（ANOVA 估计）为
-
-$$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
-
-（若 $MS_{\text{区组}}<MS_E$，无约束矩估计为负，在非负参数空间内截断为 $0$）。
+**原假设与备择假设**（$\alpha=0.05$）：$H_0^{(A)}:\tau_1=\tau_2=\tau_3=0$、$H_0^{(B)}:\beta_1=\beta_2=0$、$H_0^{(AB)}:(\tau\beta)_{ij}=0$，备择均为至少一个非零；检验统计量 $F_Q=MS_Q/MS_E\sim F_{df_Q,5}$（其中 $MS_E=2.13333$）。
 
 重建后的完整区组方差分析表如下：
 
@@ -84,6 +69,8 @@ $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
 | 总计（Total） | 11 | 39 | — | — | — |
 
 **否（No）**。区组化后交互作用检验统计量 $F_{AB}=(16/3)/(32/15)=2.50$，自由度为 $(2,5)$，对应 $P=0.176777>0.01$（且 $F_{0.99;2,5}=13.2739$），在 $1\%$（甚至 $10\%$）水平下均不显著。
+
+::::
 
 ---
 

@@ -17,6 +17,8 @@ description: 第9版习题7.7的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **1. 推荐混杂方案与四区组设计**：对于分 4 个区组的 $2^5$ 设计，最优混杂原则是避免混杂任何主效应或两因子交互作用，使被混杂的 3 个效应阶数尽可能高。按教材表 7.8，选择两个三因子交互作用 $ABC$ 和 $CDE$ 作为独立生成元：
 
 $$L_1=x_1+x_2+x_3\pmod 2\quad(ABC),\qquad L_2=x_3+x_4+x_5\pmod 2\quad(CDE),$$
@@ -38,19 +40,17 @@ $$L_1=x_1+x_2+x_3\pmod 2\quad(ABC),\qquad L_2=x_3+x_4+x_5\pmod 2\quad(CDE),$$
 
 ![习题 7.7：未混杂效应正态概率图](../../images/ch7-7-normal-effects.png)
 
-**模型与模型假定**：对单次重复的 $2^k$ 因子设计，将其混杂在 $2^p$ 个大小均为 $2^{k-p}$ 的区组中（区组内随机化运行），采用区组化效应模型：
+**模型与模型假定（单次重复 $2^5$ 分 4 区组混杂设计）**：研究 A：光圈设置（小, 大）、B：曝光时间（-20%, +20%）、C：显影时间（30, 45 s）、D：掩模尺寸（小, 大）、E：刻蚀时间（14.5, 15.5 min） 对晶圆产率的影响（$N=32$，每区组大小 $8$，与区组混杂效应为 ABC、CDE、ABDE），保留 4 个未混杂活跃项 $\mathcal{M}=\{A, B, C, AB\}$，其余未混杂高阶效应合并为误差（$df_E=24$）：
 
-$$y_j=\mu+\delta_{b(j)}+\sum_{S\in\mathcal{M}}\beta_S x_{S,j}+\epsilon_j,\qquad j=1,\ldots,2^k,$$
+$$y_j=\mu+\delta_{b(j)}+\sum_{S\in\mathcal{M}}\beta_S x_{S,j}+\epsilon_j,\qquad \sum_{b=1}^{4}\delta_b=0,\quad \epsilon_j\overset{\mathrm{iid}}{\sim}N(0,\sigma^2).$$
 
-其中 $b(j)\in\{1,\ldots,2^p\}$ 为第 $j$ 次运行所属区组，$\sum_{b=1}^{2^p}\delta_b=0$，$\mathcal{M}$ 为由正态/半正态效应概率图选出的活跃效应（不含与区组混杂的 $2^p-1$ 个效应）；假定其余未入选的高阶交互作用可忽略并合并作为误差估计，且 $\epsilon_j\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态、方差齐同。
+**原假设与备择假设**（$\alpha=0.05$）：对各入选模型项 $S\in\mathcal{M}$，检验 $H_0^{(S)}:\beta_S=0$ 对 $H_1^{(S)}:\beta_S\ne 0$。
 
-**原假设与备择假设**：对每个入选模型项 $S\in\mathcal{M}$，检验 $H_0^{(S)}:\beta_S=0$ 对 $H_1^{(S)}:\beta_S\ne 0$。
+**平方和与检验统计量（代入本题数据计算）**：总平方和 $SS_T=11664$，区组平方和 $SS_{\text{区组}}=\sum_{C\in\mathcal{C}}SS_C=13.8438$（$df_{\text{区组}}=3$，$MS_{\text{区组}}=4.61458$），主要效应平方和如 $SS_{B}=9214.03$，$SS_{A}=1116.28$，$SS_{C}=750.781$，
 
-**平方和与检验统计量公式**：令 $N=2^k$，第 $b$ 个区组总和 $B_b=\sum_{b(j)=b}y_j$，各未混杂效应估计与平方和为
+$$SS_E=SS_T-SS_{\text{区组}}-\sum_{S\in\mathcal{M}}SS_S=65,\qquad MS_E=\frac{65}{24}=2.70833,$$
 
-$$\widehat{\text{Effect}}_S=\frac{\text{Contrast}_S}{2^{k-1}},\qquad SS_S=\frac{(\text{Contrast}_S)^2}{2^k},\qquad SS_{\text{区组}}=\frac{1}{2^{k-p}}\sum_{b=1}^{2^p}B_b^2-\frac{y_\cdot^2}{N}=\sum_{C\in\mathcal{C}}SS_C,$$
-
-其中 $\mathcal{C}$ 为全部 $2^p-1$ 个与区组混杂的效应集合；误差平方和 $SS_E=SS_T-SS_{\text{区组}}-\sum_{S\in\mathcal{M}}SS_S$，自由度 $df_{\text{区组}}=2^p-1$，$df_E=N-1-df_{\text{区组}}-|\mathcal{M}|$，$F_S=MS_S/MS_E\sim F_{1,df_E}$（$\alpha=0.05$）。
+各效应检验统计量 $F_S=SS_S/MS_E\sim F_{1,24}$，如 $F_{B}=\frac{9214.03}{2.70833}=3402.1$，$F_{A}=\frac{1116.28}{2.70833}=412.165$，$F_{C}=\frac{750.781}{2.70833}=277.212$（完整 ANOVA 表见下）。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -70,6 +70,8 @@ $$\widehat{\text{Effect}}_S=\frac{\text{Contrast}_S}{2^{k-1}},\qquad SS_S=\frac{
 **残差诊断说明**：残差定义为 $e=y-\hat y$。左图为残差正态 Q–Q 图，用于检验正态性与离群点；中图为按数据表记录顺序绘制的残差顺序图（**原题未提供真实随机化运行时间次序，本图以数据表记录顺序替代绘制，不能据此验证误差的时间独立性**）；右图为残差对拟合值图，用于检验方差齐性。残差 Shapiro–Wilk 统计量 $W=0.967984$，$P=0.445704$（拟合残差受线性约束而不完全独立，仅作正态性辅助参考）。
 
 残差表现平稳正常，满足模型假定。
+
+::::
 
 ---
 

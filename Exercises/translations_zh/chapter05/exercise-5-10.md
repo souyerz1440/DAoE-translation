@@ -25,6 +25,8 @@ description: 第9版习题5.10的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 **估计量与置信区间公式**：设 $\mu_{1\cdot},\mu_{2\cdot}$ 分别为进给速度 $0.20\text{ in/min}$ 与 $0.25\text{ in/min}$ 对全部 $b=4$ 个切削深度等权平均的边际总体均值。在习题 [5.9](./exercise-5-9.md) 的两因子固定效应模型下，每个进给速度水平共有 $bn=4\times 3=12$ 个独立观测，故
 
 $$\widehat{\mu_{1\cdot}-\mu_{2\cdot}}=\bar y_{1\cdot\cdot}-\bar y_{2\cdot\cdot},\qquad \widehat{SE}(\bar y_{1\cdot\cdot}-\bar y_{2\cdot\cdot})=\sqrt{\frac{2MS_E}{bn}},$$
@@ -47,6 +49,8 @@ $$\bar y_{1\cdot\cdot}-\bar y_{2\cdot\cdot}=-16,\qquad \widehat{SE}=\sqrt{\frac{
 | 0.18 | 73.3333 | 96.6667 | -23.3333 | [-32.3647, -14.302] |
 | 0.20 | 87.3333 | 100.667 | -13.3333 | [-22.3647, -4.302] |
 | 0.25 | 99.6667 | 104.333 | -4.66667 | [-13.698, 4.36466] |
+
+::::
 
 ---
 

@@ -31,26 +31,21 @@ description: 第9版习题5.39的中文题目、数据与答案解析
 
 ## 答案与解析
 
-**模型与模型假设**：将每次完整重复作为一个区组（共 $n$ 个区组，每个区组内按随机顺序运行全部 $ab$ 个处理组合），采用随机完全区组中的两因子效应模型：
+::::{dropdown} 查看参考答案与解析
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+**模型与模型假设（区组化两因子设计）**：研究 进给速度（in/min）（$a=3$）与 切削深度（in）（$b=4$）对表面光洁度的影响，将 $n=3$ 次完整重复作为重复区组（$N=36$，每区组含全部 $12$ 个处理组合并区组内随机化）：
 
-其中固定效应满足 $\sum_i\tau_i=0$，$\sum_j\beta_j=0$，$\sum_i(\tau\beta)_{ij}=\sum_j(\tau\beta)_{ij}=0$；$\delta_k$ 为第 $k$ 个区组的效应（估计区组方差分量时设 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 并与误差独立），$\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$，且假定区组与各处理效应之间无交互作用。
+$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\epsilon_{ijk},\qquad i=1,\ldots,3,\quad j=1,\ldots,4,\quad k=1,\ldots,3,$$
 
-**原假设与备择假设**：
-- $H_0^{(A)}:\tau_1=\cdots=\tau_a=0$ 对 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- $H_0^{(B)}:\beta_1=\cdots=\beta_b=0$ 对 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
+固定效应满足和为零约束，区组效应 $\delta_k\overset{\mathrm{iid}}{\sim}N(0,\sigma_\delta^2)$ 与 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立且无区组×处理交互。
 
-**平方和、检验统计量与方差分量估计公式**：令 $C=y_{\cdots}^2/(abn)$，主效应及交互作用平方和 $SS_A,SS_B,SS_{AB}$ 与未区组化时相同，区组与误差平方和为
+**原假设与备择假设**（$\alpha=0.05$）：$H_0^{(A)}:\tau_1=\tau_2=\tau_3=0$、$H_0^{(B)}:\beta_1=\beta_2=\beta_3=\beta_4=0$、$H_0^{(AB)}:(\tau\beta)_{ij}=0$，各备择假设为至少一个对应参数非零。
 
-$$SS_{\text{区组}}=\frac{1}{ab}\sum_{k=1}^n y_{\cdot\cdot k}^2-C,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB},$$
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots}=3396$，$C=320356$，区组总和 $y_{\cdot\cdot k}=(1152, 1150, 1094)$，
 
-其中 $df_{\text{区组}}=n-1$，$df_E=(ab-1)(n-1)$。各因子及交互作用的检验统计量为 $F_Q=MS_Q/MS_E$（$Q\in\{A,B,AB\}$）。由于 $E(MS_E)=\sigma^2$、$E(MS_{\text{区组}})=\sigma^2+ab\sigma_\delta^2$，区组方差分量的矩估计（ANOVA 估计）为
-
-$$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
-
-（若 $MS_{\text{区组}}<MS_E$，无约束矩估计为负，在非负参数空间内截断为 $0$）。
+$$SS_{\text{区组}}=\frac{1}{12}\sum_{k=1}^3 y_{\cdot\cdot k}^2-C=180.667,\qquad SS_E=SS_T-SS_{\text{区组}}-SS_A-SS_B-SS_{AB}=508.667,$$
+$$MS_{\text{区组}}=\frac{180.667}{2}=90.3333,\quad MS_E=\frac{508.667}{22}=23.1212,$$
+$$F_A=\frac{1580.25}{23.1212}=68.3463\sim F_{2,22},\quad F_B=\frac{708.37}{23.1212}=30.6373\sim F_{3,22},\quad F_{AB}=\frac{92.8426}{23.1212}=4.01547\sim F_{6,22}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -66,6 +61,8 @@ $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}$$
 $$\hat\sigma_\delta^2=\frac{MS_{\text{区组}}-MS_E}{ab}=\frac{90.3333-23.1212}{12}=5.60101.$$
 
 **区组化效果评价**：引入区组后，误差均方从习题 [5.9](./exercise-5-9.md) 的 $28.7222$ 降至 $23.1212$（降低约 $19.5006\%$），$MS_{\text{区组}}=90.3333$ 约为 $MS_E$ 的 $3.90695$ 倍，区组化有一定降噪作用，但对各项显著性结论无实质改变（$A,B,AB$ 依然全部显著）。
+
+::::
 
 ---
 

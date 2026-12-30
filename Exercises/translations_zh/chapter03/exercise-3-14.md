@@ -33,21 +33,23 @@ description: 第9版习题3.14的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）棉含量的 ANOVA
 
-**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+**模型与模型假设（固定效应）**：研究棉含量水平对合成纤维抗拉强度（lb）的影响（$a=5$ 个水平，每组重复 $n=5$ 次，总样本量 $N=25$），采用单因子固定效应模型 $y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$（$i=1,\ldots,5$，$j=1,\ldots,5$），可识别约束 $\sum_{i=1}^5\tau_i=0$，假定误差 $\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$ 独立、正态且同方差。
 
-**原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。
+**原假设和备择假设**：$H_0:\mu_1=\mu_2=\mu_3=\mu_4=\mu_5$（各棉含量水平的总体均值相等）；$H_1$：至少两种棉含量水平的总体均值不同。
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和与检验统计量（代入本题数据计算）**：总均值 $\bar y_{\cdot\cdot}=15.04$，代入得
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
+$$SS_A=\sum_{i=1}^5 n_i(\bar y_i-\bar y_{\cdot\cdot})^2=5(9.8-15.04)^2 + 5(15.4-15.04)^2 + 5(17.6-15.04)^2 + 5(21.6-15.04)^2 + 5(10.8-15.04)^2=475.76,$$
+$$SS_E=\sum_{i=1}^5\sum_{j=1}^{n_i}(y_{ij}-\bar y_i)^2=\sum_{i=1}^5(n_i-1)s_i^2=4\times 11.2 + 4\times 9.8 + 4\times 4.3 + 4\times 6.8 + 4\times 8.2=161.2,$$
+$$SS_T=SS_A+SS_E=475.76+161.2=636.96,$$
+$$MS_A=\frac{SS_A}{4}=\frac{475.76}{4}=118.94,\qquad MS_E=\frac{SS_E}{20}=\frac{161.2}{20}=8.06,$$
+$$F_0=\frac{MS_A}{MS_E}=\frac{118.94}{8.06}=14.7568\overset{H_0}{\sim}F_{4,20},\qquad P=P(F_{4,20}\ge 14.7568)=9.12794e-06.$$
 
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。
+**点估计**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E=8.06$。下表汇总 ANOVA Table 与各组统计量。
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -67,7 +69,7 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 
 ### （b）Fisher LSD 比较
 
-**估计量与区间公式**：$\widehat{\mu_i-\mu_j}=\bar y_i-\bar y_j$，$SE_{ij}=\sqrt{MS_E(1/n_i+1/n_j)}$。 Fisher LSD 的逐对区间为 $(\bar y_i-\bar y_j)\pm t_{1-\alpha/2,N-a}SE_{ij}$；它不是全部比较的同时置信区间。
+**估计量与 Fisher LSD 计算**：$MS_E=8.06$，$df_E=20$，$t_{0.975,20}=2.08596$，$SE=\sqrt{8.06(\frac{1}{5}+\frac{1}{5})}=1.79555$，$\mathrm{LSD}=2.08596\times1.79555=3.74545$；逐对区间为 $(\bar y_i-\bar y_j)\pm 3.74545$（非同时区间）。
 
 | 均值对 | 均值差 | 95% 区间 | 显著 |
 | --- | --- | --- | --- |
@@ -95,6 +97,8 @@ $$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\
 **时序资料的限制**：原题只提供分组观测，没有实际运行时间和随机运行次序。左下图按原表组内记录顺序排列，虚线表示组界，**不是实际残差时序图**；组界附近的变化不能解释为时间效应。若要完成真正的时序诊断，须取得原始运行顺序后按该顺序重画。当前不能仅凭此图断言误差在时间上独立。单样本或配对差的拟合值为常数时，残差 vs 拟合值图也不能检验复杂均值结构。
 
 残差 Q–Q 图及残差 vs 拟合值图未显示严重偏态或强烈漏斗形；实际运行顺序未给出，时间独立性仍需原始运行记录检验。
+
+::::
 
 ---
 

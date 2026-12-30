@@ -29,27 +29,27 @@ description: 第9版习题5.35的中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 ### （a）方差分析
 
-**模型与模型假设**：设行因子 $A$ 有 $a$ 个水平、列因子 $B$ 有 $b$ 个水平，每个处理组合重复 $n$ 次，采用两因子固定效应方差分析模型：
+**模型与模型假设**：研究行因子 $A$（按键尺寸，$a=3$ 个水平）与列因子 $B$（键盘手感，$b=2$ 个水平）对打字速度的影响，每格重复 $n=3$ 次（$N=18$），采用两因子固定效应模型：
 
-$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,a,\quad j=1,\ldots,b,\quad k=1,\ldots,n,$$
+$$y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\epsilon_{ijk},\qquad i=1,\ldots,3,\quad j=1,\ldots,2,\quad k=1,\ldots,3,$$
 
-其中 $\tau_i$、$\beta_j$ 分别为因子 $A$、$B$ 的主效应，$(\tau\beta)_{ij}$ 为两因子交互作用效应，满足可识别约束 $\sum_{i=1}^a\tau_i=0$，$\sum_{j=1}^b\beta_j=0$，$\sum_{i=1}^a(\tau\beta)_{ij}=\sum_{j=1}^b(\tau\beta)_{ij}=0$。假定全部 $abn$ 次试验按完全随机化顺序实施，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 相互独立、服从正态分布且方差齐同。
+满足和为零约束，全部 $18$ 次运行完全随机化，随机误差 $\epsilon_{ijk}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2)$ 独立、正态且方差齐同。
 
-**原假设与备择假设**：
-- 因子 $A$ 主效应：$H_0^{(A)}:\tau_1=\cdots=\tau_a=0$，备择假设 $H_1^{(A)}$：至少有一个 $\tau_i\ne 0$；
-- 因子 $B$ 主效应：$H_0^{(B)}:\beta_1=\cdots=\beta_b=0$，备择假设 $H_1^{(B)}$：至少有一个 $\beta_j\ne 0$；
-- $AB$ 交互作用：$H_0^{(AB)}$：对一切 $(i,j)$ 有 $(\tau\beta)_{ij}=0$，备择假设 $H_1^{(AB)}$：至少有一个 $(\tau\beta)_{ij}\ne 0$。
+**原假设与备择假设**（$\alpha=0.05$）：
+- 按键尺寸主效应：$H_0^{(A)}:\tau_1=\tau_2=\tau_3=0$ 对 $H_1^{(A)}$：至少一个 $\tau_i\ne 0$；
+- 键盘手感主效应：$H_0^{(B)}:\beta_1=\beta_2=0$ 对 $H_1^{(B)}$：至少一个 $\beta_j\ne 0$；
+- 按键尺寸×键盘手感 交互作用：$H_0^{(AB)}:(\tau\beta)_{ij}=0\ (\forall i,j)$ 对 $H_1^{(AB)}$：至少一个 $(\tau\beta)_{ij}\ne 0$；
 
-**平方和与检验统计量公式**：令 $C=y_{\cdots}^2/(abn)$，
+**平方和与检验统计量（代入本题数据计算）**：总和 $y_{\cdots}=660$，校正项 $C=660^2/18=24200$，
 
-$$SS_T=\sum_{i=1}^a\sum_{j=1}^b\sum_{k=1}^n y_{ijk}^2-C,\qquad SS_A=\frac{1}{bn}\sum_{i=1}^a y_{i\cdot\cdot}^2-C,\qquad SS_B=\frac{1}{an}\sum_{j=1}^b y_{\cdot j\cdot}^2-C,$$
-$$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}.$$
-
-相应均方为 $MS_A=SS_A/(a-1)$，$MS_B=SS_B/(b-1)$，$MS_{AB}=SS_{AB}/[(a-1)(b-1)]$，$MS_E=SS_E/[ab(n-1)]$；各效应检验统计量分别为 $F_A=MS_A/MS_E$、$F_B=MS_B/MS_E$、$F_{AB}=MS_{AB}/MS_E$，在各自原假设下分别服从自由度为 $(a-1,df_E)$、$(b-1,df_E)$、$((a-1)(b-1),df_E)$ 的 $F$ 分布（其中 $df_E=ab(n-1)$）。除另有说明外，显著性水平取 $\alpha=0.05$。
-
-本题 $a=3$（按键尺寸：小、中、大），$b=2$（键盘手感：偏软、清脆），$n=3$，$df_E=12$。
+$$SS_T=\sum y_{ijk}^2-C=24382-24200=182,\qquad SS_A=12.3333,\qquad SS_B=117.556,$$
+$$SS_{AB}=10.1111,\qquad SS_E=SS_T-SS_A-SS_B-SS_{AB}=182-12.3333-117.556-10.1111=42,$$
+$$MS_A=\frac{12.3333}{2}=6.16667,\quad MS_B=\frac{117.556}{1}=117.556,\quad MS_{AB}=\frac{10.1111}{2}=5.05556,\quad MS_E=\frac{42}{12}=3.5,$$
+$$F_A=\frac{6.16667}{3.5}=1.7619\sim F_{2,12},\quad F_B=\frac{117.556}{3.5}=33.5873\sim F_{1,12},\quad F_{AB}=\frac{5.05556}{3.5}=1.44444\sim F_{2,12}.$$
 
 | 来源 | 自由度 | 平方和 | 均方 | $F$ | $P$ 值 |
 | --- | --- | --- | --- | --- | --- |
@@ -76,6 +76,8 @@ $$SS_{AB}=\frac{1}{n}\sum_{i=1}^a\sum_{j=1}^b y_{ij\cdot}^2-C-SS_A-SS_B,\qquad S
 ![习题 5.35：按键尺寸与键盘手感交互作用图](../../images/ch5-35-interaction.png)
 
 取 $\alpha=0.05$，仅 **键盘手感（因子 B）** 统计显著（$F_0=33.5873$，$P=8.5337e-05$），按键尺寸主效应（$P=0.213352$）及尺寸×手感交互作用（$P=0.274103$）均不显著。**清脆（Crisp）手感**显著提高打字速度（平均 $39.2222$，而偏软手感平均为 $34.1111$）。
+
+::::
 
 ---
 

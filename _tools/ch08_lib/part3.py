@@ -4,7 +4,7 @@ import numpy as np
 from scipy import stats
 
 from .math_engine import (
-    RESULTS, MODEL_2KP, f, tab, part, anova_table,
+    RESULTS, MODEL_2KP, desc_2kp, f, tab, part, anova_table,
     defining_relation, design_resolution, roman_res, format_defining_relation,
     alias_chains, build_regular_design, tc_label, term_column,
     lenth_stats, orthogonal_effects, fit_factorial_ols, format_coded_eq,
@@ -396,7 +396,7 @@ def build_part3(add_page):
              _effects_table(effs40) + '\n\n' + fig40_eff + '\n\n'
              f'效应正态概率图一目了然地指出三个高度突出的主效应：**$E$（花生粒径，$-47.75$）、$B$（$\\mathrm{{CO_2}}$ 温度，$+19.75$）与 $A$（$\\mathrm{{CO_2}}$ 压力，$+7.50$）**，三者合计解释总平方和的 **${fit40["r2"]*100:.2f}\\%$**；其余所有主效应（$C,D$）和全部 10 个两因子交互作用均紧贴零附近直线。'),
         part('c', '显著性方差分析检验',
-             MODEL_2KP + '\n\n'
+             desc_2kp(fit40, '$2_{\\mathrm{V}}^{5-1}$ 一半分式', '花生油萃取率') + '\n\n'
              '对暂定模型 $A,B,E$（其余 12 个自由度合并为误差项）进行方差分析：\n\n'
              + anova_table(fit40['rows']) + '\n\n'
              f'三个主效应 **$A$（$P={f(fit40["p"][1])}$）、$B$（$P={f(fit40["p"][2])}$）、$E$（$P={f(fit40["p"][3])}$）全部极显著**（$P<0.0001$），$R^2={f(fit40["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit40["r2_adj"])}$，$MS_E={f(fit40["mse"])}$。'),
@@ -472,7 +472,7 @@ def build_part3(add_page):
              _effects_table(effs41_c, amap41) + '\n\n' + fig41_ec + '\n\n'
              '原始尺度下最大的三个对比链为 $[F]$（$-13.25$）、$[D]$（$-13.00$）以及 $[AD]$（含 $AD+CH+BJ?\\,$，见上表别名链，$+14.00$；注：在 $c$ 极大值 56 与 50 的强杠杆影响下，高值点主导了效应）。'),
         part('c', '原始尺度模型拟合与方差分析',
-             MODEL_2KP + '\n\n'
+             desc_2kp(fit41_c, '$2_{\\mathrm{IV}}^{8-4}$ 十六分之一分式', '烤炉格栅响应 $c$') + '\n\n'
              '对模型 $D, F, AD$（注：$[AD]=AD+CH+\\cdots$）进行方差分析：\n\n'
              + anova_table(fit41_c['rows']) + '\n\n'
              f'编码方程：\n\n{format_coded_eq(fit41_c)}\n\n（$R^2={f(fit41_c["r2"])}$，$MS_E={f(fit41_c["mse"])}$）。'),
@@ -526,7 +526,7 @@ def build_part3(add_page):
              + _effects_table(effs42, amap42) + '\n\n' + fig42_eff + '\n\n'
              '正态概率图清晰识别出显著主效应 **$A$（$+76.75$）、$B$（$+52.00$）、$C$（$-27.25$）** 及二阶交互作用链 **$AB+CE$（$+24.50$，按效应遗传归因于 $AB$）**。'),
         part('b', '方差分析与回归模型',
-             MODEL_2KP + '\n\n'
+             desc_2kp(fit42, '$2_{\\mathrm{IV}}^{6-2}$ 四分之一分式', '晶体管增益') + '\n\n'
              '对模型 $A,B,C,AB$（$df_E=11$）作方差分析：\n\n'
              + anova_table(fit42['rows']) + '\n\n'
              f'编码模型：\n\n{format_coded_eq(fit42)}\n\n（$R^2={f(fit42["r2"])}$，$R^2_{{\\text{{adj}}}}={f(fit42["r2_adj"])}$，$MS_E={f(fit42["mse"])}$，$\\hat\\sigma={f(np.sqrt(fit42["mse"]))}$）。四项均极显著（$P<10^{{-5}}$）。'),
@@ -570,7 +570,7 @@ def build_part3(add_page):
              _effects_table(effs43, amap42) + '\n\n' + fig43_eff + '\n\n'
              '效应正态概率图显示最突出的效应为 **$A$（炉温，$+53.50$）、$D$（渗碳时长，$+39.50$）、$E$（扩散碳浓度，$+29.00$）** 以及二阶交互作用链 **$AE+BC$（$+33.75$，按效应遗传归因于 $AE$）**（其次 $AD+EF$ 为 $-10.75$，可一并检验）。暂定模型取 $A,D,E,AD,AE$（或精简为 $A,D,E,AE$）。'),
         part('b', '方差分析检验',
-             MODEL_2KP + '\n\n'
+             desc_2kp(fit43, '$2_{\\mathrm{IV}}^{6-2}$ 四分之一分式', '热处理齿轮节距变化') + '\n\n'
              + anova_table(fit43['rows']) + '\n\n'
              f'编码模型：\n\n{format_coded_eq(fit43)}\n\n（$R^2={f(fit43["r2"])}$，$MS_E={f(fit43["mse"])}$）。'
              f'$A, D, E$ 与 $AE$ 交互作用均极显著（$P<0.01$），而 $AD+EF$ 不显著（$P={f(fit43["p"][4])}$），最终精简模型可仅保留 **$A, D, E, AE$**。'),
@@ -623,7 +623,7 @@ def build_part3(add_page):
         part('b', '设计分辨度', '定义字 $-ABCDE$ 长度为 $5$，故分辨度为 **$\\mathrm{V}$**（$2_{\\mathrm{V}}^{5-1}$），所有主效应与两因子交互作用互不混杂。'),
         part('c', '效应估计与较大效应识别',
              _effects_table(effs44) + '\n\n' + fig44_eff + '\n\n'
-             + MODEL_2KP + '\n\n'
+             + desc_2kp(fit44_best, '$2_{\\mathrm{V}}^{5-1}$ 另半分式，$I=-ABCDE$', '汤料包装重量标准差') + '\n\n'
              f'从效应表与半正态图看，最大的效应是 **$AD$（{f(effs44[7]["effect"])}）、$DE$（{f(effs44[14]["effect"])}）、$BC$（{f(effs44[9]["effect"])}）** 等（注意：本例总变异中没有任何极度突出的单主效应；若按 Hare 原文与层次性原则纳入 $A,C,D,AD$ 并检验，或进一步结合 $\\ln y$ 分析）：\n\n'
              + anova_table(fit44_best['rows']) + '\n\n'
              '在 $\\alpha=0.05$ 下，$A,C,D,AD$ 中各项均未达到强显著（$P>0.10$；实际上对全部 15 个效应作 Lenth 检验也无任何效应超过 ME，仅 $AD$、$AE$、$DE$、$BD$ 等相对偏大；若拟合含 $A,B,D,E,AD,BD,DE$ 的模型，则因第 11、16 号试验值偏高而呈现出潜在交互作用迹象）。'),

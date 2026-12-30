@@ -17,11 +17,15 @@ description: 第9版习题3.45的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{dropdown} 查看参考答案与解析
+
 在固定效应、独立同方差误差下，$y_{i\cdot}=\sum_j y_{ij}$，所以 $\operatorname{Var}(y_{i\cdot})=n_i\sigma^2$，不同组协方差为零。故
 
 $$\operatorname{Var}\left(\sum_i c_i y_{i\cdot}\right)=\sum_i c_i^2 n_i\sigma^2.$$
 
 注意本题是**组总和**；若使用组均值 $\bar y_i$，相应公式是 $\sigma^2\sum_i c_i^2/n_i$。随机效应模型的无条件组间方差还包含 $\sigma_\tau^2$，不能直接套用。
+
+::::
 
 ---
 

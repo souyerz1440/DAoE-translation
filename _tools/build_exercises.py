@@ -123,7 +123,11 @@ description: 第9版习题{key}的完整中文题目、数据与答案解析
 
 ## 答案与解析
 
+::::{{dropdown}} 查看参考答案与解析
+
 {answer}
+
+::::
 
 ---
 
@@ -214,60 +218,152 @@ def anova(groups):
     mse=sse/(N-a); msa=ssa/(a-1); F=msa/mse
     return dict(ns=ns,means=means,grand=grand,a=a,N=N,ssa=ssa,sse=sse,mse=mse,msa=msa,F=F,p=stats.f.sf(F,a-1,N-a))
 
+CH3_CTX = {
+    '3.10': ('脉冲电磁场（PEMF）处理方式', '骨密度损失'),
+    '3.11': ('水泥混合方法', 'Portland 水泥抗拉强度（lb/in²）'),
+    '3.14': ('棉含量水平', '合成纤维抗拉强度（lb）'),
+    '3.16': ('药物剂量', '生物活性'),
+    '3.17': ('车型', '租车天数'),
+    '3.18': ('季节', '高尔夫杆数成绩'),
+    '3.19': ('募捐方式', '人均募捐金额（美元）'),
+    '3.20': ('烧制温度', '耐火砖密度'),
+    '3.22': ('涂层类型', '显像管导电性'),
+    '3.24': ('混凝土插捣次数', '抗压强度（lb/in²）'),
+    '3.25': ('淋浴喷孔直径', '氡释放率（%）'),
+    '3.26': ('电路设计类型', '自动阀门响应时间（ms）'),
+    '3.27': ('绝缘液类型', '绝缘液失效时间（小时）'),
+    '3.28': ('电路设计类型', '数字电路噪声'),
+    '3.29': ('化学分析员', '组分测定结果'),
+    '3.30': ('电池品牌', '电池使用寿命（周）'),
+    '3.31': ('催化剂类型', '组分浓度'),
+    '3.32': ('绝缘材料类型', '失效时间（分钟）'),
+    '3.33': ('硅片清洗方法', '硅片表面粒子数'),
+    '3.34': ('原料批次', '钙含量'),
+    '3.35': ('加热炉', '热处理观测值'),
+    '3.36': ('反应器晶圆位置', '氧化层厚度均一性'),
+    '3.42': ('漂白化学品', '纸浆亮度'),
+    '3.54': ('比率控制算法', '平均槽电压（V）'),
+    '3.55': ('比率控制算法', '槽噪声（电压标准差）'),
+    '3.56': ('CNC 进给速度', '尺寸波动（标准差）'),
+    '3.58': ('射频功率', '刻蚀速率（Å/min）'),
+    '3.62': ('织布机', '织布机产量'),
+}
+
+def _eq_mu_list(a):
+    return '='.join(f'\\mu_{i}' for i in range(1, a + 1))
+
 def analysis(key, transform='raw'):
     groups=[np.array(g,dtype=float) for g in DATA[key]]
     if transform=='log': groups=[np.log(g) for g in groups]
     if transform=='sqrt': groups=[np.sqrt(g) for g in groups]
     if transform=='neglog': groups=[-np.log(g) for g in groups]
     r=anova(groups); a=r['a']; N=r['N']; df=N-a
-    txt=anova_method(key,transform)+'\n\n'+table(['来源','自由度','平方和','均方','$F$','$P$ 值'],[
+    txt=anova_method(key,transform,groups=groups,r=r)+'\n\n'+table(['来源','自由度','平方和','均方','$F$','$P$ 值'],[
         ['处理',a-1,fmt(r['ssa']),fmt(r['msa']),fmt(r['F']),fmt(r['p'])],
         ['误差',df,fmt(r['sse']),fmt(r['mse']),'—','—'],
         ['总计',N-1,fmt(r['ssa']+r['sse']),'—','—','—']])
     txt+='\n\n'+table(['组别','样本量','均值','样本标准差'],[[i+1,len(g),fmt(g.mean()),fmt(g.std(ddof=1))] for i,g in enumerate(groups)])
     return txt
 
-def anova_method(key='', transform='raw', random=None):
+def anova_method(key='', transform='raw', random=None, groups=None, r=None, custom_ctx=None):
     if random is None: random=key in ['3.34','3.35','3.36','3.37','3.40','3.41','3.42','3.43','3.62']
-    response={'raw':'原响应','log':r'$z_{ij}=\ln(y_{ij})$','sqrt':r'$z_{ij}=\sqrt{y_{ij}}$','neglog':r'$z_{ij}=-\ln(s_{ij})$'}.get(transform,'原响应')
+    factor_name, resp_name = custom_ctx if custom_ctx else CH3_CTX.get(key, ('处理', '响应值'))
+    tr_label={'raw':resp_name,'log':f'对数变换响应 $z_{{ij}}=\\ln(y_{{ij}})$（原响应：{resp_name}）','sqrt':f'平方根变换响应 $z_{{ij}}=\\sqrt{{y_{{ij}}}}$（原响应：{resp_name}）','neglog':f'负对数变换响应 $z_{{ij}}=-\\ln(s_{{ij}})$（原响应：{resp_name}）'}.get(transform,resp_name)
+    if groups is not None and r is None:
+        r = anova(groups)
+    if r is not None:
+        a = int(r['a']); N = int(r['N']); dfa = a - 1; dfe = N - a
+        ns = [int(x) for x in r['ns']]
+        balanced = (len(set(ns)) == 1)
+        n_desc = f'$a={a}$ 个水平，每组重复 $n={ns[0]}$ 次，总样本量 $N={N}$' if balanced else f'$a={a}$ 个水平，各组样本量 $n_i=({", ".join(map(str, ns))})$，总样本量 $N={N}$'
+        idx_desc = f'$i=1,\\ldots,{a}$，$j=1,\\ldots,{ns[0]}$' if balanced else f'$i=1,\\ldots,{a}$，$j=1,\\ldots,n_i$'
+        constraint = f'$\\sum_{{i=1}}^{a}\\tau_i=0$' if balanced else f'$\\sum_{{i=1}}^{a} n_i\\tau_i=0$'
+        if random:
+            model=(f'**模型与模型假设（随机效应）**：研究随机抽取的 {factor_name} 对{tr_label}的影响（{n_desc}），'
+                   f'采用单因子随机效应模型 $y_{{ij}}=\\mu+u_i+\\epsilon_{{ij}}$（{idx_desc}），'
+                   f'其中 $u_i\\overset{{\\mathrm{{iid}}}}\\sim N(0,\\sigma_\\tau^2)$、$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}\\sim N(0,\\sigma^2)$ 相互独立，不同组观测独立、同组协方差为 $\\sigma_\\tau^2$。\n\n'
+                   f'**原假设和备择假设**：$H_0:\\sigma_\\tau^2=0$（不同{factor_name}间无真实变异）；$H_1:\\sigma_\\tau^2>0$（不同{factor_name}间存在显著变异）。')
+        else:
+            model=(f'**模型与模型假设（固定效应）**：研究{factor_name}对{tr_label}的影响（{n_desc}），'
+                   f'采用单因子固定效应模型 $y_{{ij}}=\\mu_i+\\epsilon_{{ij}}=\\mu+\\tau_i+\\epsilon_{{ij}}$（{idx_desc}），'
+                   f'可识别约束 {constraint}，假定误差 $\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}\\sim N(0,\\sigma^2)$ 独立、正态且同方差。\n\n'
+                   f'**原假设和备择假设**：$H_0:{_eq_mu_list(a)}$（各{factor_name}的总体均值相等）；$H_1$：至少两种{factor_name}的总体均值不同。')
+        ybar = r['grand']
+        ssa_terms = ' + '.join(f'{ns[i]}({fmt(r["means"][i])}-{fmt(ybar)})^2' for i in range(a))
+        if groups is not None:
+            s2_list = [float(g.var(ddof=1)) for g in groups]
+            sse_terms = ' + '.join(f'{ns[i]-1}\\times {fmt(s2_list[i])}' for i in range(a))
+            sse_line = f'SS_E=\\sum_{{i=1}}^{a}\\sum_{{j=1}}^{{n_i}}(y_{{ij}}-\\bar y_i)^2=\\sum_{{i=1}}^{a}(n_i-1)s_i^2={sse_terms}={fmt(r["sse"])},'
+        else:
+            sse_line = f'SS_E=\\sum_{{i=1}}^{a}\\sum_{{j=1}}^{{n_i}}(y_{{ij}}-\\bar y_i)^2={fmt(r["sse"])},'
+        formulas=(f'\n\n**平方和与检验统计量（代入本题数据计算）**：总均值 $\\bar y_{{\\cdot\\cdot}}={fmt(ybar)}$，代入得\n\n'
+                  f'$$SS_A=\\sum_{{i=1}}^{a} n_i(\\bar y_i-\\bar y_{{\\cdot\\cdot}})^2={ssa_terms}={fmt(r["ssa"])},$$\n'
+                  f'$${sse_line}$$\n'
+                  f'$$SS_T=SS_A+SS_E={fmt(r["ssa"])}+{fmt(r["sse"])}={fmt(r["ssa"]+r["sse"])},$$\n'
+                  f'$$MS_A=\\frac{{SS_A}}{{{dfa}}}=\\frac{{{fmt(r["ssa"])}}}{{{dfa}}}={fmt(r["msa"])},\\qquad MS_E=\\frac{{SS_E}}{{{dfe}}}=\\frac{{{fmt(r["sse"])}}}{{{dfe}}}={fmt(r["mse"])},$$\n'
+                  f'$$F_0=\\frac{{MS_A}}{{MS_E}}=\\frac{{{fmt(r["msa"])}}}{{{fmt(r["mse"])}}}={fmt(r["F"])}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}},\\qquad P=P(F_{{{dfa},{dfe}}}\\ge {fmt(r["F"])})={fmt(r["p"])}.$$')
+        if random:
+            n0 = (N - sum(ni * ni for ni in ns) / N) / dfa
+            vtau = (r['msa'] - r['mse']) / n0
+            n0_str = f'n_0={ns[0]}' if balanced else f'n_0=\\frac{{{N}-\\sum n_i^2/{N}}}{{{dfa}}}={fmt(n0)}'
+            formulas += (f'\n\n**方差分量点估计**：${n0_str}$，$\\hat\\sigma^2=MS_E={fmt(r["mse"])}$，'
+                         f'$\\hat\\sigma_\\tau^2=\\frac{{MS_A-MS_E}}{{n_0}}=\\frac{{{fmt(r["msa"])}-{fmt(r["mse"])}}}{{{fmt(n0)}}}={fmt(vtau)}$'
+                         + ('（无约束矩估计为负，非负参数空间内截断为 0）。' if vtau < 0 else '。')
+                         + '表中组样本均值仅作描述，不是随机效应的 BLUP。')
+        else:
+            formulas += f'\n\n**点估计**：$\\hat\\mu_i=\\bar y_i$，$\\hat\\sigma^2=MS_E={fmt(r["mse"])}$。下表汇总 ANOVA Table 与各组统计量。'
+        return model + formulas
+
+    # Fallback when no group data is attached (e.g., symbolic model-only references)
     if random:
-        model=r'''**模型与模型假设（随机效应）**：$y_{ij}=\mu+u_i+\epsilon_{ij}$，$u_i\overset{\mathrm{iid}}\sim N(0,\sigma_\tau^2)$，$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$；随机效应与误差相互独立，抽取的水平代表目标水平总体。不同组独立，同组观测的边际协方差为 $\sigma_\tau^2$，不能把同组观测的边际独立性当作假设。
+        model=r'''**模型与模型假设（随机效应）**：$y_{ij}=\mu+u_i+\epsilon_{ij}$，$u_i\overset{\mathrm{iid}}\sim N(0,\sigma_\tau^2)$，$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$；随机效应与误差相互独立，不同组独立、同组协方差为 $\sigma_\tau^2$。
 
 **原假设和备择假设**：$H_0:\sigma_\tau^2=0$；$H_1:\sigma_\tau^2>0$。'''
     else:
-        model=r'''**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$。误差独立、正态且同方差，处理分配及抽样符合题意；不平衡设计使用实际 $n_i$。取 $\sum_i n_i\tau_i=0$ 识别参数；平衡时等价于 $\sum_i\tau_i=0$。
+        model=r'''**模型与模型假设（固定效应）**：$y_{ij}=\mu_i+\epsilon_{ij}=\mu+\tau_i+\epsilon_{ij}$，$i=1,\ldots,a$，$j=1,\ldots,n_i$；$\epsilon_{ij}\overset{\mathrm{iid}}\sim N(0,\sigma^2)$，误差独立、正态且同方差，取 $\sum_i n_i\tau_i=0$ 识别参数。
 
 **原假设和备择假设**：$H_0:\mu_1=\cdots=\mu_a$；$H_1$：至少一个总体均值不同。'''
     formulas=r'''
 
-**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$。
+**平方和公式与检验统计量**：令 $N=\sum_i n_i$，$\bar y_i=\sum_jy_{ij}/n_i$，$\bar y_{\cdot\cdot}=\sum_i\sum_jy_{ij}/N$，
 
-$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,$$
-$$SS_T=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SS_A+SS_E,$$
-$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$
-
-当 $F_0>F_{1-\alpha,a-1,N-a}$ 时拒绝 $H_0$，$P=P(F_{a-1,N-a}\ge F_0)$。本文分位数均为**下侧累积概率分位数**。
-
-**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。以下为 ANOVA Table 与计算结果。'''
-    if transform!='raw': model=f'本次分析的响应为 {response}；以下模型与平方和中的 $y$ 均代表该变换后的响应。\n\n'+model
+$$SS_A=\sum_i n_i(\bar y_i-\bar y_{\cdot\cdot})^2,\qquad SS_E=\sum_i\sum_j(y_{ij}-\bar y_i)^2,\qquad SS_T=SS_A+SS_E,$$
+$$MS_A=\frac{SS_A}{a-1},\quad MS_E=\frac{SS_E}{N-a},\quad F_0=\frac{MS_A}{MS_E}\overset{H_0}{\sim}F_{a-1,N-a}.$$'''
     if random:
-        formulas=formulas.replace(r'**点估计量**：$\hat\mu_i=\bar y_i$，$\hat\sigma^2=MS_E$；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。',r'**方差分量估计量**：$\hat\sigma^2=MS_E$，$\hat\sigma_\tau^2=(MS_A-MS_E)/n_0$，其中 $n_0=[N-\sum_i n_i^2/N]/(a-1)$，平衡时 $n_0=n$。表中组样本均值仅作描述，不是随机效应的 BLUP；各组样本方差为 $s_i^2=\sum_j(y_{ij}-\bar y_i)^2/(n_i-1)$。')
+        formulas += r'\n\n**方差分量估计量**：$\hat\sigma^2=MS_E$，$\hat\sigma_\tau^2=(MS_A-MS_E)/n_0$；表中组样本均值仅作描述，不是随机效应的 BLUP。'
     return model+formulas
 
 def summary_anova(a,n,F=None,total=None,treatment=None,error=None,error_df=None,total_df=None,random=False):
     N=a*n if n else total_df+1
     dfa=a-1; dfe=N-a
-    if total is not None and treatment is not None:
-        ssa=treatment; sse=total-treatment; mse=sse/dfe; msa=ssa/dfa; f=msa/mse
-        rows=[['处理',dfa,fmt(ssa),fmt(msa),fmt(f),fmt(stats.f.sf(f,dfa,dfe))],['误差',dfe,fmt(sse),fmt(mse),'—','—'],['总计',N-1,fmt(total),'—','—','—']]
-        note=''
+    if random:
+        head=(f'**模型与模型假设（随机效应）**：$a={a}$ 个随机抽取水平、每组 $n={n}$ 次重复（$N={N}$），'
+              f'$y_{{ij}}=\\mu+u_i+\\epsilon_{{ij}}$，$u_i\\overset{{\\mathrm{{iid}}}}\\sim N(0,\\sigma_\\tau^2)$、$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}\\sim N(0,\\sigma^2)$ 相互独立。\n\n'
+              f'**原假设和备择假设**：$H_0:\\sigma_\\tau^2=0$；$H_1:\\sigma_\\tau^2>0$。')
     else:
-        rows=[['处理',dfa,f'{fmt(F*dfa)}m',f'{fmt(F)}m',fmt(F),fmt(stats.f.sf(F,dfa,dfe))],['误差',dfe,f'{dfe}m','$m$','—','—'],['总计',N-1,f'{fmt(F*dfa+dfe)}m','—','—','—']]
-        note='原题未给原始观测或平方和，无法唯一恢复平方和的绝对数值。令 $m=MS_E>0$，下表保留其尺度，不虚构平方和。\n\n'
-    return anova_method(random=random)+'\n\n'+note+table(['来源','自由度','平方和','均方','$F$','$P$ 值'],rows)
+        head=(f'**模型与模型假设（固定效应）**：$a={a}$ 个处理水平、每组 $n={n}$ 次重复（$N={N}$），'
+              f'$y_{{ij}}=\\mu+\\tau_i+\\epsilon_{{ij}}$（$i=1,\\ldots,{a}$；$j=1,\\ldots,{n}$），$\\sum_{{i=1}}^{a}\\tau_i=0$，$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}\\sim N(0,\\sigma^2)$ 独立同方差。\n\n'
+              f'**原假设和备择假设**：$H_0:{_eq_mu_list(a)}$；$H_1$：至少一个总体均值不同。')
+    if total is not None and treatment is not None:
+        ssa=treatment; sse=total-treatment; mse=sse/dfe; msa=ssa/dfa; f=msa/mse; p=stats.f.sf(f,dfa,dfe)
+        calc=(f'\n\n**平方和与检验统计量（代入题给汇总量计算）**：已知 $SS_T={fmt(total)}$、$SS_A={fmt(ssa)}$，故\n\n'
+              f'$$SS_E=SS_T-SS_A={fmt(total)}-{fmt(ssa)}={fmt(sse)},$$\n'
+              f'$$MS_A=\\frac{{SS_A}}{{{dfa}}}=\\frac{{{fmt(ssa)}}}{{{dfa}}}={fmt(msa)},\\qquad MS_E=\\frac{{SS_E}}{{{dfe}}}=\\frac{{{fmt(sse)}}}{{{dfe}}}={fmt(mse)},$$\n'
+              f'$$F_0=\\frac{{MS_A}}{{MS_E}}=\\frac{{{fmt(msa)}}}{{{fmt(mse)}}}={fmt(f)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}},\\qquad P=P(F_{{{dfa},{dfe}}}\\ge {fmt(f)})={fmt(p)}.$$')
+        rows=[['处理',dfa,fmt(ssa),fmt(msa),fmt(f),fmt(p)],['误差',dfe,fmt(sse),fmt(mse),'—','—'],['总计',N-1,fmt(total),'—','—','—']]
+    else:
+        p=stats.f.sf(F,dfa,dfe)
+        calc=(f'\n\n**检验统计量与平方和结构**：自由度 $df_A=a-1={dfa}$，$df_E=N-a={dfe}$，$F_0=MS_A/MS_E={fmt(F)}\\overset{{H_0}}{{\\sim}}F_{{{dfa},{dfe}}}$，$P=P(F_{{{dfa},{dfe}}}\\ge {fmt(F)})={fmt(p)}$。'
+              f'原题未给原始观测或平方和，令 $m=MS_E>0$，则 $SS_E={dfe}m$、$MS_A={fmt(F)}m$、$SS_A={fmt(F*dfa)}m$、$SS_T={fmt(F*dfa+dfe)}m$。')
+        rows=[['处理',dfa,f'{fmt(F*dfa)}m',f'{fmt(F)}m',fmt(F),fmt(p)],['误差',dfe,f'{dfe}m','$m$','—','—'],['总计',N-1,f'{fmt(F*dfa+dfe)}m','—','—','—']]
+    return head+calc+'\n\n'+table(['来源','自由度','平方和','均方','$F$','$P$ 值'],rows)
 
 def planning_anova(a):
-    return anova_method()+'\n\n样本量规划尚未产生观测值，实际平方和未知，以下 ANOVA Table 仅列结构；不能把非中心参数当作已观测平方和。\n\n'+table(['来源','自由度','平方和','均方'],[['处理',str(a-1),'$SS_A$',f'$SS_A/{a-1}$'],['误差',f'${a}(n-1)$','$SS_E$',f'$SS_E/[{a}(n-1)]$'],['总计',f'${a}n-1$','$SS_T$','—']])
+    head=(f'**模型与模型假设（固定效应）**：$a={a}$ 个处理水平、每组待定重复次数 $n$（$N={a}n$），'
+          f'$y_{{ij}}=\\mu+\\tau_i+\\epsilon_{{ij}}$（$i=1,\\ldots,{a}$；$j=1,\\ldots,n$），$\\sum_{{i=1}}^{a}\\tau_i=0$，$\\epsilon_{{ij}}\\overset{{\\mathrm{{iid}}}}\\sim N(0,\\sigma^2)$。\n\n'
+          f'**原假设和备择假设**：$H_0:{_eq_mu_list(a)}$；$H_1$：至少一个总体均值不同。\n\n'
+          f'**统计量与方差分析结构**：$MS_A=SS_A/{a-1}$，$MS_E=SS_E/[{a}(n-1)]$，$F_0=MS_A/MS_E\\overset{{H_0}}{{\\sim}}F_{{{a-1},{a}(n-1)}}$。样本量规划阶段尚未观测，以下仅列结构表。')
+    return head+'\n\n'+table(['来源','自由度','平方和','均方'],[['处理',str(a-1),'$SS_A$',f'$SS_A/{a-1}$'],['误差',f'${a}(n-1)$','$SS_E$',f'$SS_E/[{a}(n-1)]$'],['总计',f'${a}n-1$','$SS_T$','—']])
 
 def plot(key,groups,tag='raw'):
     fn=f'ch{key.replace(".","-")}-{tag}.png'
@@ -373,65 +469,97 @@ def raw_table(key):
     return table(['组别／处理条件','观测值（同一行属于同一组）'], [[labels[i],'，'.join(fmt(x) for x in g)] for i,g in enumerate(DATA[key])])
 
 def pairs(key,alpha=.05,method='tukey'):
-    r=anova(DATA[key]); df=r['N']-r['a']; rows=[]
+    r=anova(DATA[key]); df=r['N']-r['a']; rows=[]; balanced=(len(set(r['ns']))==1)
     for i,j in itertools.combinations(range(r['a']),2):
         se=np.sqrt(r['mse']*(1/r['ns'][i]+1/r['ns'][j])); diff=r['means'][i]-r['means'][j]
         half=(stats.studentized_range.ppf(1-alpha,r['a'],df)/np.sqrt(2) if method=='tukey' else stats.t.ppf(1-alpha/2,df))*se
         rows.append([f'{i+1} − {j+1}',fmt(diff),f'({fmt(diff-half)}, {fmt(diff+half)})','是' if abs(diff)>half else '否'])
-    formula=r'**估计量与区间公式**：$\widehat{\mu_i-\mu_j}=\bar y_i-\bar y_j$，$SE_{ij}=\sqrt{MS_E(1/n_i+1/n_j)}$。'
-    if method=='tukey': formula+=r' Tukey–Kramer 同时区间为 $(\bar y_i-\bar y_j)\pm q_{1-\alpha,a,N-a}SE_{ij}/\sqrt2$；区间不含零则相应均值对显著，控制全部两两比较的家族错误率。'
-    else: formula+=r' Fisher LSD 的逐对区间为 $(\bar y_i-\bar y_j)\pm t_{1-\alpha/2,N-a}SE_{ij}$；它不是全部比较的同时置信区间。'
+    if method=='tukey':
+        qcrit=stats.studentized_range.ppf(1-alpha,r['a'],df)
+        if balanced:
+            n=int(r['ns'][0]); se0=np.sqrt(r['mse']*2/n); hsd=qcrit/np.sqrt(2)*se0
+            formula=(f'**估计量与 Tukey HSD 计算**：$MS_E={fmt(r["mse"])}$，$df_E={df}$，$q_{{{1-alpha:g},{r["a"]},{df}}}={fmt(qcrit)}$，'
+                     f'$SE=\\sqrt{{MS_E(\\frac{{1}}{{{n}}}+\\frac{{1}}{{{n}}})}}=\\sqrt{{{fmt(r["mse"])}\\times\\frac{{2}}{{{n}}}}}={fmt(se0)}$，'
+                     f'临界半宽 $\\mathrm{{HSD}}=\\frac{{{fmt(qcrit)}}}{{\\sqrt{{2}}}}\\times{fmt(se0)}={fmt(hsd)}$；同时区间为 $(\\bar y_i-\\bar y_j)\\pm {fmt(hsd)}$。')
+        else:
+            formula=(f'**估计量与 Tukey–Kramer 计算**：$MS_E={fmt(r["mse"])}$，$df_E={df}$，$q_{{{1-alpha:g},{r["a"]},{df}}}={fmt(qcrit)}$；'
+                     f'对每对 $(i,j)$，以 $SE_{{ij}}=\\sqrt{{{fmt(r["mse"])}(1/n_i+1/n_j)}}$ 计算同时区间 $(\\bar y_i-\\bar y_j)\\pm {fmt(qcrit)}\\,SE_{{ij}}/\\sqrt{{2}}$。')
+    else:
+        tcrit=stats.t.ppf(1-alpha/2,df)
+        if balanced:
+            n=int(r['ns'][0]); se0=np.sqrt(r['mse']*2/n); lsd=tcrit*se0
+            formula=(f'**估计量与 Fisher LSD 计算**：$MS_E={fmt(r["mse"])}$，$df_E={df}$，$t_{{{1-alpha/2:g},{df}}}={fmt(tcrit)}$，'
+                     f'$SE=\\sqrt{{{fmt(r["mse"])}(\\frac{{1}}{{{n}}}+\\frac{{1}}{{{n}}})}}={fmt(se0)}$，'
+                     f'$\\mathrm{{LSD}}={fmt(tcrit)}\\times{fmt(se0)}={fmt(lsd)}$；逐对区间为 $(\\bar y_i-\\bar y_j)\\pm {fmt(lsd)}$（非同时区间）。')
+        else:
+            formula=(f'**估计量与 Fisher LSD 计算**：$MS_E={fmt(r["mse"])}$，$df_E={df}$，$t_{{{1-alpha/2:g},{df}}}={fmt(tcrit)}$；'
+                     f'对每对 $(i,j)$，以 $SE_{{ij}}=\\sqrt{{{fmt(r["mse"])}(1/n_i+1/n_j)}}$ 计算逐对区间 $(\\bar y_i-\\bar y_j)\\pm {fmt(tcrit)}\\,SE_{{ij}}$（非同时区间）。')
     return formula+'\n\n'+table(['均值对','均值差',f'{100*(1-alpha):g}% 区间','显著'],rows)
 
 def mean_ci(key,level=.95):
-    r=anova(DATA[key]); q=stats.t.ppf((1+level)/2,r['N']-r['a'])
-    return r'**估计量与区间公式**：$\hat\mu_i=\bar y_i$，$\widehat{SE}(\bar y_i)=\sqrt{MS_E/n_i}$，区间为 $\bar y_i\pm t_{1-\alpha/2,N-a}\sqrt{MS_E/n_i}$。以下各区间均为逐个区间。'+'\n\n'+table(['组别','均值点估计','估计标准误',f'{level*100:g}% 均值置信区间（逐个区间）'],[[i+1,fmt(m),fmt(np.sqrt(r['mse']/n)),f'({fmt(m-q*np.sqrt(r["mse"]/n))}, {fmt(m+q*np.sqrt(r["mse"]/n))})'] for i,(m,n) in enumerate(zip(r['means'],r['ns']))])
+    r=anova(DATA[key]); df=r['N']-r['a']; q=stats.t.ppf((1+level)/2,df)
+    formula=(f'**估计量与逐组区间计算**：$\\hat\\mu_i=\\bar y_i$，$MS_E={fmt(r["mse"])}$，$df_E={df}$，$t_{{{(1+level)/2:g},{df}}}={fmt(q)}$，'
+             f'各组区间为 $\\bar y_i\\pm {fmt(q)}\\sqrt{{{fmt(r["mse"])}/n_i}}$（逐个区间）。')
+    return formula+'\n\n'+table(['组别','均值点估计','估计标准误',f'{level*100:g}% 均值置信区间（逐个区间）'],[[i+1,fmt(m),fmt(np.sqrt(r['mse']/n)),f'({fmt(m-q*np.sqrt(r["mse"]/n))}, {fmt(m+q*np.sqrt(r["mse"]/n))})'] for i,(m,n) in enumerate(zip(r['means'],r['ns']))])
 
 def two(key,paired=False,known=None,delta=0,alternative='two-sided',level=.95,welch=False,mode='all'):
     g1,g2=map(np.array,DATA[key]); n1=len(g1); n2=len(g2); diff=g1.mean()-g2.mean()
+    v1_raw=g1.var(ddof=1); v2_raw=g2.var(ddof=1)
     if paired:
-        d=g1-g2; se=d.std(ddof=1)/np.sqrt(n1); df=n1-1
+        d=g1-g2; sd=d.std(ddof=1); se=sd/np.sqrt(n1); df=n1-1
+        calc_str=(f'$n={n1}$ 对配对差 $d_i=y_{{i1}}-y_{{i2}}$ 的均值 $\\bar d={fmt(diff)}$、标准差 $s_d={fmt(sd)}$，'
+                  f'$SE=\\frac{{s_d}}{{\\sqrt{{n}}}}=\\frac{{{fmt(sd)}}}{{\\sqrt{{{n1}}}}}={fmt(se)}$，自由度 $\\nu={n1}-1={int(df)}$。')
     elif known:
         se=np.sqrt(known[0]**2/n1+known[1]**2/n2); df=np.inf
+        calc_str=(f'$n_1={n1},n_2={n2}$，$\\bar y_1={fmt(g1.mean())},\\bar y_2={fmt(g2.mean())}$，$\\hat\\Delta=\\bar y_1-\\bar y_2={fmt(diff)}$；'
+                  f'$SE=\\sqrt{{\\frac{{{fmt(known[0])}^2}}{{{n1}}}+\\frac{{{fmt(known[1])}^2}}{{{n2}}}}}={fmt(se)}$（使用标准正态分布）。')
     elif welch:
-        v1=g1.var(ddof=1)/n1; v2=g2.var(ddof=1)/n2; se=np.sqrt(v1+v2); df=(v1+v2)**2/(v1**2/(n1-1)+v2**2/(n2-1))
+        v1=v1_raw/n1; v2=v2_raw/n2; se=np.sqrt(v1+v2); df=(v1+v2)**2/(v1**2/(n1-1)+v2**2/(n2-1))
+        calc_str=(f'$n_1={n1},n_2={n2}$，$\\bar y_1={fmt(g1.mean())},\\bar y_2={fmt(g2.mean())}$，$s_1^2={fmt(v1_raw)},s_2^2={fmt(v2_raw)}$，$\\hat\\Delta={fmt(diff)}$；'
+                  f'$SE=\\sqrt{{\\frac{{{fmt(v1_raw)}}}{{{n1}}}+\\frac{{{fmt(v2_raw)}}}{{{n2}}}}}={fmt(se)}$，Welch 自由度 $\\nu={fmt(df)}$。')
     else:
-        sp2=((n1-1)*g1.var(ddof=1)+(n2-1)*g2.var(ddof=1))/(n1+n2-2); se=np.sqrt(sp2*(1/n1+1/n2)); df=n1+n2-2
+        sp2=((n1-1)*v1_raw+(n2-1)*v2_raw)/(n1+n2-2); se=np.sqrt(sp2*(1/n1+1/n2)); df=n1+n2-2
+        calc_str=(f'$n_1={n1},n_2={n2}$，$\\bar y_1={fmt(g1.mean())},\\bar y_2={fmt(g2.mean())}$，$s_1^2={fmt(v1_raw)},s_2^2={fmt(v2_raw)}$，$\\hat\\Delta={fmt(diff)}$；'
+                  f'$s_p^2=\\frac{{{n1-1}\\times{fmt(v1_raw)}+{n2-1}\\times{fmt(v2_raw)}}}{{{n1+n2-2}}}={fmt(sp2)}$，'
+                  f'$SE=\\sqrt{{{fmt(sp2)}(\\frac{{1}}{{{n1}}}+\\frac{{1}}{{{n2}}})}}={fmt(se)}$，自由度 $\\nu={int(df)}$。')
     dist=stats.norm if np.isinf(df) else stats.t(df)
     t=(diff-delta)/se; p=2*dist.sf(abs(t)) if alternative=='two-sided' else (dist.sf(t) if alternative=='greater' else dist.cdf(t))
     q=dist.ppf((1+level)/2); lo=diff-q*se; hi=diff+q*se
-    formula=r'$\hat\Delta=\bar y_1-\bar y_2$'
-    if paired: formula=r'$d_i=y_{i1}-y_{i2}$，$\hat\Delta=\bar d$，$s_d^2=\sum_i(d_i-\bar d)^2/(n-1)$，$SE=s_d/\sqrt n$，$\nu=n-1$'
-    elif known: formula+=r'，$SE=\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}$，使用标准正态分布'
-    elif welch: formula+=r'，$SE=\sqrt{s_1^2/n_1+s_2^2/n_2}$，$\nu=\dfrac{(s_1^2/n_1+s_2^2/n_2)^2}{(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}$'
-    else: formula+=r'，$s_p^2=\dfrac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}$，$SE=s_p\sqrt{1/n_1+1/n_2}$，$\nu=n_1+n_2-2$'
-    estimate=f'**估计量公式**：{formula}。\n\n**计算结果**：两组均值为 {fmt(g1.mean())}、{fmt(g2.mean())}；差估计为 {fmt(diff)}，标准误为 {fmt(se)}。'
-    distribution='标准正态分布' if known else f'自由度 {fmt(df)} 的 t 分布'
-    test=f'检验统计量 ${"Z" if known else "t"}_0=(\\hat\\Delta-\\Delta_0)/SE={fmt(t)}$，按{distribution}取'+{'two-sided':'双侧','greater':'右侧','less':'左侧'}[alternative]+f'尾概率，$P={fmt(p)}$。'
-    ci=r'**区间公式**：$\hat\Delta\pm '+(r'z_{1-\alpha/2}' if known else r't_{1-\alpha/2,\nu}')+r'SE$。'+f'\n\n**结果**：均值差的 {level*100:g}% 双侧置信区间为 $({fmt(lo)}, {fmt(hi)})$。'
+    estimate=f'**点估计与标准误计算**：{calc_str}'
+    stat_sym='Z' if known else 't'
+    distribution='标准正态分布' if known else f'自由度 {fmt(df)} 的 $t$ 分布'
+    alt_zh={'two-sided':'双侧','greater':'右侧','less':'左侧'}[alternative]
+    test=f'**检验统计量**：${stat_sym}_0=\\frac{{\\hat\\Delta-\\Delta_0}}{{SE}}=\\frac{{{fmt(diff)}-{fmt(delta)}}}{{{fmt(se)}}}={fmt(t)}$，按{distribution}取{alt_zh}尾概率，得 $P={fmt(p)}$。'
+    crit_sym=f'z_{{{(1+level)/2:g}}}' if known else f't_{{{(1+level)/2:g},{fmt(df)}}}'
+    ci=f'**{level*100:g}% 双侧置信区间**：$\\hat\\Delta\\pm {crit_sym}\\,SE={fmt(diff)}\\pm {fmt(q)}\\times{fmt(se)}=({fmt(lo)}, {fmt(hi)})$。'
     if mode=='p': return f'$P={fmt(p)}$。'
     return estimate+'\n\n'+(test if mode=='test' else ci if mode=='ci' else test+'\n\n'+ci)
 
 def two_summary(n,m1,m2,s1,s2,welch=False):
     se=np.sqrt((s1*s1+s2*s2)/n); df=(s1*s1+s2*s2)**2/((s1**4+s2**4)/(n-1)) if welch else 2*n-2
-    diff=m1-m2; t=diff/se; p=2*stats.t.sf(abs(t),df); h=stats.t.ppf(.975,df)*se
-    model='两总体独立、正态，方差不假定相等，使用 Welch–Satterthwaite 近似。' if welch else '两总体独立、正态、同方差，使用合并方差 t 方法。'
-    formula=r'$\hat\Delta=\bar y_1-\bar y_2$，$SE=\sqrt{s_1^2/n+s_2^2/n}$。'
-    formula+=(r'$\nu=(s_1^2/n+s_2^2/n)^2/[(s_1^2/n)^2/(n-1)+(s_2^2/n)^2/(n-1)]$。' if welch else r'$s_p^2=[(n-1)s_1^2+(n-1)s_2^2]/(2n-2)$，$\nu=2n-2$。')
-    return model+'\n\n**估计量与检验公式**：'+formula+r'$t_0=\hat\Delta/SE$ 检验 $H_0:\Delta=0$ 对 $H_1:\Delta\ne0$，区间公式为 $\hat\Delta\pm t_{0.975,\nu}SE$。'+f'\n\n**结果**：差估计 {fmt(diff)}，标准误 {fmt(se)}，自由度 {fmt(df)}，$t_0={fmt(t)}$，$P={fmt(p)}$；95% 区间为 $({fmt(diff-h)}, {fmt(diff+h)})$。'
+    diff=m1-m2; t=diff/se; p=2*stats.t.sf(abs(t),df); q=stats.t.ppf(.975,df); h=q*se
+    model='两总体独立、正态，方差不假定相等，使用 Welch–Satterthwaite 近似。' if welch else '两总体独立、正态、同方差，使用合并方差 $t$ 方法。'
+    return (f'{model}\n\n**估计与检验计算**：$n_1=n_2={n}$，$\\hat\\Delta={fmt(m1)}-{fmt(m2)}={fmt(diff)}$，'
+            f'$SE=\\sqrt{{({fmt(s1)}^2+{fmt(s2)}^2)/{n}}}={fmt(se)}$，自由度 $\\nu={fmt(df)}$；'
+            f'检验 $H_0:\\Delta=0$ 对 $H_1:\\Delta\\ne 0$，得 $t_0=\\frac{{{fmt(diff)}}}{{{fmt(se)}}}={fmt(t)}$，$P={fmt(p)}$；'
+            f'95% 置信区间为 ${fmt(diff)}\\pm {fmt(q)}\\times{fmt(se)}=({fmt(diff-h)}, {fmt(diff+h)})$。')
 
 def random_components(key):
-    r=anova(DATA[key]); n0=(r['N']-sum(r['ns']**2)/r['N'])/(r['a']-1)
+    r=anova(DATA[key]); dfa=r['a']-1; dfe=r['N']-r['a']; n0=(r['N']-sum(r['ns']**2)/r['N'])/dfa
     v=(r['msa']-r['mse'])/n0; rho=v/(v+r['mse'])
-    txt=r'**估计量公式**：$n_0=[N-\sum_i n_i^2/N]/(a-1)$（平衡时为 $n$），$\hat\sigma^2=MS_E$，$\hat\sigma_\tau^2=(MS_A-MS_E)/n_0$；$\widehat{\sigma_T^2}=\hat\sigma^2+\hat\sigma_\tau^2$，$\hat\rho=\hat\sigma_\tau^2/\widehat{\sigma_T^2}$。'+'\n\n'+f'**结果**：$n_0={fmt(n0)}$，矩估计为 $\\hat\\sigma^2={fmt(r["mse"])}$，$\\hat\\sigma_\\tau^2={fmt(v)}$。'
-    if v>=0: txt+=f'总方差为 {fmt(v+r["mse"])}，组间方差占比为 {rho:.2%}。'
+    txt=(f'**方差分量计算**：$n_0=\\frac{{{r["N"]}-\\sum n_i^2/{r["N"]}}}{{{dfa}}}={fmt(n0)}$，'
+         f'$\\hat\\sigma^2=MS_E={fmt(r["mse"])}$，'
+         f'$\\hat\\sigma_\\tau^2=\\frac{{MS_A-MS_E}}{{n_0}}=\\frac{{{fmt(r["msa"])}-{fmt(r["mse"])}}}{{{fmt(n0)}}}={fmt(v)}$。')
+    if v>=0: txt+=f'总方差 $\\widehat{{\\sigma_T^2}}={fmt(v)}+{fmt(r["mse"])}={fmt(v+r["mse"])}$，组间方差占比 $\\hat\\rho={fmt(v)}/{fmt(v+r["mse"])}={rho:.2%}$。'
     else: txt+='组间分量的无约束矩估计为负，不能解释为有效的方差或方差占比。'
     if len(set(r['ns']))==1:
-        L=(r['F']/stats.f.ppf(.975,r['a']-1,r['N']-r['a'])-1)/n0
-        U=(r['F']/stats.f.ppf(.025,r['a']-1,r['N']-r['a'])-1)/n0
-        txt+=r' 组内相关区间由 $r=MS_A/MS_E$，$L=(r/F_{0.975,a-1,N-a}-1)/n$，$U=(r/F_{0.025,a-1,N-a}-1)/n$，再将 $[L/(1+L),U/(1+U)]$ 与 $[0,1]$ 相交求得。'+f'结果为 $({fmt(max(0,L/(1+L)))}, {fmt(min(1,U/(1+U)))})$。'
-    lo=(r['N']-r['a'])*r['mse']/stats.chi2.ppf(.975,r['N']-r['a']); hi=(r['N']-r['a'])*r['mse']/stats.chi2.ppf(.025,r['N']-r['a'])
-    txt+=r' 误差方差区间公式为 $[(N-a)MS_E/\chi^2_{0.975,N-a},(N-a)MS_E/\chi^2_{0.025,N-a}]$，'+f'精确 95% 卡方区间结果为 $({fmt(lo)}, {fmt(hi)})$。'
+        fhi=stats.f.ppf(.975,dfa,dfe); flo=stats.f.ppf(.025,dfa,dfe)
+        L=(r['F']/fhi-1)/n0; U=(r['F']/flo-1)/n0
+        txt+=(f' 组内相关 95% 区间：$r=MS_A/MS_E={fmt(r["F"])}$，$L=({fmt(r["F"])}/{fmt(fhi)}-1)/{fmt(n0)}={fmt(L)}$，'
+              f'$U=({fmt(r["F"])}/{fmt(flo)}-1)/{fmt(n0)}={fmt(U)}$，变换并截断至 $[0,1]$ 得 $({fmt(max(0,L/(1+L)))}, {fmt(min(1,U/(1+U)))})$。')
+    c_hi=stats.chi2.ppf(.975,dfe); c_lo=stats.chi2.ppf(.025,dfe)
+    lo=dfe*r['mse']/c_hi; hi=dfe*r['mse']/c_lo
+    txt+=f' 误差方差精确 95% 卡方区间：$[\\frac{{{dfe}\\times{fmt(r["mse"])}}}{{{fmt(c_hi)}}},\\frac{{{dfe}\\times{fmt(r["mse"])}}}{{{fmt(c_lo)}}}] = ({fmt(lo)}, {fmt(hi)})$。'
     return txt
 
 def power2(n,d,s,alpha=.05,one=False,known=False):
@@ -507,9 +635,9 @@ def expand(match):
         r=anova(DATA[key]); return f'$P=P(F_{{{r["a"]-1},{r["N"]-r["a"]}}}\\ge{fmt(r["F"])})={fmt(r["p"])}$。'
     if op=='levene':
         groups=[np.abs(np.array(g)-np.median(g)) for g in DATA[key]]; r=anova(groups)
-        text=anova_method().replace('**模型与模型假设（固定效应）**','**绝对偏差的工作模型与近似假设**')
-        text=text.replace('以下为 ANOVA Table 与计算结果。','以下对 $z_{ij}=|y_{ij}-\\tilde y_i|$ 计算 ANOVA Table。F 校准为近似；绝对偏差未必严格正态，同组中位数估计还引入约束。')
-        return '以下模型和平方和中的 $y$ 均指绝对偏差 $z$，不是原始电池寿命。\n\n'+text+'\n\n'+table(['来源','自由度','平方和','均方','$F$','$P$'],[['组别',r['a']-1,fmt(r['ssa']),fmt(r['msa']),fmt(r['F']),fmt(r['p'])],['误差',r['N']-r['a'],fmt(r['sse']),fmt(r['mse']),'—','—'],['总计',r['N']-1,fmt(r['ssa']+r['sse']),'—','—','—']])
+        text=anova_method(key,groups=groups,r=r,custom_ctx=('电池品牌','绝对中位数偏差 $z_{ij}=|y_{ij}-\\tilde y_i|$')).replace('**模型与模型假设（固定效应）**','**绝对偏差的工作模型与近似假设**')
+        text=text.replace('下表汇总 ANOVA Table 与各组统计量。','以下对 $z_{ij}=|y_{ij}-\\tilde y_i|$ 汇总 ANOVA Table（$F$ 校准为近似；绝对偏差未必严格正态，同组中位数估计亦引入约束）。')
+        return text+'\n\n'+table(['来源','自由度','平方和','均方','$F$','$P$'],[['组别',r['a']-1,fmt(r['ssa']),fmt(r['msa']),fmt(r['F']),fmt(r['p'])],['误差',r['N']-r['a'],fmt(r['sse']),fmt(r['mse']),'—','—'],['总计',r['N']-1,fmt(r['ssa']+r['sse']),'—','—','—']])
     if op=='corrupted':
         gs=[g[:] for g in DATA[key]]; i,j=max(((i,j) for i,g in enumerate(gs) for j in range(len(g))),key=lambda ij:gs[ij[0]][ij[1]]); gs[i][j]=250; r=anova(gs)
         return table(['来源','自由度','平方和','均方','$F$','$P$'],[['处理',r['a']-1,fmt(r['ssa']),fmt(r['msa']),fmt(r['F']),fmt(r['p'])],['误差',r['N']-r['a'],fmt(r['sse']),fmt(r['mse']),'—','—'],['总计',r['N']-1,fmt(r['ssa']+r['sse']),'—','—','—']])
@@ -517,8 +645,10 @@ def expand(match):
     if op=='planning': return planning_anova(int(key))
     if op=='summary': return summary_anova(int(key),int(args[0]),total=float(args[1]),treatment=float(args[2]),random=len(args)>3 and args[3]=='random')
     if op=='diffci':
-        i,j=int(args[0])-1,int(args[1])-1; level=float(args[2]) if len(args)>2 else .95; r=anova(DATA[key]); diff=r['means'][i]-r['means'][j]; se=np.sqrt(r['mse']*(1/r['ns'][i]+1/r['ns'][j])); h=stats.t.ppf((1+level)/2,r['N']-r['a'])*se
-        return r'$\widehat{\mu_i-\mu_j}=\bar y_i-\bar y_j$，$SE=\sqrt{MS_E(1/n_i+1/n_j)}$，区间为 $(\bar y_i-\bar y_j)\pm t_{1-\alpha/2,N-a}SE$。'+f'\n\n对第 {i+1} 组减第 {j+1} 组，点估计 {fmt(diff)}，标准误 {fmt(se)}；{100*level:g}% 区间为 $({fmt(diff-h)}, {fmt(diff+h)})$。'
+        i,j=int(args[0])-1,int(args[1])-1; level=float(args[2]) if len(args)>2 else .95; r=anova(DATA[key]); df=r['N']-r['a']; diff=r['means'][i]-r['means'][j]; se=np.sqrt(r['mse']*(1/r['ns'][i]+1/r['ns'][j])); q=stats.t.ppf((1+level)/2,df); h=q*se
+        return (f'第 {i+1} 组减第 {j+1} 组：$\\widehat{{\\mu_{i+1}-\\mu_{j+1}}}=\\bar y_{i+1}-\\bar y_{j+1}={fmt(r["means"][i])}-{fmt(r["means"][j])}={fmt(diff)}$，'
+                f'$SE=\\sqrt{{{fmt(r["mse"])}(\\frac{{1}}{{{int(r["ns"][i])}}}+\\frac{{1}}{{{int(r["ns"][j])}}})}}={fmt(se)}$，'
+                f'{100*level:g}% 置信区间为 ${fmt(diff)}\\pm {fmt(q)}\\times{fmt(se)}=({fmt(diff-h)}, {fmt(diff+h)})$。')
     if op=='box':
         fn=f'ch{key.replace(".","-")}-box.png'; fig,ax=plt.subplots(figsize=(5.5,3.4),layout='constrained'); ax.boxplot(DATA[key],tick_labels=['125 SCCM','200 SCCM']); ax.set_ylabel('刻蚀均匀性',fontproperties=FONT); ax.set_title('两种流量的箱线图',fontproperties=FONT); fig.savefig(IMAGES/fn,dpi=140); plt.close(fig)
         return f'![125 与 200 SCCM 流量的刻蚀均匀性箱线图](../images/{fn})'
@@ -529,22 +659,23 @@ def expand(match):
         if args and args[0]=='paired': groups=[groups[0]-groups[1]]
         return table(['组别（配对时指差值）','Shapiro–Wilk 正态性检验 $P$ 值'],[[i+1,fmt(stats.shapiro(g).pvalue)] for i,g in enumerate(groups)])+'\n\n正态性检验不显著仅表示未发现明显偏离；须同时检查概率图、异常值及试验的独立性。'
     if op=='ftest':
-        g1,g2=map(np.array,DATA[key]); f=g1.var(ddof=1)/g2.var(ddof=1); p=min(1,2*min(stats.f.cdf(f,len(g1)-1,len(g2)-1),stats.f.sf(f,len(g1)-1,len(g2)-1)))
-        return f'方差比 $F={fmt(f)}$，自由度为 $({len(g1)-1},{len(g2)-1})$，双侧 $P={fmt(p)}$。'
+        g1,g2=map(np.array,DATA[key]); v1=g1.var(ddof=1); v2=g2.var(ddof=1); f=v1/v2; p=min(1,2*min(stats.f.cdf(f,len(g1)-1,len(g2)-1),stats.f.sf(f,len(g1)-1,len(g2)-1)))
+        return f'$s_1^2={fmt(v1)}$，$s_2^2={fmt(v2)}$，方差比 $F_0=\\frac{{s_1^2}}{{s_2^2}}=\\frac{{{fmt(v1)}}}{{{fmt(v2)}}}={fmt(f)}$，自由度为 $({len(g1)-1},{len(g2)-1})$，双侧 $P={fmt(p)}$。'
     if op=='one':
-        g=np.array(DATA[key][0]); mu=float(args[0]); level=float(args[1]) if len(args)>1 else .95; alt=args[2] if len(args)>2 else 'greater'; n=len(g); se=g.std(ddof=1)/np.sqrt(n); t=(g.mean()-mu)/se; p=2*stats.t.sf(abs(t),n-1) if alt=='two-sided' else stats.t.sf(t,n-1); half=stats.t.ppf((1+level)/2,n-1)*se
+        g=np.array(DATA[key][0]); mu=float(args[0]); level=float(args[1]) if len(args)>1 else .95; alt=args[2] if len(args)>2 else 'greater'; n=len(g); sd=g.std(ddof=1); se=sd/np.sqrt(n); t=(g.mean()-mu)/se; p=2*stats.t.sf(abs(t),n-1) if alt=='two-sided' else stats.t.sf(t,n-1); q=stats.t.ppf((1+level)/2,n-1); half=q*se
         mode=args[3] if len(args)>3 else 'all'
         if mode=='p': return f'$P={fmt(p)}$。'
-        point=r'$\hat\mu=\bar y=\sum_i y_i/n$，$s^2=\sum_i(y_i-\bar y)^2/(n-1)$，$SE=s/\sqrt n$。'+f'$n={n}$，$\\bar y={fmt(g.mean())}$，$s={fmt(g.std(ddof=1))}$。'
-        test=r'正态独立样本下，$t_0=(\bar y-\mu_0)/(s/\sqrt n)$，在 $H_0$ 下服从 $t_{n-1}$。'+f'统计量 {fmt(t)}，自由度 {n-1}，'+('双侧' if alt=='two-sided' else '右侧')+f'$P={fmt(p)}$。'
-        ci=r'均值区间公式为 $\bar y\pm t_{1-\alpha/2,n-1}s/\sqrt n$。'+f'{100*level:g}% 双侧置信区间为 $({fmt(g.mean()-half)}, {fmt(g.mean()+half)})$。'
+        point=f'$n={n}$，$\\hat\\mu=\\bar y={fmt(g.mean())}$，$s={fmt(sd)}$，$SE=\\frac{{s}}{{\\sqrt{{n}}}}=\\frac{{{fmt(sd)}}}{{\\sqrt{{{n}}}}}={fmt(se)}$。'
+        test=f'正态独立样本下，$t_0=\\frac{{\\bar y-\\mu_0}}{{SE}}=\\frac{{{fmt(g.mean())}-{fmt(mu)}}}{{{fmt(se)}}}={fmt(t)}\\overset{{H_0}}{{\\sim}}t_{{{n-1}}}$，'+('双侧' if alt=='two-sided' else '右侧')+f' $P={fmt(p)}$。'
+        ci=f'{100*level:g}% 双侧置信区间：$\\bar y\\pm t_{{{(1+level)/2:g},{n-1}}}SE={fmt(g.mean())}\\pm {fmt(q)}\\times{fmt(se)}=({fmt(g.mean()-half)}, {fmt(g.mean()+half)})$。'
         return point+'\n\n'+(ci if mode=='ci' else test if mode=='test' else test+'\n\n'+ci)
     if op=='variance':
         g=np.array(DATA[key][0]); df=len(g)-1; s2=g.var(ddof=1); chi=df*s2; p=min(1,2*min(stats.chi2.cdf(chi,df),stats.chi2.sf(chi,df)))
+        c_hi=stats.chi2.ppf(.975,df); c_lo=stats.chi2.ppf(.025,df)
         mode=args[0] if args else 'all'
-        point=r'$\hat\sigma^2=s^2=\sum_i(y_i-\bar y)^2/(n-1)$，'+f'$s^2={fmt(s2)}$。'
-        ci=r'正态总体下，$CI_{0.95}(\sigma^2)=[(n-1)s^2/\chi^2_{0.975,n-1},(n-1)s^2/\chi^2_{0.025,n-1}]$，'+f'结果为 $({fmt(chi/stats.chi2.ppf(.975,df))}, {fmt(chi/stats.chi2.ppf(.025,df))})$。'
-        test=r'$H_0:\sigma^2=1$ 对 $H_1:\sigma^2\ne1$；$\chi_0^2=(n-1)s^2/\sigma_0^2$，'+f'结果为 {fmt(chi)}，自由度 {df}，双侧 $P={fmt(p)}$。'
+        point=f'$n={len(g)}$，$\\hat\\sigma^2=s^2={fmt(s2)}$。'
+        ci=f'95% 卡方置信区间：$[\\frac{{{df}\\times{fmt(s2)}}}{{{fmt(c_hi)}}},\\frac{{{df}\\times{fmt(s2)}}}{{{fmt(c_lo)}}}] = ({fmt(chi/c_hi)}, {fmt(chi/c_lo)})$。'
+        test=f'检验 $H_0:\\sigma^2=1$ 对 $H_1:\\sigma^2\\ne 1$：$\\chi_0^2=\\frac{{{df}\\times{fmt(s2)}}}{{1}}={fmt(chi)}\\overset{{H_0}}{{\\sim}}\\chi^2_{{{df}}}$，双侧 $P={fmt(p)}$。'
         return point+'\n\n'+(ci if mode=='ci' else test if mode=='test' else ci+'\n\n'+test)
     if op=='two': return two(key,**json.loads('|'.join(args)) if args else {})
     raise ValueError(match.group(0))
